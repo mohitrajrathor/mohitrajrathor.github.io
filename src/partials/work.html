@@ -1,0 +1,344 @@
+<section id="work" class="section section--alt wk" aria-labelledby="wk-title">
+  <div class="container">
+
+    <!-- Section head -->
+    <div class="wk-head">
+      <div class="section-head wk-head__text" data-reveal>
+        <span class="eyebrow"><span class="num">02 /</span> Selected work</span>
+        <h2 id="wk-title" class="h-section">Case studies, from problem <span class="serif grad-text">to production.</span></h2>
+        <p class="lead">Five systems I designed and shipped end to end: agents that fix their own code, voice that listens without interrupting, RAG that keeps tenants apart, and ML you can explain. Each demo below is a small live model of the real thing.</p>
+      </div>
+      <a class="btn btn--ghost wk-head__btn" href="https://github.com/mohitrajrathor?tab=repositories" target="_blank" rel="noopener" data-reveal style="--d:120">
+        <svg aria-hidden="true"><use href="#i-github"/></svg>All repositories<svg class="arrow" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+      </a>
+    </div>
+
+    <!-- Filter bar -->
+    <div class="wk-filterbar" data-reveal style="--d:160">
+      <div class="wk-filters" role="group" aria-label="Filter projects by domain">
+        <button type="button" class="wk-filter" data-filter="all" aria-pressed="true">All <span class="wk-filter__n" aria-hidden="true">13</span></button>
+        <button type="button" class="wk-filter" data-filter="agents" aria-pressed="false">Agents <span class="wk-filter__n" aria-hidden="true">4</span></button>
+        <button type="button" class="wk-filter" data-filter="rag" aria-pressed="false">RAG <span class="wk-filter__n" aria-hidden="true">3</span></button>
+        <button type="button" class="wk-filter" data-filter="voice" aria-pressed="false">Voice AI <span class="wk-filter__n" aria-hidden="true">2</span></button>
+        <button type="button" class="wk-filter" data-filter="mlops" aria-pressed="false">MLOps <span class="wk-filter__n" aria-hidden="true">2</span></button>
+        <button type="button" class="wk-filter" data-filter="ml" aria-pressed="false">ML/DL <span class="wk-filter__n" aria-hidden="true">5</span></button>
+        <button type="button" class="wk-filter" data-filter="fullstack" aria-pressed="false">Full-stack <span class="wk-filter__n" aria-hidden="true">6</span></button>
+      </div>
+      <p class="wk-count mono" aria-live="polite"><span class="wk-count__badge" data-wk-count>13</span> <span data-wk-count-label>of 13 projects</span></p>
+    </div>
+
+    <!-- Featured case studies -->
+    <div class="wk-featured">
+
+      <!-- 01 Analytics Agent -->
+      <article class="card wk-case" data-tags="agents fullstack" data-reveal aria-labelledby="wk-c1">
+        <div class="wk-case__text">
+          <div class="wk-case__meta"><span class="wk-case__num" aria-hidden="true">01</span><span class="chip chip--accent">Agents &middot; LangGraph</span></div>
+          <h3 id="wk-c1" class="h-card">Analytics Agent <span class="muted wk-case__alias">(DataVibe)</span></h3>
+          <p class="wk-case__hook">Ask a spreadsheet anything; get charts and an executive summary back.</p>
+          <p class="wk-case__body">Most people with a CSV or Excel file have questions, not pandas skills. DataVibe takes a plain-English question, plans the analysis, writes Python and runs it in an E2B cloud sandbox, then returns interactive Plotly charts with a plain-English summary.</p>
+          <ul class="wk-hl">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Self-healing loop:</b> a 4-node LangGraph pipeline (Planner, Coder, Executor, Presenter) routes Executor errors back to Coder, up to 2 retries.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Live status over SSE</b>, with token-bucket rate limiting at 40 RPM for Llama 3.1 70B on NVIDIA NIM.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Persistent multi-turn memory</b> via langchain_postgres on an 8-table PostgreSQL schema, shipped on GCP Cloud Run with Cloud Build CI/CD.</span></li>
+          </ul>
+          <ul class="chips wk-case__stack" aria-label="Tech stack">
+            <li class="chip">LangGraph</li><li class="chip">Llama 3.1 70B</li><li class="chip">E2B</li><li class="chip">FastAPI</li><li class="chip">SQLAlchemy 2.0</li><li class="chip">Alembic</li><li class="chip">Vue 3</li><li class="chip">Cloud Run</li>
+          </ul>
+          <a class="btn btn--primary btn--sm" href="https://github.com/mohitrajrathor/datavibe-analytics-agent" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>View on GitHub<svg class="arrow" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+        </div>
+
+        <figure class="window wk-demo" data-demo="agent">
+          <figcaption class="visually-hidden">Animated demo: a question flows through Planner, Coder, Executor and Presenter nodes. When the Executor fails, the run loops back to the Coder and retries, then a bar chart and summary appear.</figcaption>
+          <div class="window__bar"><i></i><i></i><i></i><span>datavibe &middot; POST /analyze</span><span class="wk-bar-tag"><span class="dot-live"></span>SSE</span></div>
+          <div class="window__body wk-da">
+            <p class="wk-da__q"><span class="wk-prompt">ask</span> Which region grew fastest this year?</p>
+            <div class="wk-da__graph" aria-hidden="true">
+              <svg class="wk-da__loop" viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M62.5 2 C62.5 30 37.5 30 37.5 2"/></svg>
+              <div class="wk-node is-done"><b>Planner</b><small>plan</small></div>
+              <div class="wk-node is-done"><b>Coder</b><small>write</small></div>
+              <div class="wk-node is-done"><b>Executor</b><small>E2B</small></div>
+              <div class="wk-node is-done"><b>Presenter</b><small>chart</small></div>
+              <span class="wk-da__retry">on error &rarr; retry <b>1/2</b></span>
+              <span class="wk-da__token"></span>
+            </div>
+            <div class="wk-da__out">
+              <ol class="wk-log" aria-label="Stream log">
+                <li class="is-dim">event: open &middot; text/event-stream</li>
+                <li>planner &rarr; 3-step plan</li>
+                <li class="is-err">executor &times; KeyError: 'region_name'</li>
+                <li class="is-warn">coder &rarr; patched column (retry 1/2)</li>
+                <li class="is-ok">executor &check; exit 0 &middot; figure.json</li>
+                <li class="is-ok">event: done</li>
+              </ol>
+              <div class="wk-da__res">
+                <div class="wk-da__res-h"><span>chart</span><span class="muted">sample data</span></div>
+                <div class="wk-bars is-grown" aria-hidden="true">
+                  <span style="--h:.48"><em>N</em></span><span class="is-top" style="--h:.92"><em>S</em></span><span style="--h:.64"><em>E</em></span><span style="--h:.36"><em>W</em></span>
+                </div>
+                <p class="wk-da__sum"><b>Summary:</b> <span>South grew fastest; West dipped mid-year, then recovered.</span></p>
+              </div>
+            </div>
+          </div>
+        </figure>
+      </article>
+
+      <!-- 02 kastu -->
+      <article class="card wk-case wk-case--flip" data-tags="voice agents fullstack" data-reveal aria-labelledby="wk-c2">
+        <div class="wk-case__text">
+          <div class="wk-case__meta"><span class="wk-case__num" aria-hidden="true">02</span><span class="chip chip--accent">Voice AI &middot; Learning</span></div>
+          <h3 id="wk-c2" class="h-card">kastu</h3>
+          <p class="wk-case__hook">A spoken-English partner for Indian learners that never interrupts to correct you.</p>
+          <p class="wk-case__body">Learners freeze when every slip gets flagged mid-sentence. kastu keeps the conversation natural: the voice reply carries on, while grammar fixes appear as quiet on-screen cards with the corrected form and a short explanation.</p>
+          <ul class="wk-hl">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Browser audio pipeline:</b> 16 kHz PCM capture, chunked playback and a Canvas waveform on the Web Audio API.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Turn coordination</b> with FastAPI WebSockets, a LangGraph turn coordinator and a session state machine behind JWT auth.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>AWS voice loop:</b> Transcribe Streaming (en-IN), Bedrock Nova Pro with Guardrails and structured JSON, Polly Neural (voice Kajal).</span></li>
+          </ul>
+          <ul class="chips wk-case__stack" aria-label="Tech stack">
+            <li class="chip">React 19</li><li class="chip">TypeScript</li><li class="chip">Tailwind v4</li><li class="chip">Web Audio</li><li class="chip">FastAPI</li><li class="chip">WebSockets</li><li class="chip">LangGraph</li><li class="chip">Bedrock</li><li class="chip">DynamoDB</li>
+          </ul>
+          <a class="btn btn--primary btn--sm" href="https://github.com/mohitrajrathor/kastu" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>View on GitHub<svg class="arrow" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+        </div>
+
+        <figure class="window wk-demo" data-demo="kastu">
+          <figcaption class="visually-hidden">Animated demo: a learner says a sentence with a grammar mistake. The agent replies naturally while a small card shows the correction.</figcaption>
+          <div class="window__bar"><i></i><i></i><i></i><span>kastu &middot; live session</span><span class="wk-bar-tag"><span class="dot-live"></span>en-IN</span></div>
+          <div class="window__body wk-ks">
+            <div class="wk-ks__chat">
+              <p class="wk-bub wk-bub--user"><span class="wk-bub__who">You</span><span class="wk-bub__t">Yesterday I <mark>goes</mark> to the market with my brother.</span></p>
+              <p class="wk-bub wk-bub--bot"><span class="wk-bub__who">kastu</span><span class="wk-bub__t">Nice! What did you two buy there?</span></p>
+            </div>
+            <aside class="wk-ks__card is-in" aria-label="Grammar card">
+              <span class="wk-ks__label">quiet fix</span>
+              <p class="wk-ks__fix"><s>goes</s> <span aria-hidden="true">&rarr;</span> <b>went</b></p>
+              <p class="wk-ks__why">"Yesterday" sets the past tense, so use the past form.</p>
+            </aside>
+            <div class="wk-ks__mic">
+              <span class="wk-ks__micbtn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
+              <span class="wk-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="wk-ks__state mono">speaking</span>
+            </div>
+          </div>
+        </figure>
+      </article>
+
+      <!-- 03 QuickQues -->
+      <article class="card wk-case" data-tags="rag fullstack" data-reveal aria-labelledby="wk-c3">
+        <div class="wk-case__text">
+          <div class="wk-case__meta"><span class="wk-case__num" aria-hidden="true">03</span><span class="chip chip--accent">RAG &middot; Multi-tenant SaaS</span></div>
+          <h3 id="wk-c3" class="h-card">QuickQues</h3>
+          <p class="wk-case__hook">Turn documents into embeddable chatbots, one isolated tenant at a time.</p>
+          <p class="wk-case__body">Businesses want a chatbot over their own docs without data leaking between customers. QuickQues ingests PDF, DOCX, TXT and web pages in the background, stores embeddings in per-tenant pgvector schemas, and serves answers through API keys or share links.</p>
+          <ul class="wk-hl">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Tenant isolation:</b> schema-isolated namespaces per tenant on PostgreSQL + pgvector, migrated from Pinecone.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Guardrails both ways:</b> toxicity checks (unitary/toxic-bert) on user input and model output.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Measured, not guessed:</b> RAGAS evaluation for faithfulness, relevancy, precision and recall; Celery + Redis async ingestion.</span></li>
+          </ul>
+          <ul class="chips wk-case__stack" aria-label="Tech stack">
+            <li class="chip">LangChain</li><li class="chip">pgvector</li><li class="chip">Groq llama-3.3-70b</li><li class="chip">bge-small-en-v1.5</li><li class="chip">Celery</li><li class="chip">Redis</li><li class="chip">FastAPI</li><li class="chip">Vue 3</li><li class="chip">Cloud Run</li>
+          </ul>
+          <a class="btn btn--primary btn--sm" href="https://github.com/mohitrajrathor/chatbot_saas" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>View on GitHub<svg class="arrow" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+        </div>
+
+        <figure class="window wk-demo" data-demo="rag">
+          <figcaption class="visually-hidden">Animated demo: PDF, DOCX and web documents are chunked into vectors stored in a tenant's pgvector schema. A question retrieves the top three chunks and returns a cited answer with a faithfulness score.</figcaption>
+          <div class="window__bar"><i></i><i></i><i></i><span>quickques &middot; ingest &rarr; retrieve</span><span class="wk-bar-tag">tenant_a</span></div>
+          <div class="window__body wk-qq is-query">
+            <div class="wk-qq__stage">
+              <ul class="wk-qq__docs">
+                <li data-doc="0"><b class="wk-ft wk-ft--pdf">PDF</b>policy.pdf</li>
+                <li data-doc="1"><b class="wk-ft wk-ft--doc">DOCX</b>faq.docx</li>
+                <li data-doc="2"><b class="wk-ft wk-ft--url">URL</b>/help</li>
+              </ul>
+              <div class="wk-qq__pipe" aria-hidden="true"><span>chunk</span><span>embed</span></div>
+              <div class="wk-qq__store">
+                <p class="wk-qq__store-h"><span>pgvector</span> / tenant_a</p>
+                <div class="wk-qq__grid" aria-hidden="true"><i class="is-f c0 is-hit"></i><i class="is-f c2"></i><i class="is-f c1"></i><i class="is-f c0"></i><i></i><i class="is-f c1"></i><i class="is-f c2"></i><i class="is-f c0 is-hit"></i><i class="is-f c1"></i><i></i><i class="is-f c2"></i><i class="is-f c0"></i><i class="is-f c1"></i><i></i><i class="is-f c0"></i><i class="is-f c2"></i><i class="is-f c1"></i><i></i><i class="is-f c0 is-hit"></i><i class="is-f c2"></i><i></i><i class="is-f c1"></i><i></i><i class="is-f c2"></i></div>
+              </div>
+            </div>
+            <p class="wk-qq__ask"><span class="wk-prompt">Q</span> <span class="wk-qq__qt">How long is the refund window?</span></p>
+            <div class="wk-qq__ans">
+              <p><span class="wk-qq__at">Refunds are accepted within 14 days of delivery, if the item is unused.</span> <cite class="wk-qq__cite">policy.pdf &middot; chunk 7</cite></p>
+            </div>
+            <div class="wk-qq__meter">
+              <span class="mono">RAGAS faithfulness</span>
+              <span class="wk-meter" aria-hidden="true"><i style="--v:.9"></i></span>
+              <b class="mono wk-qq__score">0.90</b>
+            </div>
+            <p class="wk-note">Illustrative run on sample docs</p>
+          </div>
+        </figure>
+      </article>
+
+      <!-- 04 Vidhi AI -->
+      <article class="card wk-case wk-case--flip" data-tags="rag agents fullstack" data-reveal aria-labelledby="wk-c4">
+        <div class="wk-case__text">
+          <div class="wk-case__meta"><span class="wk-case__num" aria-hidden="true">04</span><span class="chip chip--accent">RAG &middot; Legal literacy</span></div>
+          <h3 id="wk-c4" class="h-card">Vidhi AI</h3>
+          <p class="wk-case__hook">Indian law, explained in plain Hindi and English.</p>
+          <p class="wk-case__body">Most people never read the law that governs their problem. Vidhi AI retrieves the relevant statutes and references first, then explains rights, procedures and next steps in plain language, with clear disclaimers.</p>
+          <ul class="wk-hl">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Retrieve, then explain:</b> LangChain agents on AWS Bedrock ground every answer in retrieved statutes and references.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Bilingual by design:</b> rights, procedures and next steps in plain Hindi or English.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Shipped properly:</b> FastAPI + React/TypeScript, containerised with Docker, GitHub Actions CI/CD.</span></li>
+          </ul>
+          <ul class="chips wk-case__stack" aria-label="Tech stack">
+            <li class="chip">LangChain</li><li class="chip">AWS Bedrock</li><li class="chip">RAG</li><li class="chip">FastAPI</li><li class="chip">React</li><li class="chip">TypeScript</li><li class="chip">Docker</li><li class="chip">GitHub Actions</li>
+          </ul>
+          <a class="btn btn--primary btn--sm" href="https://github.com/mohitrajrathor/vidhi_ai" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>View on GitHub<svg class="arrow" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+        </div>
+
+        <figure class="window wk-demo" data-demo="vidhi">
+          <figcaption class="visually-hidden">Animated demo: a question about a security deposit is answered step by step in English or Hindi, grounded in retrieved sources.</figcaption>
+          <div class="window__bar"><i></i><i></i><i></i><span>vidhi &middot; ask</span>
+            <span class="wk-lang" role="group" aria-label="Demo answer language">
+              <button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="hi" aria-pressed="false" lang="hi">हिं</button>
+            </span>
+          </div>
+          <div class="window__body wk-vd">
+            <p class="wk-bub wk-bub--user wk-vd__q"><span class="wk-bub__t" data-vd="q">My landlord is not returning my security deposit. What can I do?</span></p>
+            <div class="wk-vd__src">
+              <span class="wk-vd__srch mono" data-vd="srch">retrieved</span>
+              <span class="chip" data-vd-src>Rent agreement terms</span><span class="chip" data-vd-src>Model Tenancy Act, 2021</span><span class="chip" data-vd-src>State rent law</span>
+            </div>
+            <ol class="wk-vd__steps">
+              <li data-vd-step><span class="wk-vd__n">1</span><span>Check your rent agreement: the deposit amount, notice period and allowed deductions.</span></li>
+              <li data-vd-step><span class="wk-vd__n">2</span><span>Send a written request (email or letter) asking for the refund by a clear date. Keep proof.</span></li>
+              <li data-vd-step><span class="wk-vd__n">3</span><span>Still nothing? Send a legal notice, then approach the Rent Authority or a civil court in your state.</span></li>
+            </ol>
+            <p class="wk-vd__disc"><svg aria-hidden="true"><use href="#i-badge"/></svg>Grounded in retrieved sources - not legal advice</p>
+          </div>
+        </figure>
+      </article>
+
+      <!-- 05 Credit Risk MLOps -->
+      <article class="card wk-case" data-tags="mlops ml" data-reveal aria-labelledby="wk-c5">
+        <div class="wk-case__text">
+          <div class="wk-case__meta"><span class="wk-case__num" aria-hidden="true">05</span><span class="chip chip--accent">MLOps &middot; Explainable ML</span></div>
+          <h3 id="wk-c5" class="h-card">Credit Risk MLOps Pipeline</h3>
+          <p class="wk-case__hook">Explainable loan-default prediction, reproducible with one command.</p>
+          <p class="wk-case__body">A lender needs to know why an applicant is flagged, not just the score. This pipeline benchmarks three models, promotes the best one through MLflow and serves per-feature SHAP explanations next to every prediction, framed on Indian fintech / NBFC lending with CIBIL bureau data.</p>
+          <ul class="wk-hl">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Fair benchmark:</b> Logistic Regression vs XGBoost vs LightGBM with 5-fold CV; the best model is promoted via MLflow.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>One-command reproduction</b> with DVC: ingest, transform, train, evaluate.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Explanations as an API:</b> FastAPI /predict and /explain with per-feature SHAP, Docker on Cloud Run, GitHub Actions CI/CD.</span></li>
+          </ul>
+          <ul class="chips wk-case__stack" aria-label="Tech stack">
+            <li class="chip">XGBoost</li><li class="chip">LightGBM</li><li class="chip">SHAP</li><li class="chip">MLflow</li><li class="chip">DVC</li><li class="chip">FastAPI</li><li class="chip">Docker</li><li class="chip">Cloud Run</li>
+          </ul>
+          <a class="btn btn--primary btn--sm" href="https://github.com/mohitrajrathor/credit_risk_mlops_pipeline" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>View on GitHub<svg class="arrow" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+        </div>
+
+        <figure class="window wk-demo" data-demo="credit">
+          <figcaption class="visually-hidden">Animated demo: a DVC pipeline runs ingest, transform, train, evaluate and registers the model in MLflow. Below, an illustrative SHAP chart and a risk gauge respond to a loan-to-income slider.</figcaption>
+          <div class="window__bar"><i></i><i></i><i></i><span>credit-risk &middot; dvc repro</span><span class="wk-bar-tag">5-fold CV</span></div>
+          <div class="window__body wk-cr">
+            <ol class="wk-cr__pipe" aria-label="Pipeline stages">
+              <li class="is-done"><span class="wk-cr__dot"></span>ingest</li>
+              <li class="is-done"><span class="wk-cr__dot"></span>transform</li>
+              <li class="is-done"><span class="wk-cr__dot"></span>train</li>
+              <li class="is-done"><span class="wk-cr__dot"></span>evaluate</li>
+              <li class="is-done"><span class="wk-cr__dot"></span>MLflow</li>
+            </ol>
+            <p class="wk-cr__cmd mono"><span class="wk-prompt">$</span> dvc repro <span class="wk-cr__status is-ok">&check; best model promoted to registry</span></p>
+            <div class="wk-cr__grid">
+              <div class="wk-cr__shap">
+                <p class="wk-cr__h"><span>SHAP &middot; one applicant</span><span class="wk-note">Illustrative SHAP output</span></p>
+                <ul class="wk-shap" aria-label="Illustrative SHAP values">
+                  <li class="is-live" data-f="loan_to_income" data-v="0.09"><span>loan_to_income</span><span class="wk-shap__track"><i class="wk-shap__bar is-pos" style="left:50.0%;width:3.1%"></i></span><span class="wk-shap__v is-pos">+0.09</span></li>
+                  <li data-f="cibil_score" data-v="-0.55"><span>cibil_score</span><span class="wk-shap__track"><i class="wk-shap__bar is-neg" style="left:31.0%;width:19.0%"></i></span><span class="wk-shap__v is-neg">&minus;0.55</span></li>
+                  <li data-f="past_defaults" data-v="0.38"><span>past_defaults</span><span class="wk-shap__track"><i class="wk-shap__bar is-pos" style="left:50.0%;width:13.1%"></i></span><span class="wk-shap__v is-pos">+0.38</span></li>
+                  <li data-f="employment_years" data-v="-0.22"><span>employment_years</span><span class="wk-shap__track"><i class="wk-shap__bar is-neg" style="left:42.4%;width:7.6%"></i></span><span class="wk-shap__v is-neg">&minus;0.22</span></li>
+                  <li data-f="existing_emis" data-v="0.18"><span>existing_emis</span><span class="wk-shap__track"><i class="wk-shap__bar is-pos" style="left:50.0%;width:6.2%"></i></span><span class="wk-shap__v is-pos">+0.18</span></li>
+                </ul>
+                <p class="wk-shap__legend mono"><span class="is-neg">&larr; lowers risk</span><span class="is-pos">raises risk &rarr;</span></p>
+              </div>
+              <div class="wk-cr__gauge" data-band="medium" style="--r:28">
+                <svg viewBox="0 0 120 70" class="wk-gauge" aria-hidden="true">
+                  <path class="wk-gauge__track" d="M10 62 A50 50 0 0 1 110 62" pathLength="100"/>
+                  <path class="wk-gauge__fill" d="M10 62 A50 50 0 0 1 110 62" pathLength="100"/>
+                  <line class="wk-gauge__needle" x1="60" y1="62" x2="60" y2="20"/>
+                  <circle cx="60" cy="62" r="4" class="wk-gauge__hub"/>
+                </svg>
+                <p class="wk-gauge__val"><b data-cr-risk>28%</b> <span data-cr-band>medium</span></p>
+                <p class="wk-gauge__cap muted">default risk (illustrative)</p>
+                <label class="wk-cr__slider">
+                  <span class="mono">loan_to_income <b data-cr-lti>0.45</b></span>
+                  <input type="range" min="0.1" max="1.2" step="0.01" value="0.45" data-cr-input aria-label="loan_to_income ratio (illustrative)" />
+                </label>
+              </div>
+            </div>
+          </div>
+        </figure>
+      </article>
+    </div>
+
+    <!-- More projects -->
+    <div class="wk-more-head" data-wk-more>
+      <h3 class="wk-more-title">More projects</h3>
+      <p class="muted">Smaller builds, team work and coursework that shaped how I engineer.</p>
+    </div>
+    <div class="wk-grid">
+
+      <article class="card spotlight wk-mini" data-tags="agents" data-reveal>
+        <div class="wk-mini__top"><span class="chip chip--accent">Agents</span><span class="wk-mini__icon" aria-hidden="true"><svg><use href="#i-github"/></svg></span></div>
+        <h4 class="wk-mini__title"><a href="https://github.com/mohitrajrathor/AutoLLM-Agent" target="_blank" rel="noopener">AutoLLM-Agent</a></h4>
+        <p>An LLM agent that executes plain-English tasks inside CI pipelines, with sandboxed file access.</p>
+        <ul class="chips"><li class="chip">Python</li><li class="chip">FastAPI</li><li class="chip">Docker</li></ul>
+      </article>
+
+      <article class="card spotlight wk-mini" data-tags="ml rag voice" data-reveal style="--d:80">
+        <div class="wk-mini__top"><span class="chip chip--accent">ML &middot; RAG &middot; Team lead</span><span class="wk-mini__icon wk-mini__icon--none muted mono" title="No public repository">private</span></div>
+        <h4 class="wk-mini__title">AgriAI</h4>
+        <p>Led the team building smart-agriculture decision support at DSAI Lab, IIT Madras: 3 ML models plus a RAG advisor with voice input in 4 languages.</p>
+        <ul class="chips"><li class="chip">Random Forest</li><li class="chip">LightGBM + Optuna</li><li class="chip">XGBoost</li><li class="chip">LangGraph</li><li class="chip">ChromaDB</li><li class="chip">Groq</li></ul>
+      </article>
+
+      <article class="card spotlight wk-mini" data-tags="ml" data-reveal style="--d:160">
+        <div class="wk-mini__top"><span class="chip chip--accent">Analytics &middot; Capstone</span><span class="wk-mini__icon" aria-hidden="true"><svg><use href="#i-github"/></svg></span></div>
+        <h4 class="wk-mini__title"><a href="https://github.com/mohitrajrathor/rossmann_data_analytics" target="_blank" rel="noopener">Rossmann Retail Analytics</a></h4>
+        <p>1,115 stores, 1M+ daily records. K-Means segmentation found 107 high-footfall underperformers; promos lift sales +38.6% in slow months.</p>
+        <ul class="chips"><li class="chip">Pandas</li><li class="chip">K-Means</li><li class="chip">EDA</li></ul>
+      </article>
+
+      <article class="card spotlight wk-mini" data-tags="ml" data-reveal>
+        <div class="wk-mini__top"><span class="chip chip--accent">ML &middot; Regression</span><span class="wk-mini__icon" aria-hidden="true"><svg><use href="#i-github"/></svg></span></div>
+        <h4 class="wk-mini__title"><a href="https://github.com/mohitrajrathor/insurance_premium_forcasting" target="_blank" rel="noopener">Insurance Premium Forecasting</a></h4>
+        <p>Healthcare cost prediction: a Linear Regression baseline against tuned XGBoost, with EDA, statistical analysis and explainable insights.</p>
+        <ul class="chips"><li class="chip">XGBoost</li><li class="chip">scikit-learn</li><li class="chip">Statistics</li></ul>
+      </article>
+
+      <article class="card spotlight wk-mini" data-tags="fullstack" data-reveal style="--d:80">
+        <div class="wk-mini__top"><span class="chip chip--accent">Full-stack</span><span class="wk-mini__icon" aria-hidden="true"><svg><use href="#i-github"/></svg></span></div>
+        <h4 class="wk-mini__title"><a href="https://github.com/mohitrajrathor/parking_app_v2" target="_blank" rel="noopener">Parkly</a></h4>
+        <p>Parking management with live slot booking, Leaflet maps, payments and scheduled email reports via Celery.</p>
+        <ul class="chips"><li class="chip">Flask</li><li class="chip">Vue.js</li><li class="chip">Celery</li><li class="chip">Redis</li><li class="chip">JWT</li><li class="chip">Docker Compose</li></ul>
+      </article>
+
+      <article class="card spotlight wk-mini" data-tags="fullstack" data-reveal style="--d:160">
+        <div class="wk-mini__top"><span class="chip chip--accent">Full-stack</span><span class="wk-mini__icon" aria-hidden="true"><svg><use href="#i-github"/></svg></span></div>
+        <h4 class="wk-mini__title"><a href="https://github.com/mohitrajrathor/HomeEase" target="_blank" rel="noopener">HomeEase</a></h4>
+        <p>A three-role household-services marketplace (admin, professional, customer) with bookings, approvals and reviews.</p>
+        <ul class="chips"><li class="chip">Flask</li><li class="chip">Jinja2</li><li class="chip">SQLite</li><li class="chip">Bootstrap</li></ul>
+      </article>
+
+      <article class="card spotlight wk-mini wk-mini--wide" data-tags="ml" data-reveal>
+        <div class="wk-mini__top"><span class="chip chip--accent">Deep learning &middot; Kaggle</span><span class="wk-mini__icon wk-mini__icon--none muted mono">PyTorch</span></div>
+        <h4 class="wk-mini__title">Kaggle deep learning</h4>
+        <ul class="wk-sub">
+          <li><b>Apple leaf disease</b><span>4-class, weighted F1. ResNet18 &rarr; EfficientNet-B0 &rarr; ResNet50 &rarr; a ResNet50 + EfficientNet-B0 ensemble, transfer learning on a Tesla P100.</span></li>
+          <li><b>Monocular depth</b><span>U-Net with a pretrained EfficientNet-B3 encoder; RMSE + gradient loss, AdamW, cosine annealing, 30 epochs.</span></li>
+          <li><b>Multilingual ASR</b><span>Whisper-medium inference pipeline with librosa at 16 kHz.</span></li>
+        </ul>
+      </article>
+
+      <article class="card spotlight wk-mini" data-tags="mlops" data-reveal style="--d:80">
+        <div class="wk-mini__top"><span class="chip chip--accent">MLOps &middot; IIT Madras</span><span class="wk-mini__icon wk-mini__icon--none muted mono">coursework</span></div>
+        <h4 class="wk-mini__title">MLOps coursework</h4>
+        <p>Reproducible DVC + GCS pipelines, a Feast feature store on Vertex AI, MLflow registry, Kubernetes, and an event-driven GCS &rarr; Cloud Functions &rarr; Pub/Sub pipeline.</p>
+        <ul class="chips"><li class="chip">DVC</li><li class="chip">Feast</li><li class="chip">MLflow</li><li class="chip">Kubernetes</li><li class="chip">Pub/Sub</li></ul>
+      </article>
+    </div>
+  </div>
+</section>

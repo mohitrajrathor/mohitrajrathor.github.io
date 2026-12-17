@@ -1,776 +1,1597 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mohit Raj Rathor — AI Engineer · Voice AI, RAG &amp; Agentic Systems</title>
-  <meta name="description" content="Mohit Raj Rathor is an AI engineer from IIT Madras who builds voice AI agents, RAG chatbots, agentic automations and ML pipelines — from prototype to production. Available for freelance projects and full-time roles." />
+  <title>Mohit Raj Rathor - AI Engineer | Voice AI, RAG and Agentic Systems</title>
+  <meta name="description" content="Mohit Raj Rathor is an AI engineer from IIT Madras who builds real-time voice AI agents, RAG platforms, self-healing agentic pipelines and MLOps systems - from prototype to production." />
   <meta name="author" content="Mohit Raj Rathor" />
-  <meta name="theme-color" content="#F7F5F0" />
+  <meta name="theme-color" content="#07080c" />
   <link rel="canonical" href="https://mohitrajrathor.github.io/" />
-
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Mohit Raj Rathor — AI Engineer" />
-  <meta property="og:description" content="I build AI agents that listen, reason and get work done. Voice AI, RAG chatbots, agentic automation and MLOps." />
+  <meta property="og:title" content="Mohit Raj Rathor - AI Engineer" />
+  <meta property="og:description" content="I build AI systems that listen, reason and ship. Voice AI, RAG, agents and MLOps." />
   <meta property="og:url" content="https://mohitrajrathor.github.io/" />
   <meta property="og:image" content="https://mohitrajrathor.github.io/assets/images/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@MohitRajRathor1" />
-
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.css" />
-  <link rel="stylesheet" href="assets/css/style.css" />
-
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" />
   <script>
-    // Hide animated elements only when JS runs; fall back to visible content if libraries fail to load.
-    document.documentElement.classList.add('js');
-    setTimeout(function () {
-      if (!document.documentElement.classList.contains('anim-ready')) document.documentElement.classList.remove('js');
-    }, 2500);
+    (function(){var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;document.documentElement.classList.add('js');setTimeout(function(){if(!document.documentElement.classList.contains('anim-ready'))document.documentElement.classList.remove('js')},3000);})();
   </script>
-
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Mohit Raj Rathor",
-    "url": "https://mohitrajrathor.github.io/",
-    "image": "https://mohitrajrathor.github.io/assets/images/profile_sq.jpg",
-    "jobTitle": "AI Engineer",
-    "email": "mailto:mohitrajrathor@gmail.com",
-    "address": { "@type": "PostalAddress", "addressCountry": "IN", "addressRegion": "Rajasthan" },
-    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Indian Institute of Technology Madras" },
-    "knowsAbout": ["Voice AI", "Large Language Models", "Retrieval-Augmented Generation", "Agentic AI", "LangGraph", "MLOps", "FastAPI"],
-    "sameAs": [
-      "https://github.com/mohitrajrathor",
-      "https://www.linkedin.com/in/mohitrajrathor/",
-      "https://x.com/MohitRajRathor1"
-    ]
-  }
+  {"@context":"https://schema.org","@type":"Person","name":"Mohit Raj Rathor","url":"https://mohitrajrathor.github.io/","image":"https://mohitrajrathor.github.io/assets/images/profile_sq.jpg","jobTitle":"AI Engineer","email":"mailto:mohitrajrathor@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Jhalawar","addressRegion":"Rajasthan","addressCountry":"IN"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Indian Institute of Technology Madras"},"knowsAbout":["Voice AI","Large Language Models","Retrieval-Augmented Generation","Agentic AI","LangGraph","MLOps","FastAPI","PyTorch"],"sameAs":["https://github.com/mohitrajrathor","https://www.linkedin.com/in/mohitrajrathor/","https://x.com/MohitRajRathor1"]}
   </script>
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/hero.css" />
+  <link rel="stylesheet" href="assets/css/experience.css" />
+  <link rel="stylesheet" href="assets/css/work.css" />
+  <link rel="stylesheet" href="assets/css/skills.css" />
+  <link rel="stylesheet" href="assets/css/contact.css" />
 </head>
-
 <body>
-  <!-- Icon sprite -->
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+
+  <!-- Shared icon sprite: use <svg><use href="#i-NAME"/></svg> -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
-      <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
-      <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol>
-      <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></symbol>
-      <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9"/></symbol>
-      <symbol id="i-arrow-r" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
-      <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></g></symbol>
-      <symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
-      <symbol id="i-mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></g></symbol>
-      <symbol id="i-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12a8.5 8.5 0 0 1-12.3 7.6L3.5 20.5l1-4.4A8.5 8.5 0 1 1 20.5 12Z"/><path d="M8.5 10.5h7M8.5 14h4.5"/></g></symbol>
-      <symbol id="i-flow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="7" height="6" rx="1.5"/><rect x="14" y="14.5" width="7" height="6" rx="1.5"/><path d="M6.5 9.5V13a2 2 0 0 0 2 2H14M17.5 14.5V11a2 2 0 0 0-2-2H10"/></g></symbol>
-      <symbol id="i-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 3.5v17h17"/><path d="m7.5 15 4-4.5 3 3 5-6"/></g></symbol>
-      <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
-      <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
-      <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></g></symbol>
-      <symbol id="i-cap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5Z"/><path d="M6.5 11v4.5c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3V11M21.5 9v5"/></g></symbol>
-      <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 19.5 6v5.5c0 4.7-3.2 8-7.5 9.5-4.3-1.5-7.5-4.8-7.5-9.5V6Z"/><path d="m9 12 2 2 4-4"/></g></symbol>
-      <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
-      <symbol id="i-badge" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14 -1.5 7 5-2.5 5 2.5-1.5-7"/></g></symbol>
+      <symbol id="i-arrow-ur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+      <symbol id="i-arrow-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24" fill="currentColor"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+      <symbol id="i-terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 17 6-5-6-5M12 19h8"/></symbol>
+      <symbol id="i-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></symbol>
+      <symbol id="i-badge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></symbol>
     </defs>
   </svg>
 
-  <div class="progress" aria-hidden="true"><span></span></div>
-
-  <!-- ================= NAV ================= -->
   <header class="nav" id="nav">
-    <div class="nav__inner container">
-      <a href="#top" class="brand" aria-label="Mohit Raj Rathor — home">
-        <span class="brand__mark">M</span>
-        <span class="brand__name">Mohit Raj Rathor</span>
-      </a>
+    <div class="container nav__inner">
+      <a href="#top" class="brand" aria-label="Mohit Raj Rathor - home"><span class="brand__mark">M</span><span>Mohit Raj Rathor</span></a>
       <nav class="nav__links" aria-label="Primary">
-        <a href="#services">Services</a>
-        <a href="#work">Work</a>
         <a href="#experience">Experience</a>
+        <a href="#work">Work</a>
+        <a href="#skills">Skills</a>
+        <a href="#lab">Lab</a>
         <a href="#about">About</a>
+        <a href="#contact">Contact</a>
       </nav>
-      <div class="nav__cta">
-        <a href="assets/resume/Mohit-Raj-Rathor-Resume.pdf" class="link-quiet" target="_blank" rel="noopener">Resume</a>
-        <a href="#contact" class="btn btn--primary btn--sm">Let's talk</a>
-        <button class="nav__toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-          <span></span><span></span>
-        </button>
+      <div class="nav__actions">
+        <button class="cmd-trigger" data-cmd-open aria-label="Open command palette"><svg width="16" height="16"><use href="#i-terminal"/></svg><span class="cmd-label">Quick jump</span><span class="kbd">Ctrl K</span></button>
+        <button class="icon-btn" data-theme-toggle aria-label="Toggle light and dark theme"><svg class="theme-moon"><use href="#i-moon"/></svg><svg class="theme-sun"><use href="#i-sun"/></svg></button>
+        <a class="btn btn--primary btn--sm" href="assets/resume/Mohit-Raj-Rathor-Resume.pdf" target="_blank" rel="noopener"><svg><use href="#i-download"/></svg>Resume</a>
+        <button class="icon-btn nav__burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><svg><use href="#i-menu"/></svg></button>
       </div>
-    </div>
-    <div class="mobile-menu" id="mobile-menu" hidden>
-      <a href="#services">Services</a>
-      <a href="#work">Work</a>
-      <a href="#experience">Experience</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-      <a href="assets/resume/Mohit-Raj-Rathor-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
     </div>
   </header>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile">
+    <a href="#experience">Experience</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#lab">Lab</a><a href="#about">About</a><a href="#contact">Contact</a>
+    <a href="assets/resume/Mohit-Raj-Rathor-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+  </nav>
 
-  <main id="top">
-    <!-- ================= HERO ================= -->
-    <section class="hero">
-      <div class="hero__bg" aria-hidden="true">
-        <div class="blob blob--a"></div>
-        <div class="blob blob--b"></div>
-        <div class="grid-lines"></div>
+  <main id="main">
+<section id="top" class="hero" aria-labelledby="hero-title">
+  <div class="hero-aurora" aria-hidden="true">
+    <div class="hero-aurora__layer">
+      <span class="hero-blob hero-blob--a"></span>
+      <span class="hero-blob hero-blob--b"></span>
+      <span class="hero-blob hero-blob--c"></span>
+    </div>
+  </div>
+
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="hero-pill" data-reveal><span class="dot-live" aria-hidden="true"></span>Open to AI/ML roles and freelance</p>
+
+      <h1 id="hero-title" class="h-display hero-title" data-reveal style="--d:80">
+        I build AI that<br />
+        <span class="hero-rot serif" data-words="listens,retrieves,plans,recovers"><span class="hero-rot__word is-on">listens</span></span>, reasons<br />
+        and ships.
+      </h1>
+
+      <p class="lead hero-lead" data-reveal style="--d:160">
+        I'm Mohit, an AI engineer from IIT Madras. Most recently I worked on real-time voice AI at DubCall: streaming speech-to-text, ~70 ms end-of-turn detection, failover that keeps calls alive, and the latency budgets in between. I also build RAG platforms, self-healing agents and MLOps pipelines.
+      </p>
+
+      <div class="hero-ctas" data-reveal style="--d:240">
+        <a class="btn btn--primary" href="#work">See my work<svg class="arrow"><use href="#i-arrow-ur"/></svg></a>
+        <a class="btn" href="assets/resume/Mohit-Raj-Rathor-Resume.pdf" target="_blank" rel="noopener"><svg><use href="#i-download"/></svg>Resume PDF</a>
+        <button class="btn btn--ghost" type="button" data-copy="mohitrajrathor@gmail.com" data-copy-msg="Email copied: mohitrajrathor@gmail.com"><svg><use href="#i-copy"/></svg>Copy email</button>
       </div>
 
-      <div class="container hero__inner">
-        <div class="hero__copy">
-          <a href="#contact" class="pill hero__pill" data-hero>
-            <span class="dot dot--live"></span>
-            Available for freelance projects &amp; full-time roles
-            <svg class="i i--sm"><use href="#i-arrow-r"/></svg>
-          </a>
+      <div class="hero-foot" data-reveal style="--d:320">
+        <ul class="hero-social" aria-label="Social links">
+          <li><a class="icon-btn" href="https://github.com/mohitrajrathor" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#i-github"/></svg></a></li>
+          <li><a class="icon-btn" href="https://www.linkedin.com/in/mohitrajrathor/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-linkedin"/></svg></a></li>
+          <li><a class="icon-btn" href="https://x.com/MohitRajRathor1" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg><use href="#i-x"/></svg></a></li>
+          <li><a class="icon-btn" href="mailto:mohitrajrathor@gmail.com" aria-label="Email mohitrajrathor@gmail.com"><svg><use href="#i-mail"/></svg></a></li>
+        </ul>
+        <ul class="hero-meta">
+          <li><svg aria-hidden="true"><use href="#i-cap"/></svg>IIT Madras, BS Data Science</li>
+          <li><svg aria-hidden="true"><use href="#i-pin"/></svg>Remote, India (IST)</li>
+          <li>English / Hindi / Hinglish</li>
+        </ul>
+      </div>
+    </div>
 
-          <h1 class="hero__title" data-hero-title>
-            I build AI agents that <em>listen</em>, <em>reason</em> and get real work done.
-          </h1>
-
-          <p class="hero__lead" data-hero>
-            AI engineer from <strong>IIT Madras</strong> building voice agents, RAG assistants and agentic
-            automations — from first prototype to dependable production systems. Most recently, I engineered
-            real-time voice AI at <strong>DubCall</strong>.
-          </p>
-
-          <div class="hero__actions" data-hero>
-            <a href="#contact" class="btn btn--primary magnetic">
-              Start a project <svg class="i"><use href="#i-arrow-r"/></svg>
-            </a>
-            <a href="#work" class="btn btn--ghost">See my work</a>
-          </div>
-
-          <ul class="hero__meta" data-hero>
-            <li><svg class="i"><use href="#i-cap"/></svg> BS Data Science, IIT Madras</li>
-            <li><svg class="i"><use href="#i-globe"/></svg> Remote · India (IST)</li>
-            <li><svg class="i"><use href="#i-mic"/></svg> English · Hindi · Hinglish</li>
-          </ul>
-        </div>
-
-        <!-- Live agent visual -->
-        <div class="hero__visual" data-hero-visual aria-hidden="true">
-          <div class="call-card">
-            <div class="call-card__head">
-              <div class="call-card__who">
-                <span class="avatar-ai"><svg class="i"><use href="#i-mic"/></svg></span>
-                <div>
-                  <p class="call-card__title">Voice agent</p>
-                  <p class="call-card__sub"><span class="dot dot--live"></span> Live · <span data-timer>00:00</span></p>
-                </div>
-              </div>
-              <span class="tag tag--soft">EN · HI</span>
-            </div>
-
-            <div class="wave" data-wave></div>
-
-            <div class="chat" data-chat>
-              <div class="bubble bubble--user">Yesterday I goes to the bank for my loan.</div>
-              <div class="bubble bubble--agent">Got it! Did they tell you how long the approval will take?</div>
-              <div class="fix-card">
-                <span class="fix-card__label">Grammar tip</span>
-                <p><s>goes</s> → <b>went</b> <span>past tense for “yesterday”</span></p>
-              </div>
-            </div>
-
-            <div class="call-card__foot">
-              <div class="metric"><span>End-of-turn</span><b>~70 ms</b></div>
-              <div class="metric"><span>Pipeline</span><b>STT → LLM → TTS</b></div>
-            </div>
-          </div>
-
-          <div class="float-chip float-chip--a"><svg class="i"><use href="#i-flow"/></svg> LangGraph agents</div>
-          <div class="float-chip float-chip--b"><svg class="i"><use href="#i-chat"/></svg> RAG · pgvector</div>
-          <div class="float-chip float-chip--c"><svg class="i"><use href="#i-shield"/></svg> Guardrails built-in</div>
-        </div>
+    <div class="hero-visual" data-reveal="scale" style="--d:200">
+      <div class="hero-id">
+        <span class="hero-avatar"><img src="assets/images/profile_sq.jpg" alt="Portrait of Mohit Raj Rathor" width="56" height="56" loading="eager" decoding="async" /></span>
+        <span class="hero-id__txt"><strong>Mohit Raj Rathor</strong><span>AI Engineer, Voice AI</span></span>
       </div>
 
-      <!-- Stack marquee -->
-      <div class="marquee" aria-label="Technologies I work with">
-        <div class="marquee__track">
-          <span>Python</span><span>FastAPI</span><span>LangGraph</span><span>LangChain</span><span>Amazon Bedrock</span>
-          <span>GCP Cloud Run</span><span>PostgreSQL + pgvector</span><span>Pipecat</span><span>WebRTC</span>
-          <span>React</span><span>Vue 3</span><span>Docker</span><span>MLflow</span><span>DVC</span><span>XGBoost</span><span>Hugging Face</span>
+      <figure class="window hero-console" aria-label="Simulated voice agent console">
+        <div class="window__bar"><i></i><i></i><i></i><span>voice-agent / call-demo</span><span class="hero-sim">SIMULATION</span></div>
+        <div class="window__body hero-console__body">
+          <div class="hero-console__top">
+            <span class="hero-live"><span class="dot-live" aria-hidden="true"></span><span data-hero-state>caller speaking</span></span>
+            <span class="hero-lang mono">lang: hi-en (Hinglish)</span>
+          </div>
+          <div class="hero-wave">
+            <canvas class="hero-wave__cv" aria-hidden="true"></canvas>
+          </div>
+          <ol class="hero-pipe" aria-label="Pipeline stages">
+            <li data-stage="stt">STT</li><li data-stage="eot">End-of-turn</li><li data-stage="llm">LLM</li><li data-stage="tts">TTS</li>
+          </ol>
+          <div class="hero-tx" aria-live="off">
+            <p class="hero-tx__line hero-tx__line--user"><b>Caller</b><span data-tx="0">Haan hello, mujhe kal subah Dr. Mehta ke saath appointment chahiye.</span></p>
+            <p class="hero-tx__line hero-tx__line--agent"><b>Agent</b><span data-tx="1">Bilkul! Kal subah 10:30 ka slot free hai. Confirm kar doon?</span></p>
+            <p class="hero-tx__line hero-tx__line--user"><b>Caller</b><span data-tx="2">Haan, okay.</span><em class="hero-tag">backchannel, not a barge-in</em></p>
+          </div>
+          <dl class="hero-tele">
+            <div><dt>STT final</dt><dd><span data-tele="stt" data-min="160" data-max="290">210</span> ms</dd></div>
+            <div class="is-key"><dt>End-of-turn p50</dt><dd>~<span data-tele="eot" data-min="62" data-max="78">70</span> ms</dd></div>
+            <div><dt>LLM first token</dt><dd><span data-tele="llm" data-min="340" data-max="560">420</span> ms</dd></div>
+            <div><dt>TTS first byte</dt><dd><span data-tele="tts" data-min="120" data-max="230">160</span> ms</dd></div>
+          </dl>
+          <p class="hero-note">Demo simulation. Numbers jitter within illustrative ranges; the ~70 ms end-of-turn p50 is the measured production figure.</p>
         </div>
+      </figure>
+    </div>
+  </div>
+
+  <a class="hero-scroll" href="#experience" aria-label="Scroll to experience"><span></span></a>
+</section>
+
+<section class="hero-stats" aria-label="Headline numbers">
+  <div class="container">
+    <ul class="hero-stats__grid">
+      <li data-reveal><strong>~<span data-count="70">70</span><small>ms</small></strong><span>p50 end-of-turn detection</span></li>
+      <li data-reveal style="--d:80"><strong>~<span data-count="1">1</span><small>s</small></strong><span>faster final transcripts</span></li>
+      <li data-reveal style="--d:160"><strong><span data-count="13">13</span></strong><span>framework releases upgraded</span></li>
+      <li data-reveal style="--d:240"><strong><span data-count="1754">1,754</span></strong><span>mypy-error baseline ratcheted</span></li>
+      <li data-reveal style="--d:320"><strong><span data-count="3">3</span></strong><span>prod outages fixed in 2 days</span></li>
+    </ul>
+  </div>
+  <div class="hero-marquee" aria-label="Technologies I work with">
+    <ul class="hero-marquee__track">
+      <li>Python</li><li>FastAPI</li><li>LangGraph</li><li>LangChain</li><li>Pipecat</li><li>WebRTC</li><li>PyTorch</li><li>PostgreSQL + pgvector</li><li>Redis</li><li>Docker</li><li>AWS Bedrock</li><li>GCP Cloud Run</li><li>MLflow</li><li>DVC</li><li>React</li><li>Next.js</li><li>TypeScript</li><li>Deepgram</li><li>Sarvam AI</li><li>XGBoost</li>
+    </ul>
+    <ul class="hero-marquee__track" aria-hidden="true">
+      <li>Python</li><li>FastAPI</li><li>LangGraph</li><li>LangChain</li><li>Pipecat</li><li>WebRTC</li><li>PyTorch</li><li>PostgreSQL + pgvector</li><li>Redis</li><li>Docker</li><li>AWS Bedrock</li><li>GCP Cloud Run</li><li>MLflow</li><li>DVC</li><li>React</li><li>Next.js</li><li>TypeScript</li><li>Deepgram</li><li>Sarvam AI</li><li>XGBoost</li>
+    </ul>
+  </div>
+</section>
+
+<button class="bot" type="button" data-cmd-open aria-label="Open command palette (friendly robot)">
+  <span class="bot__bubble" aria-hidden="true">Psst, press <b>Ctrl K</b></span>
+  <svg class="bot__svg" viewBox="0 0 80 84" aria-hidden="true">
+    <defs>
+      <linearGradient id="bot-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--accent)"/><stop offset="1" style="stop-color:var(--accent-2)"/></linearGradient>
+    </defs>
+    <line x1="40" y1="14" x2="40" y2="5" stroke="url(#bot-g)" stroke-width="3" stroke-linecap="round"/>
+    <circle class="bot__ant" cx="40" cy="5" r="4" style="fill:var(--accent-3)"/>
+    <g class="bot__arm"><rect x="66" y="42" width="7" height="18" rx="3.5" fill="url(#bot-g)"/></g>
+    <rect x="7" y="44" width="7" height="14" rx="3.5" fill="url(#bot-g)"/>
+    <rect x="12" y="14" width="56" height="50" rx="20" fill="url(#bot-g)"/>
+    <rect x="18" y="22" width="44" height="30" rx="14" style="fill:var(--bg)"/>
+    <g class="bot__eyes"><g class="bot__eye"><ellipse cx="31" cy="37" rx="4.2" ry="5.2" style="fill:var(--accent-2)"/></g><g class="bot__eye"><ellipse cx="49" cy="37" rx="4.2" ry="5.2" style="fill:var(--accent-2)"/></g></g>
+    <circle cx="24" cy="47" r="2.6" style="fill:var(--accent-3)" opacity=".55"/><circle cx="56" cy="47" r="2.6" style="fill:var(--accent-3)" opacity=".55"/>
+    <path class="bot__mouth" d="M36 46 q4 3.4 8 0" style="stroke:var(--accent-2)" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <ellipse cx="40" cy="78" rx="18" ry="3.5" style="fill:var(--text)" opacity=".12"/>
+  </svg>
+</button>
+
+<div class="cmdk" id="cmdk" hidden>
+  <div class="cmdk__scrim" data-cmd-close></div>
+  <div class="cmdk__panel" role="dialog" aria-modal="true" aria-labelledby="cmdk-title">
+    <h2 id="cmdk-title" class="visually-hidden">Command palette</h2>
+    <div class="cmdk__head">
+      <svg aria-hidden="true"><use href="#i-terminal"/></svg>
+      <input class="cmdk__input" type="text" role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Search, or type > for terminal" aria-label="Search commands" />
+      <button class="kbd cmdk__esc" type="button" data-cmd-close aria-label="Close command palette">Esc</button>
+    </div>
+    <ul class="cmdk__list" id="cmdk-list" role="listbox" aria-label="Commands"></ul>
+    <div class="cmdk__term" role="log" aria-live="polite" hidden></div>
+    <div class="cmdk__foot"><span><span class="kbd">&uarr;</span><span class="kbd">&darr;</span> navigate</span><span><span class="kbd">Enter</span> select</span><span><span class="kbd">&gt;</span> terminal</span></div>
+  </div>
+</div>
+
+<section id="experience" class="section xp" aria-labelledby="xp-title">
+  <svg width="0" height="0" class="visually-hidden" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="xp-i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></symbol>
+      <symbol id="xp-i-echo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12h2M8 8v8M12 5v14M16 9v6M20 11v2"/><path d="M3 3l18 18" opacity=".55"/></symbol>
+      <symbol id="xp-i-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h2l2-5 3 10 3-12 3 9 2-4h3"/></symbol>
+      <symbol id="xp-i-turn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M10 9v6M14 9v6"/></symbol>
+      <symbol id="xp-i-brain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.6L12 15l-1.8-4.4L5.5 9l4.7-1.4L12 3Z"/><path d="M18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9L18 15Z"/></symbol>
+      <symbol id="xp-i-speaker" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4V9Z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+      <symbol id="xp-i-ear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9a5 5 0 0 1 10 0c0 3-3 4-3 7a3 3 0 0 1-5.5 1.6"/><path d="M10 9.5a2 2 0 0 1 4 0c0 1.2-1 1.6-1.4 2.5"/></symbol>
+      <symbol id="xp-i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="xp-i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
+      <symbol id="xp-i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></symbol>
+      <symbol id="xp-i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 10h8M8 13h5"/></symbol>
+      <symbol id="xp-i-loop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/></symbol>
+      <symbol id="xp-i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></symbol>
+      <symbol id="xp-i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17a8 8 0 1 1 16 0"/><path d="m12 17 4-5"/></symbol>
+      <symbol id="xp-i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6.5 6.5 0 0 1 3.5 6"/></symbol>
+      <symbol id="xp-i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="container">
+    <header class="section-head" data-reveal>
+      <span class="eyebrow"><span class="num">01 /</span> Experience</span>
+      <h2 id="xp-title" class="h-section">Shipping voice AI that <span class="serif grad-text">real customers</span> talk to.</h2>
+      <p class="lead">Production voice AI is unforgiving. Callers notice every extra 100&nbsp;ms of silence and every dropped word. At DubCall I worked on the real-time pipeline behind collections, clinic and insurance calls in Hindi, English and Hinglish, and on the failure paths that keep a call alive when a provider doesn't.</p>
+    </header>
+
+    <!-- ===== Anatomy of a voice call ===== -->
+    <figure class="xp-anatomy window" data-reveal="scale" aria-labelledby="xp-anatomy-title">
+      <div class="window__bar">
+        <i></i><i></i><i></i>
+        <span>dubcall / realtime-pipeline</span>
+        <span class="xp-bar__sim"><span class="dot-live" aria-hidden="true"></span>simulation, not live data</span>
       </div>
-    </section>
 
-    <!-- ================= STATS ================= -->
-    <section class="section stats">
-      <div class="container">
-        <div class="stats__grid">
-          <div class="stat" data-reveal>
-            <p class="stat__num"><span>~</span><span data-count="70">70</span><small>ms</small></p>
-            <p class="stat__label">p50 end-of-turn detection in production voice calls</p>
-          </div>
-          <div class="stat" data-reveal>
-            <p class="stat__num"><span>~</span><span data-count="1">1</span><small>s</small></p>
-            <p class="stat__label">faster live transcripts after moving to streaming speech-to-text</p>
-          </div>
-          <div class="stat" data-reveal>
-            <p class="stat__num"><span data-count="12">12</span><small>+</small></p>
-            <p class="stat__label">AI, ML and full-stack projects designed and shipped</p>
-          </div>
-          <div class="stat" data-reveal>
-            <p class="stat__num"><span data-count="13">13</span></p>
-            <p class="stat__label">certifications, incl. AWS Academy Generative AI &amp; ML</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= SERVICES ================= -->
-    <section class="section" id="services">
-      <div class="container">
-        <div class="section__head">
-          <p class="eyebrow" data-reveal>What I can build for you</p>
-          <h2 class="section__title" data-split>AI that fits into your business, <em>not the other way around.</em></h2>
-          <p class="section__lead" data-reveal>Whether you're a startup testing an idea or a team automating a workflow, I take you from a clear problem to a working, measurable system.</p>
-        </div>
-
-        <div class="services">
-          <article class="service" data-reveal>
-            <div class="service__icon"><svg class="i"><use href="#i-mic"/></svg></div>
-            <h3>Voice AI agents</h3>
-            <p>Phone and web voice agents that hold natural conversations in English, Hindi and Hinglish — handling interruptions, pauses and handoffs like a person would.</p>
-            <ul class="checklist">
-              <li><svg class="i"><use href="#i-check"/></svg> Inbound &amp; outbound call agents</li>
-              <li><svg class="i"><use href="#i-check"/></svg> Booking, reminders &amp; lead qualification</li>
-              <li><svg class="i"><use href="#i-check"/></svg> Telephony &amp; WebRTC integration</li>
-              <li><svg class="i"><use href="#i-check"/></svg> Latency &amp; call-quality dashboards</li>
-            </ul>
-          </article>
-
-          <article class="service" data-reveal>
-            <div class="service__icon"><svg class="i"><use href="#i-chat"/></svg></div>
-            <h3>RAG chatbots &amp; assistants</h3>
-            <p>Assistants grounded in your own documents, websites and FAQs — that answer accurately, stay on-topic and can be embedded anywhere.</p>
-            <ul class="checklist">
-              <li><svg class="i"><use href="#i-check"/></svg> Support &amp; internal knowledge bots</li>
-              <li><svg class="i"><use href="#i-check"/></svg> Multi-tenant platforms &amp; APIs</li>
-              <li><svg class="i"><use href="#i-check"/></svg> Safety guardrails &amp; filtering</li>
-              <li><svg class="i"><use href="#i-check"/></svg> Measured quality with RAGAS evals</li>
-            </ul>
-          </article>
-
-          <article class="service" data-reveal>
-            <div class="service__icon"><svg class="i"><use href="#i-flow"/></svg></div>
-            <h3>Agentic automation</h3>
-            <p>Agents that plan, write and run code, call your tools and recover from their own errors — so repetitive work quietly runs itself.</p>
-            <ul class="checklist">
-              <li><svg class="i"><use href="#i-check"/></svg> Natural-language data analysis</li>
-              <li><svg class="i"><use href="#i-check"/></svg> Workflow &amp; CI/CD automation</li>
-              <li><svg class="i"><use href="#i-check"/></svg> Tool, API &amp; database integrations</li>
-              <li><svg class="i"><use href="#i-check"/></svg> Sandboxed, secure code execution</li>
-            </ul>
-          </article>
-
-          <article class="service" data-reveal>
-            <div class="service__icon"><svg class="i"><use href="#i-chart"/></svg></div>
-            <h3>ML models &amp; MLOps</h3>
-            <p>Predictive models you can explain to stakeholders, shipped with reproducible pipelines and APIs your team can actually maintain.</p>
-            <ul class="checklist">
-              <li><svg class="i"><use href="#i-check"/></svg> Forecasting, risk &amp; segmentation</li>
-              <li><svg class="i"><use href="#i-check"/></svg> SHAP explainability</li>
-              <li><svg class="i"><use href="#i-check"/></svg> DVC + MLflow pipelines</li>
-              <li><svg class="i"><use href="#i-check"/></svg> FastAPI deployment on AWS / GCP</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= WORK ================= -->
-    <section class="section section--tint" id="work">
-      <div class="container">
-        <div class="section__head section__head--row">
+      <div class="xp-anatomy__body">
+        <div class="xp-anatomy__top">
           <div>
-            <p class="eyebrow" data-reveal>Selected work</p>
-            <h2 class="section__title" data-split>Case studies from <em>problem to production.</em></h2>
+            <h3 id="xp-anatomy-title" class="xp-anatomy__title">Anatomy of a voice call</h3>
+            <p class="xp-anatomy__hint">Select any stage to see what I built there.</p>
           </div>
-          <a href="https://github.com/mohitrajrathor" target="_blank" rel="noopener" class="btn btn--ghost" data-reveal>
-            <svg class="i"><use href="#i-github"/></svg> All repositories
-          </a>
-        </div>
-
-        <div class="cases">
-          <!-- 01 Analytics Agent -->
-          <article class="case">
-            <div class="case__body">
-              <div class="case__top">
-                <span class="case__index">01</span>
-                <span class="tag">Agentic AI · Data</span>
-              </div>
-              <h3 class="case__title">Analytics Agent</h3>
-              <p class="case__pitch">Ask your spreadsheet anything — get charts and an executive summary back.</p>
-              <p class="case__desc">Non-technical teams upload a CSV or Excel file and ask questions in plain English. A four-node LangGraph pipeline plans the analysis, writes Python, runs it inside an isolated cloud sandbox and returns interactive Plotly charts with a plain-English summary.</p>
-              <ul class="checklist checklist--tight">
-                <li><svg class="i"><use href="#i-check"/></svg> Self-healing: failed code is routed back to the Coder node and retried</li>
-                <li><svg class="i"><use href="#i-check"/></svg> Live progress streamed over SSE — planning, coding, executing</li>
-                <li><svg class="i"><use href="#i-check"/></svg> Deployed on GCP Cloud Run with Cloud SQL, GCS and Cloud Build CI/CD</li>
-              </ul>
-              <div class="tags">
-                <span>LangGraph</span><span>FastAPI</span><span>Llama 3.1 70B</span><span>E2B sandbox</span><span>PostgreSQL</span><span>Vue 3</span><span>GCP</span>
-              </div>
-              <a class="case__link" href="https://github.com/mohitrajrathor/datavibe-analytics-agent" target="_blank" rel="noopener">View on GitHub <svg class="i"><use href="#i-arrow-ur"/></svg></a>
-            </div>
-            <div class="case__visual case__visual--blue" aria-hidden="true">
-              <div class="pipeline">
-                <div class="node"><b>Planner</b><span>Builds the analysis plan</span></div>
-                <div class="node"><b>Coder</b><span>Writes pandas + Plotly</span></div>
-                <div class="node node--accent"><b>Executor</b><span>Runs in E2B sandbox</span></div>
-                <div class="node"><b>Presenter</b><span>Summarises for execs</span></div>
-                <div class="pipeline__retry">↺ retry on error</div>
-                <span class="pipeline__pulse"></span>
-              </div>
-            </div>
-          </article>
-
-          <!-- 02 kastu -->
-          <article class="case">
-            <div class="case__body">
-              <div class="case__top">
-                <span class="case__index">02</span>
-                <span class="tag">Voice AI · EdTech</span>
-              </div>
-              <h3 class="case__title">kastu</h3>
-              <p class="case__pitch">A patient voice partner for practising spoken English.</p>
-              <p class="case__desc">Indian English learners talk naturally with a voice agent that never interrupts to correct them. Instead, grammar fixes appear as quiet on-screen cards with the corrected phrase and a short explanation — keeping conversation flowing and confidence high.</p>
-              <ul class="checklist checklist--tight">
-                <li><svg class="i"><use href="#i-check"/></svg> Real-time audio over WebSockets: streaming ASR → LLM → neural TTS</li>
-                <li><svg class="i"><use href="#i-check"/></svg> Structured JSON replies from Amazon Bedrock with Guardrails</li>
-                <li><svg class="i"><use href="#i-check"/></svg> LangGraph turn coordinator and session state machine</li>
-              </ul>
-              <div class="tags">
-                <span>React 19</span><span>FastAPI</span><span>WebSockets</span><span>LangGraph</span><span>Bedrock</span><span>Transcribe</span><span>Polly</span><span>DynamoDB</span>
-              </div>
-              <a class="case__link" href="https://github.com/mohitrajrathor/kastu" target="_blank" rel="noopener">View on GitHub <svg class="i"><use href="#i-arrow-ur"/></svg></a>
-            </div>
-            <div class="case__visual case__visual--sage" aria-hidden="true">
-              <div class="mini-call">
-                <div class="mini-call__wave" data-wave="small"></div>
-                <div class="bubble bubble--user">I am working here since two years.</div>
-                <div class="fix-card">
-                  <span class="fix-card__label">Grammar tip</span>
-                  <p><s>am working … since</s> → <b>have been working … for</b></p>
-                </div>
-                <div class="bubble bubble--agent">That's great! What do you enjoy most about it?</div>
-              </div>
-            </div>
-          </article>
-
-          <!-- 03 QuickQues -->
-          <article class="case">
-            <div class="case__body">
-              <div class="case__top">
-                <span class="case__index">03</span>
-                <span class="tag">RAG · SaaS</span>
-              </div>
-              <h3 class="case__title">QuickQues</h3>
-              <p class="case__pitch">Turn your documents into a chatbot you can embed anywhere.</p>
-              <p class="case__desc">A multi-tenant platform to create chatbots on custom knowledge bases — PDF, DOCX, TXT or web pages — and ship them through API keys or shareable chat links, with every bot's data fully isolated.</p>
-              <ul class="checklist checklist--tight">
-                <li><svg class="i"><use href="#i-check"/></svg> pgvector with schema-isolated namespaces per tenant (migrated from Pinecone)</li>
-                <li><svg class="i"><use href="#i-check"/></svg> Toxicity guardrails on both user input and model output</li>
-                <li><svg class="i"><use href="#i-check"/></svg> RAGAS scoring for faithfulness, relevancy, precision and recall</li>
-              </ul>
-              <div class="tags">
-                <span>FastAPI</span><span>LangChain</span><span>pgvector</span><span>Groq Llama 3.3</span><span>Celery + Redis</span><span>Vue 3</span><span>Cloud Run</span>
-              </div>
-              <a class="case__link" href="https://github.com/mohitrajrathor/chatbot_saas" target="_blank" rel="noopener">View on GitHub <svg class="i"><use href="#i-arrow-ur"/></svg></a>
-            </div>
-            <div class="case__visual case__visual--sand" aria-hidden="true">
-              <div class="rag">
-                <div class="rag__docs">
-                  <span class="doc">PDF</span><span class="doc">DOCX</span><span class="doc">URL</span>
-                </div>
-                <div class="rag__arrow"></div>
-                <div class="rag__vec">
-                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-                  <span>pgvector</span>
-                </div>
-                <div class="rag__arrow"></div>
-                <div class="rag__answer">
-                  <p>“Refunds are processed within 5–7 business days.”</p>
-                  <span class="cite">Source · refund-policy.pdf</span>
-                  <div class="scores"><span>Faithfulness <b>●●●●○</b></span></div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- 04 Vidhi AI -->
-          <article class="case">
-            <div class="case__body">
-              <div class="case__top">
-                <span class="case__index">04</span>
-                <span class="tag">Legal-tech · RAG</span>
-              </div>
-              <h3 class="case__title">Vidhi AI</h3>
-              <p class="case__pitch">Indian law, explained in plain Hindi and English.</p>
-              <p class="case__desc">A legal-literacy assistant that retrieves relevant statutes and references, then explains rights, procedures and next steps in simple language — with clear disclaimers. Built for students and citizens who can't easily access legal help.</p>
-              <ul class="checklist checklist--tight">
-                <li><svg class="i"><use href="#i-check"/></svg> Retrieval-grounded answers via LangChain agents on AWS Bedrock</li>
-                <li><svg class="i"><use href="#i-check"/></svg> Step-by-step procedural guidance and document templates</li>
-                <li><svg class="i"><use href="#i-check"/></svg> Containerised with Docker and GitHub Actions CI/CD</li>
-              </ul>
-              <div class="tags">
-                <span>FastAPI</span><span>LangChain</span><span>AWS Bedrock</span><span>React</span><span>TypeScript</span><span>Docker</span>
-              </div>
-              <a class="case__link" href="https://github.com/mohitrajrathor/vidhi_ai" target="_blank" rel="noopener">View on GitHub <svg class="i"><use href="#i-arrow-ur"/></svg></a>
-            </div>
-            <div class="case__visual case__visual--rose" aria-hidden="true">
-              <div class="legal">
-                <div class="bubble bubble--user">मकान मालिक मेरा security deposit वापस नहीं कर रहा। क्या करूँ?</div>
-                <div class="legal__answer">
-                  <p class="legal__step"><b>1</b> Send a written legal notice asking for the deposit</p>
-                  <p class="legal__step"><b>2</b> Keep your rent agreement &amp; payment receipts ready</p>
-                  <p class="legal__step"><b>3</b> Approach the Rent Authority or Consumer Commission</p>
-                  <span class="cite">Grounded in retrieved legal sources · Not legal advice</span>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- 05 Credit Risk -->
-          <article class="case">
-            <div class="case__body">
-              <div class="case__top">
-                <span class="case__index">05</span>
-                <span class="tag">ML · MLOps · FinTech</span>
-              </div>
-              <h3 class="case__title">Credit Risk MLOps Pipeline</h3>
-              <p class="case__pitch">Explainable loan-default prediction, end to end.</p>
-              <p class="case__desc">A reproducible pipeline that benchmarks Logistic Regression, XGBoost and LightGBM with 5-fold cross-validation, promotes the best model through MLflow and serves predictions with per-feature SHAP explanations.</p>
-              <ul class="checklist checklist--tight">
-                <li><svg class="i"><use href="#i-check"/></svg> One-command reproduction with DVC: ingest → transform → train → evaluate</li>
-                <li><svg class="i"><use href="#i-check"/></svg> <code>/predict</code> and <code>/explain</code> endpoints with SHAP contributions</li>
-                <li><svg class="i"><use href="#i-check"/></svg> Dockerised FastAPI on GCP Cloud Run, CI/CD via GitHub Actions</li>
-              </ul>
-              <div class="tags">
-                <span>scikit-learn</span><span>XGBoost</span><span>LightGBM</span><span>MLflow</span><span>DVC</span><span>SHAP</span><span>FastAPI</span>
-              </div>
-              <a class="case__link" href="https://github.com/mohitrajrathor/credit_risk_mlops_pipeline" target="_blank" rel="noopener">View on GitHub <svg class="i"><use href="#i-arrow-ur"/></svg></a>
-            </div>
-            <div class="case__visual case__visual--blue" aria-hidden="true">
-              <div class="shap">
-                <p class="shap__title">Why this applicant scored <b>high risk</b></p>
-                <div class="shap__row"><span>loan_to_income</span><i style="--w:88%" class="pos"></i></div>
-                <div class="shap__row"><span>credit_history</span><i style="--w:64%" class="pos"></i></div>
-                <div class="shap__row"><span>interest_rate</span><i style="--w:47%" class="pos"></i></div>
-                <div class="shap__row"><span>emp_length</span><i style="--w:38%" class="neg"></i></div>
-                <div class="shap__row"><span>age</span><i style="--w:22%" class="neg"></i></div>
-                <p class="shap__note">Illustrative SHAP output</p>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <!-- More projects -->
-        <div class="more">
-          <h3 class="more__title" data-reveal>More projects</h3>
-          <div class="more__grid">
-            <a class="mini" href="https://github.com/mohitrajrathor/AutoLLM-Agent" target="_blank" rel="noopener" data-reveal>
-              <div class="mini__top"><span class="tag">Automation</span><svg class="i"><use href="#i-arrow-ur"/></svg></div>
-              <h4>AutoLLM-Agent</h4>
-              <p>An LLM agent that executes plain-English tasks inside CI pipelines, with sandboxed file access.</p>
-              <span class="mini__stack">Python · FastAPI · Docker</span>
-            </a>
-            <a class="mini" href="https://github.com/mohitrajrathor/rossmann_data_analytics" target="_blank" rel="noopener" data-reveal>
-              <div class="mini__top"><span class="tag">Analytics</span><svg class="i"><use href="#i-arrow-ur"/></svg></div>
-              <h4>Rossmann Retail Analytics</h4>
-              <p>Segmented 1,115 stores; surfaced 107 high-footfall underperformers and a 38.6% promo lift in slow months.</p>
-              <span class="mini__stack">Pandas · K-Means · Time series</span>
-            </a>
-            <a class="mini" href="https://github.com/mohitrajrathor/insurance_premium_forcasting" target="_blank" rel="noopener" data-reveal>
-              <div class="mini__top"><span class="tag">ML</span><svg class="i"><use href="#i-arrow-ur"/></svg></div>
-              <h4>Insurance Premium Forecasting</h4>
-              <p>Healthcare cost prediction comparing a linear baseline with a tuned XGBoost model and explainable insights.</p>
-              <span class="mini__stack">XGBoost · scikit-optimize · Statsmodels</span>
-            </a>
-            <div class="mini" data-reveal>
-              <div class="mini__top"><span class="tag">AgriTech · Team lead</span></div>
-              <h4>AgriAI</h4>
-              <p>Led a team building crop, fertiliser and yield models plus a RAG-based advisory assistant for farmers.</p>
-              <span class="mini__stack">Random Forest · LightGBM · XGBoost · FAISS</span>
-            </div>
-            <a class="mini" href="https://github.com/mohitrajrathor/parking_app_v2" target="_blank" rel="noopener" data-reveal>
-              <div class="mini__top"><span class="tag">Full-stack</span><svg class="i"><use href="#i-arrow-ur"/></svg></div>
-              <h4>Parkly</h4>
-              <p>Parking management with live slot booking, maps, payments and scheduled email reports.</p>
-              <span class="mini__stack">Flask · Vue · Celery · Redis</span>
-            </a>
-            <a class="mini" href="https://github.com/mohitrajrathor/HomeEase" target="_blank" rel="noopener" data-reveal>
-              <div class="mini__top"><span class="tag">Full-stack</span><svg class="i"><use href="#i-arrow-ur"/></svg></div>
-              <h4>HomeEase</h4>
-              <p>A three-role household-services marketplace with bookings, approvals and customer reviews.</p>
-              <span class="mini__stack">Flask · Jinja · SQLite</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= EXPERIENCE ================= -->
-    <section class="section" id="experience">
-      <div class="container exp">
-        <div class="exp__aside">
-          <p class="eyebrow" data-reveal>Experience</p>
-          <h2 class="section__title" data-split>Shipping AI that <em>real customers</em> talk to.</h2>
-          <p class="section__lead" data-reveal>Production voice AI is unforgiving — every 100 ms and every dropped word matters. Here's what I worked on.</p>
-        </div>
-
-        <div class="timeline">
-          <span class="timeline__line" aria-hidden="true"><span></span></span>
-
-          <article class="job" data-reveal>
-            <div class="job__head">
-              <div>
-                <h3>Software Engineer — Voice AI</h3>
-                <p class="job__org">DubCall · Voice AI platform for Indian businesses</p>
-              </div>
-              <span class="job__date">Oct 2026 — Nov 2026</span>
-            </div>
-            <p class="job__intro">Worked on a multilingual voice-agent platform used for customer calls in lending, healthcare booking, e-commerce and insurance.</p>
-            <ul class="job__list">
-              <li><b>Natural turn-taking:</b> integrated an adaptive end-of-turn model (~70 ms p50) that tolerates mid-sentence pauses, plus barge-in handling that ignores backchannels like “haan” and “okay”.</li>
-              <li><b>Faster, multilingual transcripts:</b> moved speech-to-text to real-time streaming with Hindi–English code-mix support — final transcripts arrive ~1 s sooner.</li>
-              <li><b>Reliability:</b> built speech-to-text failover with buffered audio replay and automatic fallback, plus per-provider circuit breakers that isolate issues to a single tenant.</li>
-              <li><b>Lower latency:</b> removed an LLM round trip per conversation step; benchmarked noise-suppression options and integrated echo cancellation instead.</li>
-              <li><b>Observability:</b> p50/p95 latency per stage (STT, LLM, TTS) and turn-quality metrics on an admin dashboard, with fault-injection tooling to test failure paths.</li>
-              <li><b>Platform &amp; safety:</b> upgraded the core real-time voice framework across 13 releases, hardened API and telephony security, added PII-scrubbed error reporting and empathetic call policies for sensitive conversations.</li>
+          <div class="xp-controls">
+            <ul class="xp-legend" aria-label="Packet legend">
+              <li><i class="xp-legend__dot xp-legend__dot--audio"></i>caller audio</li>
+              <li><i class="xp-legend__dot xp-legend__dot--text"></i>text / tokens</li>
+              <li><i class="xp-legend__dot xp-legend__dot--synth"></i>synth audio</li>
+              <li><i class="xp-legend__dot xp-legend__dot--buf"></i>buffered</li>
             </ul>
-            <div class="tags">
-              <span>Python</span><span>FastAPI</span><span>Pipecat</span><span>WebRTC</span><span>PostgreSQL</span><span>Redis</span><span>Next.js</span><span>Docker</span>
-            </div>
-          </article>
-
-          <article class="job" data-reveal>
-            <div class="job__head">
-              <div>
-                <h3>BS in Data Science &amp; Applications</h3>
-                <p class="job__org">Indian Institute of Technology Madras</p>
-              </div>
-              <span class="job__date">2022 — 2026</span>
-            </div>
-            <p class="job__intro">Degree requirements completed. Coursework in machine learning, deep learning, DBMS, software engineering and modern application development, with project work in ML practice and full-stack apps.</p>
-          </article>
-
-          <article class="job" data-reveal>
-            <div class="job__head">
-              <div>
-                <h3>WebOps Contributor</h3>
-                <p class="job__org">IIT Madras BS Degree</p>
-              </div>
-              <span class="job__date">2022 — 2023</span>
-            </div>
-            <p class="job__intro">Recognised for contributions to the programme's web operations team.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= PROCESS ================= -->
-    <section class="section section--tint" id="process">
-      <div class="container">
-        <div class="section__head">
-          <p class="eyebrow" data-reveal>How we'll work together</p>
-          <h2 class="section__title" data-split>A simple, <em>transparent</em> process.</h2>
-        </div>
-        <ol class="steps">
-          <li class="step" data-reveal>
-            <span class="step__num">01</span>
-            <h3>Discover</h3>
-            <p>A free call to understand your problem, data and constraints — and whether AI is even the right answer.</p>
-          </li>
-          <li class="step" data-reveal>
-            <span class="step__num">02</span>
-            <h3>Prototype</h3>
-            <p>A working demo on your real use case, fast, so you can see value before committing to a full build.</p>
-          </li>
-          <li class="step" data-reveal>
-            <span class="step__num">03</span>
-            <h3>Build &amp; ship</h3>
-            <p>Production-grade code with tests, evaluation, monitoring and deployment on your cloud of choice.</p>
-          </li>
-          <li class="step" data-reveal>
-            <span class="step__num">04</span>
-            <h3>Hand over &amp; support</h3>
-            <p>Clear documentation and a walkthrough for your team, plus iteration as real usage data comes in.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- ================= ABOUT ================= -->
-    <section class="section" id="about">
-      <div class="container about">
-        <div class="about__photo" data-reveal>
-          <div class="photo-frame">
-            <img src="assets/images/profile_sq.jpg" alt="Portrait of Mohit Raj Rathor" width="863" height="868" loading="lazy" />
-          </div>
-          <div class="photo-badge">
-            <span class="dot dot--live"></span>
-            <div><b>Open to work</b><span>Freelance · Full-time</span></div>
+            <button type="button" class="btn btn--sm xp-sim" aria-pressed="false" data-xp-sim hidden>
+              <span class="xp-sim__led" aria-hidden="true"></span><span data-xp-sim-label>Simulate STT failure</span>
+            </button>
           </div>
         </div>
 
-        <div class="about__copy">
-          <p class="eyebrow" data-reveal>About me</p>
-          <h2 class="section__title" data-split>Hi, I'm Mohit. I enjoy the hard part <em>between demo and dependable.</em></h2>
-          <p data-reveal>I'm an AI engineer finishing my BS in Data Science at IIT Madras. I've built voice agents that hold natural conversations in Hinglish, RAG systems that answer from your own documents, and agents that write — and fix — their own code.</p>
-          <p data-reveal>What I care about most are the unglamorous details: latency budgets, failure paths, evaluation and a clean handover. That's what turns an impressive demo into something your customers and team can actually trust.</p>
+        <div class="xp-diagram" data-xp-diagram>
+          <svg class="xp-wires" data-xp-wires aria-hidden="true"></svg>
+          <div class="xp-packets" data-xp-packets aria-hidden="true"></div>
 
-          <ul class="facts" data-reveal>
-            <li><svg class="i"><use href="#i-pin"/></svg><div><b>Based in</b><span>Rajasthan, India · works remotely</span></div></li>
-            <li><svg class="i"><use href="#i-globe"/></svg><div><b>Languages</b><span>English, Hindi</span></div></li>
-            <li><svg class="i"><use href="#i-cap"/></svg><div><b>Education</b><span>BS Data Science, IIT Madras</span></div></li>
-            <li><svg class="i"><use href="#i-badge"/></svg><div><b>Also</b><span>NCC ‘A’ Certificate holder</span></div></li>
+          <ol class="xp-pipe" aria-label="Real-time pipeline stages, in order">
+            <li class="xp-stage"><button type="button" class="xp-node" data-node="in" aria-controls="xp-details">
+              <span class="xp-node__ico"><svg><use href="#xp-i-phone"/></svg></span>
+              <span class="xp-node__txt"><span class="xp-node__name">Caller</span><span class="xp-node__sub">PSTN / WebRTC</span></span>
+              <span class="xp-node__idx">00</span>
+            </button></li>
+            <li class="xp-stage"><button type="button" class="xp-node" data-node="aec" aria-controls="xp-details">
+              <span class="xp-node__ico"><svg><use href="#xp-i-echo"/></svg></span>
+              <span class="xp-node__txt"><span class="xp-node__name">Echo cancel</span><span class="xp-node__sub">WebRTC AEC3</span></span>
+              <span class="xp-node__idx">01</span>
+            </button></li>
+            <li class="xp-stage"><button type="button" class="xp-node" data-node="stt" aria-controls="xp-details">
+              <span class="xp-node__ico"><svg><use href="#xp-i-wave"/></svg></span>
+              <span class="xp-node__txt"><span class="xp-node__name">Streaming STT</span><span class="xp-node__sub">Sarvam, Hinglish</span></span>
+              <span class="xp-node__idx">02</span>
+              <span class="xp-node__flag" aria-hidden="true">down</span>
+            </button></li>
+            <li class="xp-stage"><button type="button" class="xp-node" data-node="turn" aria-controls="xp-details">
+              <span class="xp-node__ico"><svg><use href="#xp-i-turn"/></svg></span>
+              <span class="xp-node__txt"><span class="xp-node__name">End of turn</span><span class="xp-node__sub">Smart Turn v3</span></span>
+              <span class="xp-node__idx">03</span>
+            </button></li>
+            <li class="xp-stage"><button type="button" class="xp-node" data-node="llm" aria-controls="xp-details">
+              <span class="xp-node__ico"><svg><use href="#xp-i-brain"/></svg></span>
+              <span class="xp-node__txt"><span class="xp-node__name">LLM</span><span class="xp-node__sub">GPT-4o, tool calls</span></span>
+              <span class="xp-node__idx">04</span>
+            </button></li>
+            <li class="xp-stage"><button type="button" class="xp-node" data-node="tts" aria-controls="xp-details">
+              <span class="xp-node__ico"><svg><use href="#xp-i-speaker"/></svg></span>
+              <span class="xp-node__txt"><span class="xp-node__name">TTS</span><span class="xp-node__sub">Sarvam / ElevenLabs</span></span>
+              <span class="xp-node__idx">05</span>
+            </button></li>
+            <li class="xp-stage"><button type="button" class="xp-node" data-node="out" aria-controls="xp-details">
+              <span class="xp-node__ico"><svg><use href="#xp-i-ear"/></svg></span>
+              <span class="xp-node__txt"><span class="xp-node__name">Caller hears</span><span class="xp-node__sub">barge-in gated</span></span>
+              <span class="xp-node__idx">06</span>
+            </button></li>
+          </ol>
+
+          <ul class="xp-side" aria-label="Side systems">
+            <li class="xp-side__item xp-side__item--fo"><button type="button" class="xp-node xp-node--side" data-node="fo" aria-controls="xp-details">
+              <span class="xp-side__head"><span class="xp-node__ico"><svg><use href="#xp-i-loop"/></svg></span><span class="xp-node__name">STT failover chain</span><span class="xp-side__state" data-xp-fo-state>standby</span></span>
+              <span class="xp-fo-chain" aria-hidden="true">
+                <span>buffer ~3 s</span><span>jittered reconnect</span><span>cold standby</span><span>replay</span>
+              </span>
+              <span class="xp-fo-buf" aria-hidden="true"><span class="xp-fo-buf__lbl">audio ring buffer / ~3 s</span><span class="xp-fo-buf__cells"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i></span></span>
+            </button></li>
+            <li class="xp-side__item xp-side__item--cb"><button type="button" class="xp-node xp-node--side" data-node="cb" aria-controls="xp-details">
+              <span class="xp-side__head"><span class="xp-node__ico"><svg><use href="#xp-i-bolt"/></svg></span><span class="xp-node__name">Circuit breakers</span></span>
+              <span class="xp-cb" aria-hidden="true">
+                <span class="xp-cb__row"><span>stt-primary</span><b data-xp-cb>closed</b></span>
+                <span class="xp-cb__row"><span>per key / tenant</span><b>closed</b></span>
+                <span class="xp-cb__gauge"><i></i><em>alert @ 80% of 20 conns</em></span>
+              </span>
+            </button></li>
+            <li class="xp-side__item xp-side__item--mx"><button type="button" class="xp-node xp-node--side" data-node="mx" aria-controls="xp-details">
+              <span class="xp-side__head"><span class="xp-node__ico"><svg><use href="#xp-i-chart"/></svg></span><span class="xp-node__name">Metrics</span><span class="xp-side__state">p50 / p95</span></span>
+              <span class="xp-mx" aria-hidden="true">
+                <span class="xp-mx__row"><span>stt</span><i style="--p50:38%;--p95:64%"></i></span>
+                <span class="xp-mx__row"><span>llm</span><i style="--p50:52%;--p95:86%"></i></span>
+                <span class="xp-mx__row"><span>tts</span><i style="--p50:30%;--p95:50%"></i></span>
+              </span>
+            </button></li>
           </ul>
         </div>
-      </div>
 
-      <div class="container">
-        <div class="skills" data-reveal>
-          <div class="skill-group">
-            <h4>AI &amp; LLMs</h4>
-            <p>LangGraph · LangChain · RAG · Agents &amp; tool calling · Prompt engineering · Guardrails · RAGAS · Hugging Face</p>
+        <div class="xp-lower">
+          <div class="xp-details" id="xp-details" aria-live="polite">
+            <article class="xp-detail" data-detail="in">
+              <p class="xp-detail__tag">stage 00 / transport</p>
+              <h4 class="xp-detail__title">Caller on PSTN or WebRTC</h4>
+              <p class="xp-detail__kpi"><b>3</b> prod web-call failures fixed in 2 days</p>
+              <ul class="xp-detail__list">
+                <li>Traced an unreachable TURN relay to a Docker gateway IP and fixed it, alongside the voicemail-prompt wipe and silent mid-call hang-ups.</li>
+                <li>Scoped WebRTC peer connections to the socket that created them.</li>
+                <li>Locked unauthenticated telephony webhooks and closed an SSRF in Asterisk ARI.</li>
+              </ul>
+              <p class="chips"><span class="chip">Vonage</span><span class="chip">Asterisk ARI</span><span class="chip">WebRTC (TURN)</span></p>
+            </article>
+            <article class="xp-detail" data-detail="aec">
+              <p class="xp-detail__tag">stage 01 / audio cleanup</p>
+              <h4 class="xp-detail__title">AEC3 over RNNoise, by benchmark</h4>
+              <p class="xp-detail__kpi"><b>+70-140 ms</b> speech-start latency avoided</p>
+              <ul class="xp-detail__list">
+                <li>Benchmarked RNNoise denoising and rejected it: +70-140 ms speech-start latency, worse on babble noise, about 6% CPU.</li>
+                <li>Integrated WebRTC AEC3 echo cancellation (via LiveKit) instead, so the agent stops hearing its own voice.</li>
+              </ul>
+              <p class="chips"><span class="chip">WebRTC AEC3</span><span class="chip">LiveKit</span></p>
+            </article>
+            <article class="xp-detail" data-detail="stt">
+              <p class="xp-detail__tag">stage 02 / speech to text</p>
+              <h4 class="xp-detail__title">Real-time streaming STT</h4>
+              <p class="xp-detail__kpi"><b>~1 s</b> faster final transcripts</p>
+              <ul class="xp-detail__list">
+                <li>Moved Sarvam STT to real-time streaming: 2-3 fragments became 1 final transcript, arriving about 1 s sooner than with server-side VAD.</li>
+                <li>Enabled Hinglish code-mix mode and fixed Hindi misdetection.</li>
+              </ul>
+              <p class="chips"><span class="chip">Sarvam AI</span><span class="chip">Deepgram</span><span class="chip">Pipecat</span></p>
+            </article>
+            <article class="xp-detail is-active" data-detail="turn">
+              <p class="xp-detail__tag">stage 03 / turn taking</p>
+              <h4 class="xp-detail__title">Smart Turn v3 end-of-turn detection</h4>
+              <p class="xp-detail__kpi"><b>~70 ms</b> p50 inference</p>
+              <ul class="xp-detail__list">
+                <li>Adaptive end-of-turn detection with the Smart Turn v3 ONNX model, so the agent replies when the caller is done, not when they pause.</li>
+                <li>Tolerates mid-sentence pauses of up to 1.2 s without cutting in.</li>
+                <li>Fixed a production silent-hangup bug along the way.</li>
+              </ul>
+              <p class="chips"><span class="chip">Smart Turn v3</span><span class="chip">ONNX</span><span class="chip">VAD</span></p>
+            </article>
+            <article class="xp-detail" data-detail="llm">
+              <p class="xp-detail__tag">stage 04 / reasoning</p>
+              <h4 class="xp-detail__title">GPT-4o with tool calls</h4>
+              <p class="xp-detail__kpi"><b>-1</b> LLM round trip per step</p>
+              <ul class="xp-detail__list">
+                <li>Removed one LLM round trip per conversation step by embedding the spoken reply in the transition tool call.</li>
+                <li>Added language-switch hysteresis and an empty-reply guard.</li>
+                <li>Distress policy for collections calls: bereavement means silence plus a human-review flag.</li>
+              </ul>
+              <p class="chips"><span class="chip">OpenAI GPT-4o</span><span class="chip">tool calling</span></p>
+            </article>
+            <article class="xp-detail" data-detail="tts">
+              <p class="xp-detail__tag">stage 05 / speech out</p>
+              <h4 class="xp-detail__title">TTS and backchannels</h4>
+              <p class="xp-detail__kpi"><b>0 ms</b> added for backchannels</p>
+              <ul class="xp-detail__list">
+                <li>Agent backchanneling from disk-cached TTS clips, so "mm-hmm" costs no extra latency.</li>
+                <li>Fixed a voicemail-prompt wipe bug, and the same bug in the OpenAI and Gemini realtime wrappers.</li>
+              </ul>
+              <p class="chips"><span class="chip">Sarvam AI</span><span class="chip">ElevenLabs</span></p>
+            </article>
+            <article class="xp-detail" data-detail="out">
+              <p class="xp-detail__tag">stage 06 / interruptions</p>
+              <h4 class="xp-detail__title">Barge-in that knows "haan" from "stop"</h4>
+              <p class="xp-detail__kpi"><b>0.8 s</b> interruption to stop</p>
+              <ul class="xp-detail__list">
+                <li>Barge-in gating ignores backchannels like "haan" and "okay" while the agent speaks, and stops on a 0.8 s interruption.</li>
+                <li>VAD presets tuned per transport: phone and web behave differently.</li>
+              </ul>
+              <p class="chips"><span class="chip">barge-in</span><span class="chip">VAD presets</span></p>
+            </article>
+            <article class="xp-detail" data-detail="fo">
+              <p class="xp-detail__tag">side system / resilience</p>
+              <h4 class="xp-detail__title">STT failover chain</h4>
+              <p class="xp-detail__kpi"><b>~3 s</b> of caller audio buffered and replayed</p>
+              <ul class="xp-detail__list">
+                <li>Jittered reconnects, a cold-standby fallback provider, and the last ~3 s of caller audio replayed so no words are lost.</li>
+                <li>Watchdog fires after 2 turns with no transcript.</li>
+                <li>Errors are classified instead of ending the call. Tested with a chaos relay that injects STT faults.</li>
+              </ul>
+              <p class="chips"><span class="chip">fault injection</span><span class="chip">Redis + ARQ</span></p>
+            </article>
+            <article class="xp-detail" data-detail="cb">
+              <p class="xp-detail__tag">side system / provider limits</p>
+              <h4 class="xp-detail__title">Concurrency and circuit breakers</h4>
+              <p class="xp-detail__kpi"><b>80%</b> alert on a 20-connection plan</p>
+              <ul class="xp-detail__list">
+                <li>Staggered socket opens, with an alert at 80% of a 20-connection plan limit.</li>
+                <li>Platform-wide circuit breaker per provider and API key, which isolates tenants with bad keys.</li>
+                <li>Patched tenant base_url API-key exfiltration.</li>
+              </ul>
+              <p class="chips"><span class="chip">circuit breaker</span><span class="chip">multi-tenant</span></p>
+            </article>
+            <article class="xp-detail" data-detail="mx">
+              <p class="xp-detail__tag">side system / observability</p>
+              <h4 class="xp-detail__title">Voice metrics</h4>
+              <p class="xp-detail__kpi"><b>p50 / p95</b> latency per stage</p>
+              <ul class="xp-detail__list">
+                <li>Per-stage latency (STT, LLM, TTS) at p50 and p95, plus turn-quality counters.</li>
+                <li>Superadmin dashboard on a Prometheus-ready metrics facade.</li>
+              </ul>
+              <p class="chips"><span class="chip">Prometheus-ready</span><span class="chip">Sentry</span></p>
+            </article>
           </div>
-          <div class="skill-group">
-            <h4>Voice AI</h4>
-            <p>Pipecat · Streaming STT/TTS · Turn detection · WebRTC · Telephony · Amazon Transcribe &amp; Polly</p>
-          </div>
-          <div class="skill-group">
-            <h4>Backend</h4>
-            <p>Python · FastAPI · WebSockets · SSE · SQLAlchemy · PostgreSQL · pgvector · Redis · Celery · Flask</p>
-          </div>
-          <div class="skill-group">
-            <h4>ML &amp; Data</h4>
-            <p>scikit-learn · XGBoost · LightGBM · SHAP · Pandas · PyTorch · Plotly · SQL · Power BI</p>
-          </div>
-          <div class="skill-group">
-            <h4>Cloud &amp; MLOps</h4>
-            <p>AWS (Bedrock, DynamoDB) · GCP (Cloud Run, Cloud SQL, GCS) · Docker · GitHub Actions · MLflow · DVC</p>
-          </div>
-          <div class="skill-group">
-            <h4>Frontend</h4>
-            <p>React · Vue 3 · TypeScript · Next.js · Tailwind CSS</p>
-          </div>
-        </div>
 
-        <div class="certs">
-          <h3 class="more__title" data-reveal>Certifications</h3>
-          <div class="certs__grid">
-            <a class="cert" data-reveal href="https://www.credly.com/badges/cd183e5e-172d-4fd0-b793-823ee9b1df37/public_url" target="_blank" rel="noopener"><span class="cert__org">AWS Academy</span><b>Generative AI Foundations</b><svg class="i"><use href="#i-arrow-ur"/></svg></a>
-            <a class="cert" data-reveal href="https://www.credly.com/badges/e0a333c5-badf-491c-b221-c224875cfbb4/public_url" target="_blank" rel="noopener"><span class="cert__org">AWS Academy</span><b>Machine Learning Foundations</b><svg class="i"><use href="#i-arrow-ur"/></svg></a>
-            <a class="cert" data-reveal href="https://www.credly.com/badges/70b4a952-12b9-47bf-aec2-4e01389247ce/public_url" target="_blank" rel="noopener"><span class="cert__org">AWS Academy</span><b>Cloud Foundations</b><svg class="i"><use href="#i-arrow-ur"/></svg></a>
-            <div class="cert" data-reveal><span class="cert__org">Kaggle × Google</span><b>5-Day AI Agents Intensive</b></div>
-            <a class="cert" data-reveal href="https://www.hackerrank.com/certificates/dc400b4496e0" target="_blank" rel="noopener"><span class="cert__org">HackerRank</span><b>SQL (Advanced)</b><svg class="i"><use href="#i-arrow-ur"/></svg></a>
-            <a class="cert" data-reveal href="https://simpli-web.app.link/e/fAyCTAbQ75b" target="_blank" rel="noopener"><span class="cert__org">Simplilearn</span><b>Machine Learning using Python</b><svg class="i"><use href="#i-arrow-ur"/></svg></a>
-            <a class="cert" data-reveal href="https://drive.google.com/file/d/1KnweVkBV9YkCEBIVZHnQZO29Br0DV6Gb/view" target="_blank" rel="noopener"><span class="cert__org">NPTEL · IIT Madras · Elite</span><b>Business Development: Start to Scale</b><svg class="i"><use href="#i-arrow-ur"/></svg></a>
-            <a class="cert" data-reveal href="https://drive.google.com/file/d/1Fv6qIewEHFSpJwBwEErXJepqKaiL8itN/view" target="_blank" rel="noopener"><span class="cert__org">NPTEL · IIT Kharagpur · Elite</span><b>Data Mining</b><svg class="i"><use href="#i-arrow-ur"/></svg></a>
-          </div>
-        </div>
-      </div>
-    </section>
+          <div class="xp-aside">
+            <div class="xp-log" role="log" aria-label="Simulated pipeline event log" data-xp-log>
+              <p class="xp-log__line"><span class="xp-log__k">route</span>primary STT, all providers healthy</p>
+            </div>
 
-    <!-- ================= FAQ ================= -->
-    <section class="section section--tint" id="faq">
-      <div class="container faq">
-        <div>
-          <p class="eyebrow" data-reveal>FAQ</p>
-          <h2 class="section__title" data-split>Good questions, <em>straight answers.</em></h2>
-        </div>
-        <div class="faq__list" data-reveal>
-          <details>
-            <summary>Do you take freelance projects? <svg class="i"><use href="#i-plus"/></svg></summary>
-            <p>Yes. I work with startups and businesses anywhere on voice agents, RAG chatbots, AI automations and ML models. Everything is remote, and I keep you updated with regular demos rather than long silences.</p>
-          </details>
-          <details>
-            <summary>Are you open to full-time roles? <svg class="i"><use href="#i-plus"/></svg></summary>
-            <p>Yes — I'm looking for AI/ML and GenAI engineering roles. You can <a href="assets/resume/Mohit-Raj-Rathor-Resume.pdf" target="_blank" rel="noopener">download my resume</a> or reach out directly.</p>
-          </details>
-          <details>
-            <summary>Can you work with our existing stack? <svg class="i"><use href="#i-plus"/></svg></summary>
-            <p>Most likely. I'm most productive in Python and FastAPI on AWS or GCP, with React, Vue or Next.js frontends — and I'm comfortable integrating with your existing APIs, databases and LLM providers.</p>
-          </details>
-          <details>
-            <summary>What do you need from me to get started? <svg class="i"><use href="#i-plus"/></svg></summary>
-            <p>Just a short description of the problem and what success looks like. If you have sample data, documents or call recordings, even better — we'll go through everything on a first call.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= CONTACT ================= -->
-    <section class="section contact" id="contact">
-      <div class="container">
-        <div class="contact__card">
-          <div class="contact__copy">
-            <p class="eyebrow eyebrow--light" data-reveal>Contact</p>
-            <h2 class="contact__title" data-split>Have an idea worth automating? <em>Let’s talk.</em></h2>
-            <p data-reveal>Tell me a little about your project or role. I'll get back to you with next steps.</p>
-
-            <div class="contact__links" data-reveal>
-              <a href="mailto:mohitrajrathor@gmail.com"><svg class="i"><use href="#i-mail"/></svg> mohitrajrathor@gmail.com</a>
-              <a href="https://www.linkedin.com/in/mohitrajrathor/" target="_blank" rel="noopener"><svg class="i"><use href="#i-linkedin"/></svg> LinkedIn</a>
-              <a href="https://github.com/mohitrajrathor" target="_blank" rel="noopener"><svg class="i"><use href="#i-github"/></svg> GitHub</a>
-              <a href="https://x.com/MohitRajRathor1" target="_blank" rel="noopener"><svg class="i"><use href="#i-x"/></svg> X / Twitter</a>
-              <a href="assets/resume/Mohit-Raj-Rathor-Resume.pdf" target="_blank" rel="noopener"><svg class="i"><use href="#i-download"/></svg> Resume (PDF)</a>
+            <div class="xp-budget">
+              <p class="xp-budget__head"><span>latency budget / one turn</span><span class="xp-budget__tag">illustrative</span></p>
+              <div class="xp-budget__bar" role="img" aria-label="Illustrative split of one turn's response time across STT, end of turn, LLM and TTS. Not measured data.">
+                <span class="xp-budget__seg xp-budget__seg--stt" data-seg="stt" style="--w:28">STT</span>
+                <span class="xp-budget__seg xp-budget__seg--turn" data-seg="turn" style="--w:10">turn</span>
+                <span class="xp-budget__seg xp-budget__seg--llm" data-seg="llm" style="--w:40">LLM</span>
+                <span class="xp-budget__seg xp-budget__seg--tts" data-seg="tts" style="--w:22">TTS</span>
+              </div>
+              <ul class="xp-budget__notes">
+                <li><b>STT</b> streaming: final transcript ~1 s sooner</li>
+                <li><b>turn</b> Smart Turn v3 at ~70 ms p50</li>
+                <li><b>LLM</b> one round trip removed per step</li>
+                <li><b>TTS</b> cached backchannels add 0 ms</li>
+              </ul>
             </div>
           </div>
+        </div>
 
-          <form class="form" id="contact-form" data-reveal novalidate>
-            <div class="form__row">
-              <label>
-                <span>Your name</span>
-                <input type="text" name="name" required autocomplete="name" placeholder="Jane Doe" />
-              </label>
-              <label>
-                <span>Email</span>
-                <input type="email" name="email" required autocomplete="email" placeholder="jane@company.com" />
-              </label>
+        <p class="xp-anatomy__foot">Runs on Pipecat, which I upgraded from v1.2.0 to v1.15.0 (13 minor versions) through a patch registry.</p>
+      </div>
+      <figcaption class="visually-hidden">Diagram of the DubCall real-time voice pipeline: caller audio flows through echo cancellation, streaming speech-to-text, end-of-turn detection, the LLM and text-to-speech back to the caller, supported by an STT failover chain, circuit breakers and per-stage metrics.</figcaption>
+    </figure>
+
+    <!-- ===== Timeline ===== -->
+    <div class="xp-tl" data-xp-tl>
+      <div class="xp-tl__track" aria-hidden="true"><span class="xp-tl__fill" data-xp-tl-fill></span></div>
+
+      <article class="xp-entry xp-entry--main" data-reveal>
+        <span class="xp-entry__dot" aria-hidden="true"></span>
+        <div class="xp-entry__card card spotlight">
+          <header class="xp-entry__head">
+            <div>
+              <p class="xp-entry__meta"><time datetime="2026-10">Oct 2026</time> - <time datetime="2026-11">Nov 2026</time> <span class="xp-entry__sep">/</span> remote internship</p>
+              <h3 class="h-card">Software Engineer, Voice AI <span class="xp-entry__at">at DubCall</span></h3>
             </div>
-            <fieldset class="form__choices">
-              <legend>I'm interested in</legend>
-              <label><input type="radio" name="topic" value="Freelance project" checked /><span>Freelance project</span></label>
-              <label><input type="radio" name="topic" value="Full-time role" /><span>Full-time role</span></label>
-              <label><input type="radio" name="topic" value="Collaboration" /><span>Collaboration</span></label>
-              <label><input type="radio" name="topic" value="Just saying hi" /><span>Just saying hi</span></label>
-            </fieldset>
-            <label>
-              <span>Message</span>
-              <textarea name="message" rows="4" required placeholder="What are you building, and how can I help?"></textarea>
-            </label>
-            <button type="submit" class="btn btn--light">Send message <svg class="i"><use href="#i-arrow-r"/></svg></button>
-            <p class="form__note" id="form-note">Opens your email app with the message pre-filled.</p>
-          </form>
+            <span class="chip chip--accent"><span class="dot-live" aria-hidden="true"></span>production voice AI</span>
+          </header>
+          <p class="xp-entry__lede">DubCall is a voice AI platform for Indian businesses and NBFCs: loan collections, clinic booking, e-commerce and insurance calls in Hindi, English and Hinglish, over phone (PSTN) and web (WebRTC).</p>
+
+          <ul class="xp-themes">
+            <li class="xp-theme" style="--c: var(--accent-2)">
+              <p class="xp-theme__head"><span class="xp-theme__ico"><svg aria-hidden="true"><use href="#xp-i-chat"/></svg></span>Conversation quality</p>
+              <p>Barge-in gating that ignores "haan" and "okay" and stops on a 0.8 s interruption. Smart Turn v3 end-of-turn at ~70 ms p50, tolerating 1.2 s pauses.</p>
+            </li>
+            <li class="xp-theme" style="--c: var(--ok)">
+              <p class="xp-theme__head"><span class="xp-theme__ico"><svg aria-hidden="true"><use href="#xp-i-loop"/></svg></span>Reliability</p>
+              <p>STT failover with ~3 s buffered replay, cold standby and a watchdog. Fixed 3 production web-call failures in 2 days.</p>
+            </li>
+            <li class="xp-theme" style="--c: var(--accent-4)">
+              <p class="xp-theme__head"><span class="xp-theme__ico"><svg aria-hidden="true"><use href="#xp-i-gauge"/></svg></span>Latency</p>
+              <p>Streaming STT: 2-3 fragments to 1 transcript, ~1 s faster. One LLM round trip removed per step by embedding the reply in the tool call.</p>
+            </li>
+            <li class="xp-theme" style="--c: var(--accent)">
+              <p class="xp-theme__head"><span class="xp-theme__ico"><svg aria-hidden="true"><use href="#xp-i-chart"/></svg></span>Observability</p>
+              <p>p50/p95 per-stage latency, turn-quality counters and a superadmin dashboard on a Prometheus-ready facade.</p>
+            </li>
+            <li class="xp-theme" style="--c: var(--danger)">
+              <p class="xp-theme__head"><span class="xp-theme__ico"><svg aria-hidden="true"><use href="#xp-i-shield"/></svg></span>Security</p>
+              <p>Closed an SSRF in Asterisk ARI, patched tenant API-key exfiltration and locked unauthenticated telephony webhooks.</p>
+            </li>
+            <li class="xp-theme" style="--c: var(--accent-3)">
+              <p class="xp-theme__head"><span class="xp-theme__ico"><svg aria-hidden="true"><use href="#xp-i-layers"/></svg></span>Platform</p>
+              <p>Upgraded vendored Pipecat v1.2.0 to v1.15.0 via a patch registry. Built the Next.js 15 marketing site with RBI/TRAI compliance section.</p>
+            </li>
+          </ul>
+
+          <ul class="chips xp-entry__stack" aria-label="DubCall stack">
+            <li class="chip">Python 3.12</li><li class="chip">FastAPI</li><li class="chip">async SQLAlchemy</li><li class="chip">PostgreSQL</li><li class="chip">Redis + ARQ</li><li class="chip">Pipecat</li><li class="chip">WebRTC</li><li class="chip">Vonage</li><li class="chip">Asterisk ARI</li><li class="chip">Sarvam AI</li><li class="chip">Deepgram</li><li class="chip">ElevenLabs</li><li class="chip">GPT-4o</li><li class="chip">Smart Turn v3</li><li class="chip">Next.js 15</li><li class="chip">TypeScript</li><li class="chip">Docker</li><li class="chip">GitHub Actions</li><li class="chip">mypy</li><li class="chip">Sentry</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="xp-entry" data-reveal>
+        <span class="xp-entry__dot" aria-hidden="true"></span>
+        <div class="xp-entry__card card spotlight">
+          <header class="xp-entry__head">
+            <div>
+              <p class="xp-entry__meta"><time datetime="2026-05">May 2026</time> term <span class="xp-entry__sep">/</span> DSAI Lab, IIT Madras</p>
+              <h3 class="h-card">Team Lead <span class="xp-entry__at">at AgriAI</span></h3>
+            </div>
+            <span class="chip"><svg class="xp-chip-ico" aria-hidden="true"><use href="#xp-i-users"/></svg>team of 6</span>
+          </header>
+          <p class="xp-entry__lede">Led a six-person team building AI decision support for farmers: crop recommendation (Random Forest), fertilizer suggestion (LightGBM + Optuna), yield prediction (XGBoost) and a RAG advisor (LangGraph, ChromaDB, Groq) with voice input in Hindi, Marathi, Gujarati and English.</p>
+        </div>
+      </article>
+
+      <article class="xp-entry" data-reveal>
+        <span class="xp-entry__dot" aria-hidden="true"></span>
+        <div class="xp-entry__card card spotlight">
+          <header class="xp-entry__head">
+            <div>
+              <p class="xp-entry__meta"><time datetime="2022-09">Sep 2022</time> - <time datetime="2023-08">Aug 2023</time> <span class="xp-entry__sep">/</span> Saranda House</p>
+              <h3 class="h-card">WebOps Contributor <span class="xp-entry__at">at IIT Madras BS</span></h3>
+            </div>
+            <a class="btn btn--ghost btn--sm" href="https://drive.google.com/file/d/1jrSYwvJkx15IPM1s5hoq5jdCqbrHNay4/view" target="_blank" rel="noopener">Certificate<svg class="arrow" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+          </header>
+          <p class="xp-entry__lede">Part of the WebOps team for Saranda House. Received a certificate of appreciation for technical contributions to the student body.</p>
+        </div>
+      </article>
+    </div>
+
+    <!-- ===== Engineering habits ===== -->
+    <div class="xp-habits" data-reveal>
+      <h3 class="xp-habits__title"><svg aria-hidden="true"><use href="#xp-i-code"/></svg>Engineering habits</h3>
+      <ul class="xp-habits__list">
+        <li class="xp-habit"><span class="xp-habit__num" data-count="1754">1,754</span><span class="xp-habit__txt">mypy errors as a CI ratchet baseline across 195 files: the count can only go down</span></li>
+        <li class="xp-habit"><span class="xp-habit__num">chaos</span><span class="xp-habit__txt">relay that injects STT faults, so failover is tested before a caller finds it</span></li>
+        <li class="xp-habit"><span class="xp-habit__num">PII</span><span class="xp-habit__txt">scrubbed from Sentry reports, with HTTP timeouts across the async audio path</span></li>
+        <li class="xp-habit"><span class="xp-habit__num">flags</span><span class="xp-habit__txt">for incremental rollouts instead of big-bang releases</span></li>
+        <li class="xp-habit"><span class="xp-habit__num"><span data-count="3">3</span>/2d</span><span class="xp-habit__txt">production web-call failures diagnosed and fixed in 2 days</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="work" class="section section--alt wk" aria-labelledby="wk-title">
+  <div class="container">
+
+    <!-- Section head -->
+    <div class="wk-head">
+      <div class="section-head wk-head__text" data-reveal>
+        <span class="eyebrow"><span class="num">02 /</span> Selected work</span>
+        <h2 id="wk-title" class="h-section">Case studies, from problem <span class="serif grad-text">to production.</span></h2>
+        <p class="lead">Five systems I designed and shipped end to end: agents that fix their own code, voice that listens without interrupting, RAG that keeps tenants apart, and ML you can explain. Each demo below is a small live model of the real thing.</p>
+      </div>
+      <a class="btn btn--ghost wk-head__btn" href="https://github.com/mohitrajrathor?tab=repositories" target="_blank" rel="noopener" data-reveal style="--d:120">
+        <svg aria-hidden="true"><use href="#i-github"/></svg>All repositories<svg class="arrow" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+      </a>
+    </div>
+
+    <!-- Filter bar -->
+    <div class="wk-filterbar" data-reveal style="--d:160">
+      <div class="wk-filters" role="group" aria-label="Filter projects by domain">
+        <button type="button" class="wk-filter" data-filter="all" aria-pressed="true">All <span class="wk-filter__n" aria-hidden="true">13</span></button>
+        <button type="button" class="wk-filter" data-filter="agents" aria-pressed="false">Agents <span class="wk-filter__n" aria-hidden="true">4</span></button>
+        <button type="button" class="wk-filter" data-filter="rag" aria-pressed="false">RAG <span class="wk-filter__n" aria-hidden="true">3</span></button>
+        <button type="button" class="wk-filter" data-filter="voice" aria-pressed="false">Voice AI <span class="wk-filter__n" aria-hidden="true">2</span></button>
+        <button type="button" class="wk-filter" data-filter="mlops" aria-pressed="false">MLOps <span class="wk-filter__n" aria-hidden="true">2</span></button>
+        <button type="button" class="wk-filter" data-filter="ml" aria-pressed="false">ML/DL <span class="wk-filter__n" aria-hidden="true">5</span></button>
+        <button type="button" class="wk-filter" data-filter="fullstack" aria-pressed="false">Full-stack <span class="wk-filter__n" aria-hidden="true">6</span></button>
+      </div>
+      <p class="wk-count mono" aria-live="polite"><span class="wk-count__badge" data-wk-count>13</span> <span data-wk-count-label>of 13 projects</span></p>
+    </div>
+
+    <!-- Featured case studies -->
+    <div class="wk-featured">
+
+      <!-- 01 Analytics Agent -->
+      <article class="card wk-case" data-tags="agents fullstack" data-reveal aria-labelledby="wk-c1">
+        <div class="wk-case__text">
+          <div class="wk-case__meta"><span class="wk-case__num" aria-hidden="true">01</span><span class="chip chip--accent">Agents &middot; LangGraph</span></div>
+          <h3 id="wk-c1" class="h-card">Analytics Agent <span class="muted wk-case__alias">(DataVibe)</span></h3>
+          <p class="wk-case__hook">Ask a spreadsheet anything; get charts and an executive summary back.</p>
+          <p class="wk-case__body">Most people with a CSV or Excel file have questions, not pandas skills. DataVibe takes a plain-English question, plans the analysis, writes Python and runs it in an E2B cloud sandbox, then returns interactive Plotly charts with a plain-English summary.</p>
+          <ul class="wk-hl">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Self-healing loop:</b> a 4-node LangGraph pipeline (Planner, Coder, Executor, Presenter) routes Executor errors back to Coder, up to 2 retries.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Live status over SSE</b>, with token-bucket rate limiting at 40 RPM for Llama 3.1 70B on NVIDIA NIM.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Persistent multi-turn memory</b> via langchain_postgres on an 8-table PostgreSQL schema, shipped on GCP Cloud Run with Cloud Build CI/CD.</span></li>
+          </ul>
+          <ul class="chips wk-case__stack" aria-label="Tech stack">
+            <li class="chip">LangGraph</li><li class="chip">Llama 3.1 70B</li><li class="chip">E2B</li><li class="chip">FastAPI</li><li class="chip">SQLAlchemy 2.0</li><li class="chip">Alembic</li><li class="chip">Vue 3</li><li class="chip">Cloud Run</li>
+          </ul>
+          <a class="btn btn--primary btn--sm" href="https://github.com/mohitrajrathor/datavibe-analytics-agent" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>View on GitHub<svg class="arrow" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+        </div>
+
+        <figure class="window wk-demo" data-demo="agent">
+          <figcaption class="visually-hidden">Animated demo: a question flows through Planner, Coder, Executor and Presenter nodes. When the Executor fails, the run loops back to the Coder and retries, then a bar chart and summary appear.</figcaption>
+          <div class="window__bar"><i></i><i></i><i></i><span>datavibe &middot; POST /analyze</span><span class="wk-bar-tag"><span class="dot-live"></span>SSE</span></div>
+          <div class="window__body wk-da">
+            <p class="wk-da__q"><span class="wk-prompt">ask</span> Which region grew fastest this year?</p>
+            <div class="wk-da__graph" aria-hidden="true">
+              <svg class="wk-da__loop" viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M62.5 2 C62.5 30 37.5 30 37.5 2"/></svg>
+              <div class="wk-node is-done"><b>Planner</b><small>plan</small></div>
+              <div class="wk-node is-done"><b>Coder</b><small>write</small></div>
+              <div class="wk-node is-done"><b>Executor</b><small>E2B</small></div>
+              <div class="wk-node is-done"><b>Presenter</b><small>chart</small></div>
+              <span class="wk-da__retry">on error &rarr; retry <b>1/2</b></span>
+              <span class="wk-da__token"></span>
+            </div>
+            <div class="wk-da__out">
+              <ol class="wk-log" aria-label="Stream log">
+                <li class="is-dim">event: open &middot; text/event-stream</li>
+                <li>planner &rarr; 3-step plan</li>
+                <li class="is-err">executor &times; KeyError: 'region_name'</li>
+                <li class="is-warn">coder &rarr; patched column (retry 1/2)</li>
+                <li class="is-ok">executor &check; exit 0 &middot; figure.json</li>
+                <li class="is-ok">event: done</li>
+              </ol>
+              <div class="wk-da__res">
+                <div class="wk-da__res-h"><span>chart</span><span class="muted">sample data</span></div>
+                <div class="wk-bars is-grown" aria-hidden="true">
+                  <span style="--h:.48"><em>N</em></span><span class="is-top" style="--h:.92"><em>S</em></span><span style="--h:.64"><em>E</em></span><span style="--h:.36"><em>W</em></span>
+                </div>
+                <p class="wk-da__sum"><b>Summary:</b> <span>South grew fastest; West dipped mid-year, then recovered.</span></p>
+              </div>
+            </div>
+          </div>
+        </figure>
+      </article>
+
+      <!-- 02 kastu -->
+      <article class="card wk-case wk-case--flip" data-tags="voice agents fullstack" data-reveal aria-labelledby="wk-c2">
+        <div class="wk-case__text">
+          <div class="wk-case__meta"><span class="wk-case__num" aria-hidden="true">02</span><span class="chip chip--accent">Voice AI &middot; Learning</span></div>
+          <h3 id="wk-c2" class="h-card">kastu</h3>
+          <p class="wk-case__hook">A spoken-English partner for Indian learners that never interrupts to correct you.</p>
+          <p class="wk-case__body">Learners freeze when every slip gets flagged mid-sentence. kastu keeps the conversation natural: the voice reply carries on, while grammar fixes appear as quiet on-screen cards with the corrected form and a short explanation.</p>
+          <ul class="wk-hl">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Browser audio pipeline:</b> 16 kHz PCM capture, chunked playback and a Canvas waveform on the Web Audio API.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Turn coordination</b> with FastAPI WebSockets, a LangGraph turn coordinator and a session state machine behind JWT auth.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>AWS voice loop:</b> Transcribe Streaming (en-IN), Bedrock Nova Pro with Guardrails and structured JSON, Polly Neural (voice Kajal).</span></li>
+          </ul>
+          <ul class="chips wk-case__stack" aria-label="Tech stack">
+            <li class="chip">React 19</li><li class="chip">TypeScript</li><li class="chip">Tailwind v4</li><li class="chip">Web Audio</li><li class="chip">FastAPI</li><li class="chip">WebSockets</li><li class="chip">LangGraph</li><li class="chip">Bedrock</li><li class="chip">DynamoDB</li>
+          </ul>
+          <a class="btn btn--primary btn--sm" href="https://github.com/mohitrajrathor/kastu" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>View on GitHub<svg class="arrow" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+        </div>
+
+        <figure class="window wk-demo" data-demo="kastu">
+          <figcaption class="visually-hidden">Animated demo: a learner says a sentence with a grammar mistake. The agent replies naturally while a small card shows the correction.</figcaption>
+          <div class="window__bar"><i></i><i></i><i></i><span>kastu &middot; live session</span><span class="wk-bar-tag"><span class="dot-live"></span>en-IN</span></div>
+          <div class="window__body wk-ks">
+            <div class="wk-ks__chat">
+              <p class="wk-bub wk-bub--user"><span class="wk-bub__who">You</span><span class="wk-bub__t">Yesterday I <mark>goes</mark> to the market with my brother.</span></p>
+              <p class="wk-bub wk-bub--bot"><span class="wk-bub__who">kastu</span><span class="wk-bub__t">Nice! What did you two buy there?</span></p>
+            </div>
+            <aside class="wk-ks__card is-in" aria-label="Grammar card">
+              <span class="wk-ks__label">quiet fix</span>
+              <p class="wk-ks__fix"><s>goes</s> <span aria-hidden="true">&rarr;</span> <b>went</b></p>
+              <p class="wk-ks__why">"Yesterday" sets the past tense, so use the past form.</p>
+            </aside>
+            <div class="wk-ks__mic">
+              <span class="wk-ks__micbtn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
+              <span class="wk-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="wk-ks__state mono">speaking</span>
+            </div>
+          </div>
+        </figure>
+      </article>
+
+      <!-- 03 QuickQues -->
+      <article class="card wk-case" data-tags="rag fullstack" data-reveal aria-labelledby="wk-c3">
+        <div class="wk-case__text">
+          <div class="wk-case__meta"><span class="wk-case__num" aria-hidden="true">03</span><span class="chip chip--accent">RAG &middot; Multi-tenant SaaS</span></div>
+          <h3 id="wk-c3" class="h-card">QuickQues</h3>
+          <p class="wk-case__hook">Turn documents into embeddable chatbots, one isolated tenant at a time.</p>
+          <p class="wk-case__body">Businesses want a chatbot over their own docs without data leaking between customers. QuickQues ingests PDF, DOCX, TXT and web pages in the background, stores embeddings in per-tenant pgvector schemas, and serves answers through API keys or share links.</p>
+          <ul class="wk-hl">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Tenant isolation:</b> schema-isolated namespaces per tenant on PostgreSQL + pgvector, migrated from Pinecone.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Guardrails both ways:</b> toxicity checks (unitary/toxic-bert) on user input and model output.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Measured, not guessed:</b> RAGAS evaluation for faithfulness, relevancy, precision and recall; Celery + Redis async ingestion.</span></li>
+          </ul>
+          <ul class="chips wk-case__stack" aria-label="Tech stack">
+            <li class="chip">LangChain</li><li class="chip">pgvector</li><li class="chip">Groq llama-3.3-70b</li><li class="chip">bge-small-en-v1.5</li><li class="chip">Celery</li><li class="chip">Redis</li><li class="chip">FastAPI</li><li class="chip">Vue 3</li><li class="chip">Cloud Run</li>
+          </ul>
+          <a class="btn btn--primary btn--sm" href="https://github.com/mohitrajrathor/chatbot_saas" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>View on GitHub<svg class="arrow" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+        </div>
+
+        <figure class="window wk-demo" data-demo="rag">
+          <figcaption class="visually-hidden">Animated demo: PDF, DOCX and web documents are chunked into vectors stored in a tenant's pgvector schema. A question retrieves the top three chunks and returns a cited answer with a faithfulness score.</figcaption>
+          <div class="window__bar"><i></i><i></i><i></i><span>quickques &middot; ingest &rarr; retrieve</span><span class="wk-bar-tag">tenant_a</span></div>
+          <div class="window__body wk-qq is-query">
+            <div class="wk-qq__stage">
+              <ul class="wk-qq__docs">
+                <li data-doc="0"><b class="wk-ft wk-ft--pdf">PDF</b>policy.pdf</li>
+                <li data-doc="1"><b class="wk-ft wk-ft--doc">DOCX</b>faq.docx</li>
+                <li data-doc="2"><b class="wk-ft wk-ft--url">URL</b>/help</li>
+              </ul>
+              <div class="wk-qq__pipe" aria-hidden="true"><span>chunk</span><span>embed</span></div>
+              <div class="wk-qq__store">
+                <p class="wk-qq__store-h"><span>pgvector</span> / tenant_a</p>
+                <div class="wk-qq__grid" aria-hidden="true"><i class="is-f c0 is-hit"></i><i class="is-f c2"></i><i class="is-f c1"></i><i class="is-f c0"></i><i></i><i class="is-f c1"></i><i class="is-f c2"></i><i class="is-f c0 is-hit"></i><i class="is-f c1"></i><i></i><i class="is-f c2"></i><i class="is-f c0"></i><i class="is-f c1"></i><i></i><i class="is-f c0"></i><i class="is-f c2"></i><i class="is-f c1"></i><i></i><i class="is-f c0 is-hit"></i><i class="is-f c2"></i><i></i><i class="is-f c1"></i><i></i><i class="is-f c2"></i></div>
+              </div>
+            </div>
+            <p class="wk-qq__ask"><span class="wk-prompt">Q</span> <span class="wk-qq__qt">How long is the refund window?</span></p>
+            <div class="wk-qq__ans">
+              <p><span class="wk-qq__at">Refunds are accepted within 14 days of delivery, if the item is unused.</span> <cite class="wk-qq__cite">policy.pdf &middot; chunk 7</cite></p>
+            </div>
+            <div class="wk-qq__meter">
+              <span class="mono">RAGAS faithfulness</span>
+              <span class="wk-meter" aria-hidden="true"><i style="--v:.9"></i></span>
+              <b class="mono wk-qq__score">0.90</b>
+            </div>
+            <p class="wk-note">Illustrative run on sample docs</p>
+          </div>
+        </figure>
+      </article>
+
+      <!-- 04 Vidhi AI -->
+      <article class="card wk-case wk-case--flip" data-tags="rag agents fullstack" data-reveal aria-labelledby="wk-c4">
+        <div class="wk-case__text">
+          <div class="wk-case__meta"><span class="wk-case__num" aria-hidden="true">04</span><span class="chip chip--accent">RAG &middot; Legal literacy</span></div>
+          <h3 id="wk-c4" class="h-card">Vidhi AI</h3>
+          <p class="wk-case__hook">Indian law, explained in plain Hindi and English.</p>
+          <p class="wk-case__body">Most people never read the law that governs their problem. Vidhi AI retrieves the relevant statutes and references first, then explains rights, procedures and next steps in plain language, with clear disclaimers.</p>
+          <ul class="wk-hl">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Retrieve, then explain:</b> LangChain agents on AWS Bedrock ground every answer in retrieved statutes and references.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Bilingual by design:</b> rights, procedures and next steps in plain Hindi or English.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Shipped properly:</b> FastAPI + React/TypeScript, containerised with Docker, GitHub Actions CI/CD.</span></li>
+          </ul>
+          <ul class="chips wk-case__stack" aria-label="Tech stack">
+            <li class="chip">LangChain</li><li class="chip">AWS Bedrock</li><li class="chip">RAG</li><li class="chip">FastAPI</li><li class="chip">React</li><li class="chip">TypeScript</li><li class="chip">Docker</li><li class="chip">GitHub Actions</li>
+          </ul>
+          <a class="btn btn--primary btn--sm" href="https://github.com/mohitrajrathor/vidhi_ai" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>View on GitHub<svg class="arrow" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+        </div>
+
+        <figure class="window wk-demo" data-demo="vidhi">
+          <figcaption class="visually-hidden">Animated demo: a question about a security deposit is answered step by step in English or Hindi, grounded in retrieved sources.</figcaption>
+          <div class="window__bar"><i></i><i></i><i></i><span>vidhi &middot; ask</span>
+            <span class="wk-lang" role="group" aria-label="Demo answer language">
+              <button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="hi" aria-pressed="false" lang="hi">हिं</button>
+            </span>
+          </div>
+          <div class="window__body wk-vd">
+            <p class="wk-bub wk-bub--user wk-vd__q"><span class="wk-bub__t" data-vd="q">My landlord is not returning my security deposit. What can I do?</span></p>
+            <div class="wk-vd__src">
+              <span class="wk-vd__srch mono" data-vd="srch">retrieved</span>
+              <span class="chip" data-vd-src>Rent agreement terms</span><span class="chip" data-vd-src>Model Tenancy Act, 2021</span><span class="chip" data-vd-src>State rent law</span>
+            </div>
+            <ol class="wk-vd__steps">
+              <li data-vd-step><span class="wk-vd__n">1</span><span>Check your rent agreement: the deposit amount, notice period and allowed deductions.</span></li>
+              <li data-vd-step><span class="wk-vd__n">2</span><span>Send a written request (email or letter) asking for the refund by a clear date. Keep proof.</span></li>
+              <li data-vd-step><span class="wk-vd__n">3</span><span>Still nothing? Send a legal notice, then approach the Rent Authority or a civil court in your state.</span></li>
+            </ol>
+            <p class="wk-vd__disc"><svg aria-hidden="true"><use href="#i-badge"/></svg>Grounded in retrieved sources - not legal advice</p>
+          </div>
+        </figure>
+      </article>
+
+      <!-- 05 Credit Risk MLOps -->
+      <article class="card wk-case" data-tags="mlops ml" data-reveal aria-labelledby="wk-c5">
+        <div class="wk-case__text">
+          <div class="wk-case__meta"><span class="wk-case__num" aria-hidden="true">05</span><span class="chip chip--accent">MLOps &middot; Explainable ML</span></div>
+          <h3 id="wk-c5" class="h-card">Credit Risk MLOps Pipeline</h3>
+          <p class="wk-case__hook">Explainable loan-default prediction, reproducible with one command.</p>
+          <p class="wk-case__body">A lender needs to know why an applicant is flagged, not just the score. This pipeline benchmarks three models, promotes the best one through MLflow and serves per-feature SHAP explanations next to every prediction, framed on Indian fintech / NBFC lending with CIBIL bureau data.</p>
+          <ul class="wk-hl">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Fair benchmark:</b> Logistic Regression vs XGBoost vs LightGBM with 5-fold CV; the best model is promoted via MLflow.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>One-command reproduction</b> with DVC: ingest, transform, train, evaluate.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Explanations as an API:</b> FastAPI /predict and /explain with per-feature SHAP, Docker on Cloud Run, GitHub Actions CI/CD.</span></li>
+          </ul>
+          <ul class="chips wk-case__stack" aria-label="Tech stack">
+            <li class="chip">XGBoost</li><li class="chip">LightGBM</li><li class="chip">SHAP</li><li class="chip">MLflow</li><li class="chip">DVC</li><li class="chip">FastAPI</li><li class="chip">Docker</li><li class="chip">Cloud Run</li>
+          </ul>
+          <a class="btn btn--primary btn--sm" href="https://github.com/mohitrajrathor/credit_risk_mlops_pipeline" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>View on GitHub<svg class="arrow" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+        </div>
+
+        <figure class="window wk-demo" data-demo="credit">
+          <figcaption class="visually-hidden">Animated demo: a DVC pipeline runs ingest, transform, train, evaluate and registers the model in MLflow. Below, an illustrative SHAP chart and a risk gauge respond to a loan-to-income slider.</figcaption>
+          <div class="window__bar"><i></i><i></i><i></i><span>credit-risk &middot; dvc repro</span><span class="wk-bar-tag">5-fold CV</span></div>
+          <div class="window__body wk-cr">
+            <ol class="wk-cr__pipe" aria-label="Pipeline stages">
+              <li class="is-done"><span class="wk-cr__dot"></span>ingest</li>
+              <li class="is-done"><span class="wk-cr__dot"></span>transform</li>
+              <li class="is-done"><span class="wk-cr__dot"></span>train</li>
+              <li class="is-done"><span class="wk-cr__dot"></span>evaluate</li>
+              <li class="is-done"><span class="wk-cr__dot"></span>MLflow</li>
+            </ol>
+            <p class="wk-cr__cmd mono"><span class="wk-prompt">$</span> dvc repro <span class="wk-cr__status is-ok">&check; best model promoted to registry</span></p>
+            <div class="wk-cr__grid">
+              <div class="wk-cr__shap">
+                <p class="wk-cr__h"><span>SHAP &middot; one applicant</span><span class="wk-note">Illustrative SHAP output</span></p>
+                <ul class="wk-shap" aria-label="Illustrative SHAP values">
+                  <li class="is-live" data-f="loan_to_income" data-v="0.09"><span>loan_to_income</span><span class="wk-shap__track"><i class="wk-shap__bar is-pos" style="left:50.0%;width:3.1%"></i></span><span class="wk-shap__v is-pos">+0.09</span></li>
+                  <li data-f="cibil_score" data-v="-0.55"><span>cibil_score</span><span class="wk-shap__track"><i class="wk-shap__bar is-neg" style="left:31.0%;width:19.0%"></i></span><span class="wk-shap__v is-neg">&minus;0.55</span></li>
+                  <li data-f="past_defaults" data-v="0.38"><span>past_defaults</span><span class="wk-shap__track"><i class="wk-shap__bar is-pos" style="left:50.0%;width:13.1%"></i></span><span class="wk-shap__v is-pos">+0.38</span></li>
+                  <li data-f="employment_years" data-v="-0.22"><span>employment_years</span><span class="wk-shap__track"><i class="wk-shap__bar is-neg" style="left:42.4%;width:7.6%"></i></span><span class="wk-shap__v is-neg">&minus;0.22</span></li>
+                  <li data-f="existing_emis" data-v="0.18"><span>existing_emis</span><span class="wk-shap__track"><i class="wk-shap__bar is-pos" style="left:50.0%;width:6.2%"></i></span><span class="wk-shap__v is-pos">+0.18</span></li>
+                </ul>
+                <p class="wk-shap__legend mono"><span class="is-neg">&larr; lowers risk</span><span class="is-pos">raises risk &rarr;</span></p>
+              </div>
+              <div class="wk-cr__gauge" data-band="medium" style="--r:28">
+                <svg viewBox="0 0 120 70" class="wk-gauge" aria-hidden="true">
+                  <path class="wk-gauge__track" d="M10 62 A50 50 0 0 1 110 62" pathLength="100"/>
+                  <path class="wk-gauge__fill" d="M10 62 A50 50 0 0 1 110 62" pathLength="100"/>
+                  <line class="wk-gauge__needle" x1="60" y1="62" x2="60" y2="20"/>
+                  <circle cx="60" cy="62" r="4" class="wk-gauge__hub"/>
+                </svg>
+                <p class="wk-gauge__val"><b data-cr-risk>28%</b> <span data-cr-band>medium</span></p>
+                <p class="wk-gauge__cap muted">default risk (illustrative)</p>
+                <label class="wk-cr__slider">
+                  <span class="mono">loan_to_income <b data-cr-lti>0.45</b></span>
+                  <input type="range" min="0.1" max="1.2" step="0.01" value="0.45" data-cr-input aria-label="loan_to_income ratio (illustrative)" />
+                </label>
+              </div>
+            </div>
+          </div>
+        </figure>
+      </article>
+    </div>
+
+    <!-- More projects -->
+    <div class="wk-more-head" data-wk-more>
+      <h3 class="wk-more-title">More projects</h3>
+      <p class="muted">Smaller builds, team work and coursework that shaped how I engineer.</p>
+    </div>
+    <div class="wk-grid">
+
+      <article class="card spotlight wk-mini" data-tags="agents" data-reveal>
+        <div class="wk-mini__top"><span class="chip chip--accent">Agents</span><span class="wk-mini__icon" aria-hidden="true"><svg><use href="#i-github"/></svg></span></div>
+        <h4 class="wk-mini__title"><a href="https://github.com/mohitrajrathor/AutoLLM-Agent" target="_blank" rel="noopener">AutoLLM-Agent</a></h4>
+        <p>An LLM agent that executes plain-English tasks inside CI pipelines, with sandboxed file access.</p>
+        <ul class="chips"><li class="chip">Python</li><li class="chip">FastAPI</li><li class="chip">Docker</li></ul>
+      </article>
+
+      <article class="card spotlight wk-mini" data-tags="ml rag voice" data-reveal style="--d:80">
+        <div class="wk-mini__top"><span class="chip chip--accent">ML &middot; RAG &middot; Team lead</span><span class="wk-mini__icon wk-mini__icon--none muted mono" title="No public repository">private</span></div>
+        <h4 class="wk-mini__title">AgriAI</h4>
+        <p>Led the team building smart-agriculture decision support at DSAI Lab, IIT Madras: 3 ML models plus a RAG advisor with voice input in 4 languages.</p>
+        <ul class="chips"><li class="chip">Random Forest</li><li class="chip">LightGBM + Optuna</li><li class="chip">XGBoost</li><li class="chip">LangGraph</li><li class="chip">ChromaDB</li><li class="chip">Groq</li></ul>
+      </article>
+
+      <article class="card spotlight wk-mini" data-tags="ml" data-reveal style="--d:160">
+        <div class="wk-mini__top"><span class="chip chip--accent">Analytics &middot; Capstone</span><span class="wk-mini__icon" aria-hidden="true"><svg><use href="#i-github"/></svg></span></div>
+        <h4 class="wk-mini__title"><a href="https://github.com/mohitrajrathor/rossmann_data_analytics" target="_blank" rel="noopener">Rossmann Retail Analytics</a></h4>
+        <p>1,115 stores, 1M+ daily records. K-Means segmentation found 107 high-footfall underperformers; promos lift sales +38.6% in slow months.</p>
+        <ul class="chips"><li class="chip">Pandas</li><li class="chip">K-Means</li><li class="chip">EDA</li></ul>
+      </article>
+
+      <article class="card spotlight wk-mini" data-tags="ml" data-reveal>
+        <div class="wk-mini__top"><span class="chip chip--accent">ML &middot; Regression</span><span class="wk-mini__icon" aria-hidden="true"><svg><use href="#i-github"/></svg></span></div>
+        <h4 class="wk-mini__title"><a href="https://github.com/mohitrajrathor/insurance_premium_forcasting" target="_blank" rel="noopener">Insurance Premium Forecasting</a></h4>
+        <p>Healthcare cost prediction: a Linear Regression baseline against tuned XGBoost, with EDA, statistical analysis and explainable insights.</p>
+        <ul class="chips"><li class="chip">XGBoost</li><li class="chip">scikit-learn</li><li class="chip">Statistics</li></ul>
+      </article>
+
+      <article class="card spotlight wk-mini" data-tags="fullstack" data-reveal style="--d:80">
+        <div class="wk-mini__top"><span class="chip chip--accent">Full-stack</span><span class="wk-mini__icon" aria-hidden="true"><svg><use href="#i-github"/></svg></span></div>
+        <h4 class="wk-mini__title"><a href="https://github.com/mohitrajrathor/parking_app_v2" target="_blank" rel="noopener">Parkly</a></h4>
+        <p>Parking management with live slot booking, Leaflet maps, payments and scheduled email reports via Celery.</p>
+        <ul class="chips"><li class="chip">Flask</li><li class="chip">Vue.js</li><li class="chip">Celery</li><li class="chip">Redis</li><li class="chip">JWT</li><li class="chip">Docker Compose</li></ul>
+      </article>
+
+      <article class="card spotlight wk-mini" data-tags="fullstack" data-reveal style="--d:160">
+        <div class="wk-mini__top"><span class="chip chip--accent">Full-stack</span><span class="wk-mini__icon" aria-hidden="true"><svg><use href="#i-github"/></svg></span></div>
+        <h4 class="wk-mini__title"><a href="https://github.com/mohitrajrathor/HomeEase" target="_blank" rel="noopener">HomeEase</a></h4>
+        <p>A three-role household-services marketplace (admin, professional, customer) with bookings, approvals and reviews.</p>
+        <ul class="chips"><li class="chip">Flask</li><li class="chip">Jinja2</li><li class="chip">SQLite</li><li class="chip">Bootstrap</li></ul>
+      </article>
+
+      <article class="card spotlight wk-mini wk-mini--wide" data-tags="ml" data-reveal>
+        <div class="wk-mini__top"><span class="chip chip--accent">Deep learning &middot; Kaggle</span><span class="wk-mini__icon wk-mini__icon--none muted mono">PyTorch</span></div>
+        <h4 class="wk-mini__title">Kaggle deep learning</h4>
+        <ul class="wk-sub">
+          <li><b>Apple leaf disease</b><span>4-class, weighted F1. ResNet18 &rarr; EfficientNet-B0 &rarr; ResNet50 &rarr; a ResNet50 + EfficientNet-B0 ensemble, transfer learning on a Tesla P100.</span></li>
+          <li><b>Monocular depth</b><span>U-Net with a pretrained EfficientNet-B3 encoder; RMSE + gradient loss, AdamW, cosine annealing, 30 epochs.</span></li>
+          <li><b>Multilingual ASR</b><span>Whisper-medium inference pipeline with librosa at 16 kHz.</span></li>
+        </ul>
+      </article>
+
+      <article class="card spotlight wk-mini" data-tags="mlops" data-reveal style="--d:80">
+        <div class="wk-mini__top"><span class="chip chip--accent">MLOps &middot; IIT Madras</span><span class="wk-mini__icon wk-mini__icon--none muted mono">coursework</span></div>
+        <h4 class="wk-mini__title">MLOps coursework</h4>
+        <p>Reproducible DVC + GCS pipelines, a Feast feature store on Vertex AI, MLflow registry, Kubernetes, and an event-driven GCS &rarr; Cloud Functions &rarr; Pub/Sub pipeline.</p>
+        <ul class="chips"><li class="chip">DVC</li><li class="chip">Feast</li><li class="chip">MLflow</li><li class="chip">Kubernetes</li><li class="chip">Pub/Sub</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="section" aria-labelledby="sk-title">
+  <div class="container">
+    <header class="section-head" data-reveal>
+      <span class="eyebrow"><span class="num">03 /</span> Toolkit</span>
+      <h2 id="sk-title" class="h-section">A stack chosen for <span class="serif grad-text">shipping</span>, not for show.</h2>
+      <p class="lead">Seven groups, one rule: every tool here earned its place in something that runs. Tap a skill with a dot to see exactly where it was proven.</p>
+    </header>
+
+    <div class="sk-constellation" aria-hidden="true" data-reveal="scale">
+      <canvas class="sk-canvas"></canvas>
+      <div class="sk-hubinfo">
+        <span class="sk-hubinfo__kicker mono">constellation</span>
+        <strong class="sk-hubinfo__name">Hover a hub</strong>
+        <span class="sk-hubinfo__count mono"></span>
+        <ul class="sk-hubinfo__list"></ul>
+      </div>
+      <p class="sk-constellation__hint mono">hover a hub &middot; nudge the nodes &middot; click a node for proof</p>
+    </div>
+
+    <div class="sk-board">
+      <div class="sk-groups">
+        <article class="card spotlight sk-group" data-group="ai" data-reveal style="--d:0">
+          <header class="sk-group__head">
+            <span class="sk-group__glyph" aria-hidden="true">&#x2726;</span>
+            <h3 class="sk-group__title">AI &amp; LLMs</h3>
+          </header>
+          <ul class="chips sk-chips">
+            <li><span class="chip" data-skill="LangGraph">LangGraph</span></li>
+            <li><span class="chip" data-skill="LangChain">LangChain</span></li>
+            <li><span class="chip" data-skill="RAG">RAG (hybrid BM25 + vector, RRF, reranking)</span></li>
+            <li><span class="chip" data-skill="Agents &amp; tool calling">Agents &amp; tool calling</span></li>
+            <li><span class="chip" data-skill="MCP">MCP</span></li>
+            <li><span class="chip" data-skill="Prompt engineering">Prompt engineering</span></li>
+            <li><span class="chip" data-skill="Guardrails">Guardrails</span></li>
+            <li><span class="chip" data-skill="RAGAS">RAGAS</span></li>
+            <li><span class="chip" data-skill="HF Transformers">Hugging Face Transformers</span></li>
+          </ul>
+        </article>
+
+        <article class="card spotlight sk-group" data-group="voice" data-reveal style="--d:80">
+          <header class="sk-group__head">
+            <span class="sk-group__glyph" aria-hidden="true">&#x223F;</span>
+            <h3 class="sk-group__title">Voice AI</h3>
+          </header>
+          <ul class="chips sk-chips">
+            <li><span class="chip" data-skill="Pipecat">Pipecat</span></li>
+            <li><span class="chip" data-skill="Streaming STT/TTS">Streaming STT/TTS</span></li>
+            <li><span class="chip" data-skill="Turn detection">Turn detection</span></li>
+            <li><span class="chip" data-skill="VAD">VAD</span></li>
+            <li><span class="chip" data-skill="Barge-in">Barge-in</span></li>
+            <li><span class="chip" data-skill="WebRTC">WebRTC</span></li>
+            <li><span class="chip" data-skill="Telephony">Telephony (Vonage, Asterisk)</span></li>
+            <li><span class="chip" data-skill="Sarvam">Sarvam</span></li>
+            <li><span class="chip" data-skill="Deepgram">Deepgram</span></li>
+            <li><span class="chip" data-skill="ElevenLabs">ElevenLabs</span></li>
+            <li><span class="chip" data-skill="Transcribe">Amazon Transcribe</span></li>
+            <li><span class="chip" data-skill="Polly">Amazon Polly</span></li>
+          </ul>
+        </article>
+
+        <article class="card spotlight sk-group" data-group="backend" data-reveal style="--d:0">
+          <header class="sk-group__head">
+            <span class="sk-group__glyph" aria-hidden="true">&#x2338;</span>
+            <h3 class="sk-group__title">Backend</h3>
+          </header>
+          <ul class="chips sk-chips">
+            <li><span class="chip" data-skill="Python">Python</span></li>
+            <li><span class="chip" data-skill="FastAPI">FastAPI</span></li>
+            <li><span class="chip" data-skill="WebSockets">WebSockets</span></li>
+            <li><span class="chip" data-skill="SSE">SSE</span></li>
+            <li><span class="chip" data-skill="SQLAlchemy">SQLAlchemy</span></li>
+            <li><span class="chip" data-skill="PostgreSQL">PostgreSQL</span></li>
+            <li><span class="chip" data-skill="pgvector">pgvector</span></li>
+            <li><span class="chip" data-skill="Redis">Redis</span></li>
+            <li><span class="chip" data-skill="Celery">Celery</span></li>
+            <li><span class="chip" data-skill="ARQ">ARQ</span></li>
+            <li><span class="chip" data-skill="Flask">Flask</span></li>
+            <li><span class="chip" data-skill="Java">Java (basics)</span></li>
+            <li><span class="chip" data-skill="Rust">Rust (learning)</span></li>
+          </ul>
+        </article>
+
+        <article class="card spotlight sk-group" data-group="ml" data-reveal style="--d:80">
+          <header class="sk-group__head">
+            <span class="sk-group__glyph" aria-hidden="true">&#x2207;</span>
+            <h3 class="sk-group__title">ML &amp; Data</h3>
+          </header>
+          <ul class="chips sk-chips">
+            <li><span class="chip" data-skill="PyTorch">PyTorch</span></li>
+            <li><span class="chip" data-skill="scikit-learn">scikit-learn</span></li>
+            <li><span class="chip" data-skill="XGBoost">XGBoost</span></li>
+            <li><span class="chip" data-skill="LightGBM">LightGBM</span></li>
+            <li><span class="chip" data-skill="SHAP">SHAP</span></li>
+            <li><span class="chip" data-skill="Optuna">Optuna</span></li>
+            <li><span class="chip" data-skill="Pandas">Pandas</span></li>
+            <li><span class="chip" data-skill="Plotly">Plotly</span></li>
+            <li><span class="chip" data-skill="SQL">SQL (HackerRank Advanced)</span></li>
+            <li><span class="chip" data-skill="Power BI">Power BI</span></li>
+            <li><span class="chip" data-skill="PySpark">PySpark</span></li>
+          </ul>
+        </article>
+
+        <article class="card spotlight sk-group" data-group="cloud" data-reveal style="--d:0">
+          <header class="sk-group__head">
+            <span class="sk-group__glyph" aria-hidden="true">&#x2601;</span>
+            <h3 class="sk-group__title">Cloud &amp; MLOps</h3>
+          </header>
+          <p class="sk-sub mono">AWS</p>
+          <ul class="chips sk-chips">
+            <li><span class="chip" data-skill="Bedrock">Bedrock</span></li>
+            <li><span class="chip" data-skill="SageMaker">SageMaker</span></li>
+            <li><span class="chip" data-skill="DynamoDB">DynamoDB</span></li>
+          </ul>
+          <p class="sk-sub mono">GCP</p>
+          <ul class="chips sk-chips">
+            <li><span class="chip" data-skill="Cloud Run">Cloud Run</span></li>
+            <li><span class="chip" data-skill="Cloud SQL">Cloud SQL</span></li>
+            <li><span class="chip" data-skill="GCS">GCS</span></li>
+            <li><span class="chip" data-skill="Vertex AI">Vertex AI</span></li>
+            <li><span class="chip" data-skill="Pub/Sub">Pub/Sub</span></li>
+          </ul>
+          <p class="sk-sub mono">Ship &amp; operate</p>
+          <ul class="chips sk-chips">
+            <li><span class="chip" data-skill="Docker">Docker</span></li>
+            <li><span class="chip" data-skill="Kubernetes">Kubernetes</span></li>
+            <li><span class="chip" data-skill="GitHub Actions">GitHub Actions</span></li>
+            <li><span class="chip" data-skill="MLflow">MLflow</span></li>
+            <li><span class="chip" data-skill="DVC">DVC</span></li>
+            <li><span class="chip" data-skill="Feast">Feast</span></li>
+            <li><span class="chip" data-skill="Sentry">Sentry</span></li>
+            <li><span class="chip" data-skill="mypy">mypy</span></li>
+          </ul>
+        </article>
+
+        <article class="card spotlight sk-group" data-group="frontend" data-reveal style="--d:80">
+          <header class="sk-group__head">
+            <span class="sk-group__glyph" aria-hidden="true">&#x25E7;</span>
+            <h3 class="sk-group__title">Frontend</h3>
+          </header>
+          <ul class="chips sk-chips">
+            <li><span class="chip" data-skill="React">React</span></li>
+            <li><span class="chip" data-skill="Next.js">Next.js</span></li>
+            <li><span class="chip" data-skill="Vue 3">Vue 3</span></li>
+            <li><span class="chip" data-skill="TypeScript">TypeScript</span></li>
+            <li><span class="chip" data-skill="Tailwind CSS">Tailwind CSS</span></li>
+          </ul>
+        </article>
+
+        <article class="card spotlight sk-group sk-group--wide" data-group="practice" data-reveal style="--d:0">
+          <header class="sk-group__head">
+            <span class="sk-group__glyph" aria-hidden="true">&#x2713;</span>
+            <h3 class="sk-group__title">Engineering practices</h3>
+          </header>
+          <ul class="chips sk-chips">
+            <li><span class="chip" data-skill="TDD">TDD</span></li>
+            <li><span class="chip" data-skill="Type-checking ratchets">CI type-checking ratchets</span></li>
+            <li><span class="chip" data-skill="Observability">Observability (p50/p95)</span></li>
+            <li><span class="chip" data-skill="Fault injection">Fault injection</span></li>
+            <li><span class="chip" data-skill="Security hardening">Security hardening (SSRF, secrets, PII)</span></li>
+            <li><span class="chip" data-skill="Flagged rollouts">Incremental rollouts behind flags</span></li>
+          </ul>
+        </article>
+      </div>
+
+      <aside class="sk-proof card" id="sk-proof" aria-labelledby="sk-proof-title" hidden>
+        <p class="sk-proof__kicker mono"><span class="sk-proof__pin" aria-hidden="true"></span> Where each skill was proven</p>
+        <div class="sk-proof__live" aria-live="polite">
+          <h3 class="sk-proof__title" id="sk-proof-title">Pick a skill</h3>
+          <div class="sk-proof__body">
+            <p class="muted">Skills marked with a dot link to real work. Try one of these:</p>
+          </div>
+        </div>
+        <div class="sk-proof__quick chips"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="lab" class="section section--alt" aria-labelledby="lab-title">
+  <div class="container">
+    <header class="section-head" data-reveal>
+      <span class="eyebrow"><span class="num">04 /</span> In the lab</span>
+      <h2 id="lab-title" class="h-section">What I'm <span class="serif grad-text">building</span> and learning right now.</h2>
+      <p class="lead">Side projects running in parallel, night-owl style. Unfinished on purpose: this is where the next production lessons come from.</p>
+    </header>
+
+    <div class="lab-bento">
+      <!-- Srioni -->
+      <article class="card spotlight lab-card lab-card--srioni" data-reveal style="--d:0">
+        <div class="lab-card__top">
+          <span class="lab-status lab-status--building"><i aria-hidden="true"></i>building</span>
+          <span class="lab-card__meta mono">Rust &middot; Linux (Wayland)</span>
+        </div>
+        <h3 class="h-card lab-card__title">Srioni <span class="serif muted">push-to-talk, for everything</span></h3>
+        <p class="lab-card__text">A voice productivity daemon. Hold a hotkey, speak, Groq Whisper transcribes, an LLM formats it as a prompt, message or email, and it auto-pastes where your cursor is.</p>
+
+        <div class="lab-srioni" data-step="pasted">
+          <div class="lab-srioni__keys" aria-hidden="true">
+            <span class="lab-key">Super</span><span class="lab-plus">+</span><span class="lab-key lab-key--space">Space</span>
+            <span class="lab-srioni__hold mono">hold to talk</span>
+          </div>
+
+          <div class="lab-pill" aria-hidden="true">
+            <span class="lab-pill__dot"></span>
+            <span class="lab-pill__bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="lab-pill__label mono">
+              <span class="lab-pill__l lab-pill__l--listening">listening</span>
+              <span class="lab-pill__l lab-pill__l--formatting">formatting</span>
+              <span class="lab-pill__l lab-pill__l--pasted">pasted &#x2713;</span>
+            </span>
+          </div>
+
+          <figure class="window lab-srioni__win">
+            <div class="window__bar"><i></i><i></i><i></i><span>compose &middot; mode: email</span></div>
+            <div class="window__body">
+              <p class="lab-raw mono"><span class="lab-raw__tag">heard</span> <span class="lab-raw__text">hey can you send me the deck by friday thanks</span></p>
+              <div class="lab-email">
+                <p>Hi,</p>
+                <p>Could you send me the deck by Friday?</p>
+                <p>Thanks,<br />Mohit</p>
+              </div>
+            </div>
+            <figcaption class="visually-hidden">Illustration: a spoken sentence is transcribed and formatted into a short email.</figcaption>
+          </figure>
+        </div>
+
+        <ul class="lab-feats">
+          <li><b>Memory</b> "save to memory" notes, auto-organized into Markdown topics</li>
+          <li><b>To-dos</b> with desktop reminders</li>
+          <li><b>Dashboard</b> React UI over a local API</li>
+        </ul>
+      </article>
+
+      <!-- Communication tutor -->
+      <article class="card spotlight lab-card lab-card--tutor" data-reveal style="--d:120">
+        <div class="lab-card__top">
+          <span class="lab-status lab-status--designing"><i aria-hidden="true"></i>designing</span>
+          <span class="lab-card__meta mono">kastu extension</span>
+        </div>
+        <h3 class="h-card lab-card__title">Communication tutor</h3>
+        <p class="lab-card__text">Extending kastu into a daily 15-20 minute practice loop for Indian exam aspirants.</p>
+
+        <div class="lab-loop">
+          <svg class="lab-ring" viewBox="0 0 140 140" aria-hidden="true">
+            <g class="lab-ring__segs" transform="rotate(-81 70 70)"><circle class="lab-ring__seg" cx="70" cy="70" r="56" stroke-dasharray="40.64 311.22" stroke-dashoffset="-0.00" /><circle class="lab-ring__seg" cx="70" cy="70" r="56" stroke-dasharray="40.64 311.22" stroke-dashoffset="-58.64" /><circle class="lab-ring__seg" cx="70" cy="70" r="56" stroke-dasharray="40.64 311.22" stroke-dashoffset="-117.29" /><circle class="lab-ring__seg" cx="70" cy="70" r="56" stroke-dasharray="40.64 311.22" stroke-dashoffset="-175.93" /><circle class="lab-ring__seg" cx="70" cy="70" r="56" stroke-dasharray="40.64 311.22" stroke-dashoffset="-234.57" /><circle class="lab-ring__seg" cx="70" cy="70" r="56" stroke-dasharray="40.64 311.22" stroke-dashoffset="-293.22" /></g>
+          </svg>
+          <div class="lab-ring__center" aria-hidden="true">
+            <span class="lab-ring__n mono">6 steps</span>
+            <span class="lab-ring__label">daily loop</span>
+          </div>
+        </div>
+        <ol class="lab-steps">
+          <li>Vocabulary</li>
+          <li>Current-affairs article</li>
+          <li>Comprehension</li>
+          <li>Handwritten summary (OCR)</li>
+          <li>Live voice discussion</li>
+          <li>Quiz</li>
+        </ol>
+
+        <div class="lab-cost">
+          <p class="lab-cost__num"><span class="mono">~$0.38-0.50</span> per session</p>
+          <p class="lab-cost__insight">Costed before building: <b>STT, not the LLM,</b> is the dominant cost.</p>
+        </div>
+      </article>
+
+      <!-- Agent skill stack -->
+      <article class="card spotlight lab-card lab-card--forge" data-reveal style="--d:0">
+        <div class="lab-card__top">
+          <span class="lab-status lab-status--building"><i aria-hidden="true"></i>building</span>
+          <span class="lab-card__meta mono">skills for coding agents</span>
+        </div>
+        <h3 class="h-card lab-card__title">Agent skill stack</h3>
+        <p class="lab-card__text">Reusable skills that make coding agents behave like a careful team. <b>forge</b> maps skills to a task, plans, confirms, then executes through the specialists.</p>
+
+        <div class="lab-flow">
+          <div class="lab-flow__left">
+            <div class="lab-task">
+              <span class="lab-task__k mono">task</span>
+              <span class="lab-task__t">Audit this pipeline, then fix it</span>
+            </div>
+            <div class="lab-forge">
+              <span class="lab-forge__name mono">forge</span>
+              <span class="lab-forge__role">orchestrator</span>
+              <ol class="lab-forge__phases mono">
+                <li>map</li><li>plan</li><li>confirm</li><li>execute</li>
+              </ol>
+            </div>
+          </div>
+          <ul class="lab-bus">
+            <li data-skill="smart-coder"><span class="lab-node mono">smart-coder</span><span class="lab-node__d">strict TDD, security-first</span></li>
+            <li data-skill="ai-engineer"><span class="lab-node mono">ai-engineer</span><span class="lab-node__d">agent and RAG system design</span></li>
+            <li data-skill="scout"><span class="lab-node mono">scout</span><span class="lab-node__d">codebase understanding reports</span></li>
+            <li data-skill="diagnose"><span class="lab-node mono">diagnose <span class="lab-node__arrow">&rarr;</span> remedy</span><span class="lab-node__d">read-only audit with change-impact analysis, then a fix plan</span></li>
+            <li data-skill="reveal-slides"><span class="lab-node mono">reveal-slides</span><span class="lab-node__d">animated Reveal.js decks</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Currently learning -->
+      <article class="card spotlight lab-card lab-card--learn" data-reveal style="--d:120">
+        <div class="lab-card__top">
+          <span class="lab-status lab-status--exploring"><i aria-hidden="true"></i>exploring</span>
+          <span class="lab-card__meta mono">learning now</span>
+        </div>
+        <h3 class="h-card lab-card__title">Currently learning</h3>
+        <ul class="lab-learn">
+          <li class="lab-lp"><span class="lab-lp__name">PyTorch, in depth</span><span class="lab-lp__st lab-lp__st--building">building</span><span class="lab-lp__track" aria-hidden="true"></span></li>
+          <li class="lab-lp"><span class="lab-lp__name">LLM fine-tuning (LoRA / PEFT)</span><span class="lab-lp__st">exploring</span><span class="lab-lp__track" aria-hidden="true"></span></li>
+          <li class="lab-lp"><span class="lab-lp__name">Kafka</span><span class="lab-lp__st">exploring</span><span class="lab-lp__track" aria-hidden="true"></span></li>
+          <li class="lab-lp"><span class="lab-lp__name">Airflow</span><span class="lab-lp__st">exploring</span><span class="lab-lp__track" aria-hidden="true"></span></li>
+          <li class="lab-lp"><span class="lab-lp__name">PySpark</span><span class="lab-lp__st">exploring</span><span class="lab-lp__track" aria-hidden="true"></span></li>
+        </ul>
+        <p class="lab-learn__note muted">No progress bars with made-up percentages. Just honest status.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 05 / ABOUT ================= -->
+<section id="about" class="section ab" aria-labelledby="ab-title">
+  <div class="container">
+    <header class="section-head" data-reveal>
+      <span class="eyebrow"><span class="num">05 /</span> About</span>
+      <h2 id="ab-title" class="h-section">Hi, I'm Mohit. I enjoy the hard part between <span class="serif grad-text">demo and dependable.</span></h2>
+    </header>
+
+    <div class="ab-grid">
+      <aside class="ab-side" data-reveal="left">
+        <figure class="ab-photo" data-ab-tilt>
+          <div class="ab-photo__ring" aria-hidden="true"></div>
+          <div class="ab-photo__frame">
+            <img src="assets/images/profile_sq.jpg" width="863" height="868" alt="Portrait of Mohit Raj Rathor" loading="lazy" decoding="async" />
+            <div class="ab-photo__glare" aria-hidden="true"></div>
+          </div>
+          <span class="ab-sticker" aria-hidden="true"><svg><use href="#i-cap"/></svg>IIT Madras '26</span>
+          <span class="ab-sticker ab-sticker--2" aria-hidden="true">night owl <span class="ab-owl">&#x1F989;</span></span>
+          <figcaption class="ab-photo__cap"><span class="dot-live" aria-hidden="true"></span> Open to roles and freelance</figcaption>
+        </figure>
+
+        <dl class="ab-facts">
+          <div class="ab-fact"><dt><svg aria-hidden="true"><use href="#i-pin"/></svg>Based in</dt><dd>Jhalawar, Rajasthan. Remote, open to relocating (e.g. Bengaluru)</dd></div>
+          <div class="ab-fact"><dt><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h8M8 3v2M6 5c0 4 3 7 6 8M11 5c0 3-3 7-7 8M13 21l4-10 4 10M14.5 17h5"/></svg>Languages</dt><dd>English, Hindi, Hinglish</dd></div>
+          <div class="ab-fact"><dt><svg aria-hidden="true"><use href="#i-cap"/></svg>Education</dt><dd>BS Data Science and Applications, IIT Madras (2022-2026)</dd></div>
+          <div class="ab-fact"><dt><svg aria-hidden="true"><use href="#i-badge"/></svg>Also</dt><dd>NCC 'A' Certificate holder</dd></div>
+          <div class="ab-fact"><dt><svg aria-hidden="true"><use href="#i-moon"/></svg>Habits</dt><dd>Night owl who builds many things in parallel</dd></div>
+        </dl>
+      </aside>
+
+      <div class="ab-main">
+        <div class="ab-copy" data-reveal="right">
+          <p class="lead">I'm an AI engineer who builds voice agents, RAG systems and agentic pipelines. Most recently I worked on real-time voice AI at DubCall, where calls in Hindi, English and Hinglish had to feel natural on a real phone line.</p>
+          <p>The part I enjoy most is the unglamorous one: latency budgets, failure paths, evaluation and a clean handover. A demo proves an idea works once. My job is to make it work on the hundredth call, with the wrong API key, on a noisy line.</p>
+          <p>I'm curious by default and usually have a few things building in parallel. Right now that's a Rust push-to-talk voice daemon for Linux, a stack of skills for coding agents, and more depth in PyTorch and LLM fine-tuning.</p>
+        </div>
+
+        <div class="ab-block" data-reveal style="--d:100">
+          <h3 class="ab-block__title">How I work</h3>
+          <ol class="ab-steps">
+            <li class="ab-step card spotlight">
+              <span class="ab-step__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle class="ab-i-lens" cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg><b>1</b></span>
+              <h4>Understand the problem</h4>
+              <p>Who uses it, what "good" means, and which numbers matter.</p>
+            </li>
+            <li class="ab-step card spotlight">
+              <span class="ab-step__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="ab-i-bolt" d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg><b>2</b></span>
+              <h4>Prototype fast on real data</h4>
+              <p>Real calls, real documents, real spreadsheets. Not toy inputs.</p>
+            </li>
+            <li class="ab-step card spotlight">
+              <span class="ab-step__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="ab-i-pulse" d="M3 12h4l2-5 4 10 2-5h6"/></svg><b>3</b></span>
+              <h4>Ship with tests, evals and monitoring</h4>
+              <p>Type checks in CI, evaluation sets, p50/p95 dashboards.</p>
+            </li>
+            <li class="ab-step card spotlight">
+              <span class="ab-step__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="ab-i-hand" d="M4 12h12M12 6l6 6-6 6"/><path d="M20 5v14"/></svg><b>4</b></span>
+              <h4>Hand over cleanly</h4>
+              <p>Docs, runbooks and code the next engineer can own.</p>
+            </li>
+          </ol>
         </div>
       </div>
-    </section>
+    </div>
+
+    <div class="ab-block ab-care" data-reveal>
+      <h3 class="ab-block__title">What I care about</h3>
+      <ul class="ab-principles">
+        <li class="ab-pr" style="--c: var(--accent-2)"><span class="ab-pr__k mono">p50 / p95</span><strong>Latency budgets</strong><span>Every stage gets a measured number. On a call, a second of silence feels broken.</span></li>
+        <li class="ab-pr" style="--c: var(--accent-3)"><span class="ab-pr__k mono">retry &middot; fallback</span><strong>Failure paths</strong><span>Providers drop, keys expire, callers go quiet. The system should degrade, not hang up.</span></li>
+        <li class="ab-pr" style="--c: var(--accent)"><span class="ab-pr__k mono">evals &gt; vibes</span><strong>Evaluation</strong><span>RAGAS, turn-quality counters and benchmarks before opinions. I measured RNNoise, then rejected it.</span></li>
+        <li class="ab-pr" style="--c: var(--accent-4)"><span class="ab-pr__k mono">README.md</span><strong>Clean handover</strong><span>Tests, types and ratchets so quality only moves one way after I leave.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 06 / CREDENTIALS ================= -->
+<section id="journey" class="section section--alt jr" aria-labelledby="jr-title">
+  <div class="container">
+    <header class="section-head" data-reveal>
+      <span class="eyebrow"><span class="num">06 /</span> Credentials</span>
+      <h2 id="jr-title" class="h-section">Learning in public, <span class="serif grad-text">certified along the way.</span></h2>
+    </header>
+
+    <article class="jr-edu card spotlight" data-reveal>
+      <div class="jr-edu__top">
+        <span class="jr-edu__icon" aria-hidden="true"><svg><use href="#i-cap"/></svg></span>
+        <div class="jr-edu__head">
+          <p class="jr-edu__inst mono">IIT Madras &middot; 2022 - 2026</p>
+          <h3 class="h-card">BS in Data Science and Applications</h3>
+          <p class="muted">BSc Programming and Data Science. Degree requirements completed.</p>
+        </div>
+        <div class="jr-edu__stat">
+          <span class="jr-edu__num"><span data-count="118">118</span></span>
+          <span class="jr-edu__lbl">credits completed</span>
+          <span class="jr-edu__bar" aria-hidden="true"><i></i></span>
+        </div>
+      </div>
+      <h4 class="jr-sub">Key coursework</h4>
+      <ul class="chips jr-course">
+        <li class="chip chip--accent">Machine Learning Foundations</li>
+        <li class="chip chip--accent">Machine Learning Techniques</li>
+        <li class="chip chip--accent">Machine Learning Practice</li>
+        <li class="chip chip--accent">Deep Learning</li>
+        <li class="chip chip--accent">Deep Learning Practice</li>
+        <li class="chip chip--accent">AI: Search Methods</li>
+        <li class="chip chip--accent">MLOps</li>
+        <li class="chip">Big Data</li>
+        <li class="chip">Programming, Data Structures and Algorithms (Python)</li>
+        <li class="chip">Java</li>
+        <li class="chip">DBMS</li>
+        <li class="chip">Software Engineering</li>
+        <li class="chip">Software Testing</li>
+        <li class="chip">System Commands (Linux)</li>
+        <li class="chip">Tools in Data Science</li>
+        <li class="chip">Modern Application Development I and II</li>
+        <li class="chip">Business Data Management</li>
+        <li class="chip">Business Analytics</li>
+        <li class="chip">Distributed Systems (NPTEL)</li>
+      </ul>
+    </article>
+
+    <div class="jr-certs-head" data-reveal>
+      <p class="jr-total"><span class="jr-total__num" data-count="13">13</span><span class="jr-total__lbl">certifications<br /><span class="muted">plus workshops and awards</span></span></p>
+      <div class="jr-filters" role="group" aria-label="Filter credentials">
+        <button type="button" class="jr-filter" data-jr-filter="all" aria-pressed="true">All <span>18</span></button>
+        <button type="button" class="jr-filter" data-jr-filter="aws" aria-pressed="false">AWS Academy <span>3</span></button>
+        <button type="button" class="jr-filter" data-jr-filter="tech" aria-pressed="false">Technical <span>5</span></button>
+        <button type="button" class="jr-filter" data-jr-filter="nptel" aria-pressed="false">NPTEL <span>5</span></button>
+        <button type="button" class="jr-filter" data-jr-filter="workshop" aria-pressed="false">Workshops <span>3</span></button>
+        <button type="button" class="jr-filter" data-jr-filter="award" aria-pressed="false">Awards <span>2</span></button>
+      </div>
+    </div>
+
+    <ul class="jr-grid" aria-live="polite">
+      <li class="jr-cert" data-cat="aws" style="--c: var(--accent-4)">
+        <div class="jr-cert__top"><span class="jr-cert__mono" aria-hidden="true">AWS</span><span class="jr-cert__tag">AWS Academy</span></div>
+        <h3><a href="https://www.credly.com/badges/cd183e5e-172d-4fd0-b793-823ee9b1df37/public_url" target="_blank" rel="noopener">Generative AI Foundations&#8288;<svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></a></h3>
+        <p class="jr-cert__meta">AWS Academy &middot; Dec 2025</p>
+      </li>
+      <li class="jr-cert" data-cat="aws" style="--c: var(--accent-4)">
+        <div class="jr-cert__top"><span class="jr-cert__mono" aria-hidden="true">AWS</span><span class="jr-cert__tag">AWS Academy</span></div>
+        <h3><a href="https://www.credly.com/badges/70b4a952-12b9-47bf-aec2-4e01389247ce/public_url" target="_blank" rel="noopener">Cloud Foundations&#8288;<svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></a></h3>
+        <p class="jr-cert__meta">AWS Academy &middot; Jan 2026</p>
+      </li>
+      <li class="jr-cert" data-cat="aws" style="--c: var(--accent-4)">
+        <div class="jr-cert__top"><span class="jr-cert__mono" aria-hidden="true">AWS</span><span class="jr-cert__tag">AWS Academy</span></div>
+        <h3><a href="https://www.credly.com/badges/e0a333c5-badf-491c-b221-c224875cfbb4/public_url" target="_blank" rel="noopener">Machine Learning Foundations&#8288;<svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></a></h3>
+        <p class="jr-cert__meta">AWS Academy &middot; Jun 2026</p>
+      </li>
+
+      <li class="jr-cert" data-cat="tech" style="--c: var(--ok)">
+        <div class="jr-cert__top"><span class="jr-cert__mono" aria-hidden="true">HR</span><span class="jr-cert__tag">Technical</span></div>
+        <h3><a href="https://www.hackerrank.com/certificates/dc400b4496e0" target="_blank" rel="noopener">SQL (Advanced)&#8288;<svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></a></h3>
+        <p class="jr-cert__meta">HackerRank &middot; Oct 2025</p>
+      </li>
+      <li class="jr-cert" data-cat="tech" style="--c: var(--accent-2)">
+        <div class="jr-cert__top"><span class="jr-cert__mono" aria-hidden="true">SL</span><span class="jr-cert__tag">Technical</span></div>
+        <h3><a href="https://simpli-web.app.link/e/fAyCTAbQ75b" target="_blank" rel="noopener">Machine Learning using Python&#8288;<svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></a></h3>
+        <p class="jr-cert__meta">Simplilearn &middot; Jan 2026</p>
+      </li>
+      <li class="jr-cert" data-cat="tech" style="--c: var(--accent-2)">
+        <div class="jr-cert__top"><span class="jr-cert__mono" aria-hidden="true">SL</span><span class="jr-cert__tag">Technical</span></div>
+        <h3><a href="https://simpli-web.app.link/e/xDzix88P75b" target="_blank" rel="noopener">Introduction to Software Architecture&#8288;<svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></a></h3>
+        <p class="jr-cert__meta">Simplilearn &middot; Jan 2026</p>
+      </li>
+      <li class="jr-cert" data-cat="tech" style="--c: var(--accent-2)">
+        <div class="jr-cert__top"><span class="jr-cert__mono" aria-hidden="true">SL</span><span class="jr-cert__tag">Technical</span></div>
+        <h3><a href="https://simpli-web.app.link/e/c80FwT6P75b" target="_blank" rel="noopener">Introduction to Cloud Computing&#8288;<svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></a></h3>
+        <p class="jr-cert__meta">Simplilearn</p>
+      </li>
+      <li class="jr-cert" data-cat="tech" style="--c: var(--accent)">
+        <div class="jr-cert__top"><span class="jr-cert__mono" aria-hidden="true">K</span><span class="jr-cert__tag">Technical</span></div>
+        <h3>5-Day AI Agents Intensive</h3>
+        <p class="jr-cert__meta">Kaggle x Google &middot; Dec 2025</p>
+        <span class="jr-cert__nolink">no public link</span>
+      </li>
+
+      <li class="jr-cert" data-cat="nptel" style="--c: var(--accent-3)">
+        <div class="jr-cert__top"><span class="jr-cert__mono" aria-hidden="true">NP</span><span class="jr-cert__tag">NPTEL Elite</span></div>
+        <h3><a href="https://drive.google.com/file/d/1KnweVkBV9YkCEBIVZHnQZO29Br0DV6Gb/view" target="_blank" rel="noopener">Business Development: From Start to Scale&#8288;<svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></a></h3>
+        <p class="jr-cert__meta">IIT Madras &middot; Jan-Apr 2026</p>
+        <span class="jr-cert__score">82%</span>
+      </li>
+      <li class="jr-cert" data-cat="nptel" style="--c: var(--accent-3)">
+        <div class="jr-cert__top"><span class="jr-cert__mono" aria-hidden="true">NP</span><span class="jr-cert__tag">NPTEL Elite</span></div>
+        <h3><a href="https://drive.google.com/file/d/1Gvq5LQWilmnrruVhPC2RchSi-3rlIYI4/view" target="_blank" rel="noopener">Consumer Behaviour&#8288;<svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></a></h3>
+        <p class="jr-cert__meta">IIT Kharagpur &middot; Jan-Mar 2026</p>
+        <span class="jr-cert__score">76%</span>
+      </li>
+      <li class="jr-cert" data-cat="nptel" style="--c: var(--accent-3)">
+        <div class="jr-cert__top"><span class="jr-cert__mono" aria-hidden="true">NP</span><span class="jr-cert__tag">NPTEL Elite</span></div>
+        <h3><a href="https://drive.google.com/file/d/1Fv6qIewEHFSpJwBwEErXJepqKaiL8itN/view" target="_blank" rel="noopener">Data Mining&#8288;<svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></a></h3>
+        <p class="jr-cert__meta">IIT Kharagpur &middot; Jan-Mar 2025</p>
+      </li>
+      <li class="jr-cert" data-cat="nptel" style="--c: var(--accent-3)">
+        <div class="jr-cert__top"><span class="jr-cert__mono" aria-hidden="true">NP</span><span class="jr-cert__tag">NPTEL</span></div>
+        <h3><a href="https://drive.google.com/file/d/1rEXrh2fkdHnm9gQuZfLAkHTaUz8hw7QW/view" target="_blank" rel="noopener">Distributed Systems&#8288;<svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></a></h3>
+        <p class="jr-cert__meta">IIT Kanpur &middot; Jul-Sep 2025</p>
+      </li>
+      <li class="jr-cert" data-cat="nptel" style="--c: var(--accent-3)">
+        <div class="jr-cert__top"><span class="jr-cert__mono" aria-hidden="true">NP</span><span class="jr-cert__tag">NPTEL</span></div>
+        <h3>Advanced Financial Analytics</h3>
+        <p class="jr-cert__meta">IIT Kanpur &middot; Jan-Apr 2025</p>
+        <span class="jr-cert__nolink">no public link</span>
+      </li>
+
+      <li class="jr-cert" data-cat="workshop" style="--c: var(--accent)">
+        <div class="jr-cert__top"><span class="jr-cert__mono" aria-hidden="true">WS</span><span class="jr-cert__tag">Workshop</span></div>
+        <h3>Mathematical Foundations of ML</h3>
+        <p class="jr-cert__meta">IIT Madras &middot; May 2026</p>
+        <span class="jr-cert__nolink">no public link</span>
+      </li>
+      <li class="jr-cert" data-cat="workshop" style="--c: var(--accent)">
+        <div class="jr-cert__top"><span class="jr-cert__mono" aria-hidden="true">WS</span><span class="jr-cert__tag">Workshop</span></div>
+        <h3>GCP for Fast ML Deployment</h3>
+        <p class="jr-cert__meta">IIT Madras &middot; Jan 2026 &middot; certificate of appreciation</p>
+        <span class="jr-cert__nolink">no public link</span>
+      </li>
+      <li class="jr-cert" data-cat="workshop" style="--c: var(--accent)">
+        <div class="jr-cert__top"><span class="jr-cert__mono" aria-hidden="true">WS</span><span class="jr-cert__tag">Workshop</span></div>
+        <h3>Quantum Sensing Workshop</h3>
+        <p class="jr-cert__meta">Qmet Tech Foundation / IIT Bombay &middot; Jul 2026 &middot; National Quantum Mission</p>
+        <span class="jr-cert__nolink">no public link</span>
+      </li>
+
+      <li class="jr-cert" data-cat="award" style="--c: var(--accent-4)">
+        <div class="jr-cert__top"><span class="jr-cert__mono" aria-hidden="true"><svg><use href="#i-badge"/></svg></span><span class="jr-cert__tag">Award</span></div>
+        <h3><a href="https://drive.google.com/file/d/1jrSYwvJkx15IPM1s5hoq5jdCqbrHNay4/view" target="_blank" rel="noopener">WebOps Contribution Recognition&#8288;<svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></a></h3>
+        <p class="jr-cert__meta">IIT Madras BS &middot; 2022-2023</p>
+      </li>
+      <li class="jr-cert" data-cat="award" style="--c: var(--accent-4)">
+        <div class="jr-cert__top"><span class="jr-cert__mono" aria-hidden="true"><svg><use href="#i-badge"/></svg></span><span class="jr-cert__tag">Award</span></div>
+        <h3>NCC 'A' Certificate</h3>
+        <p class="jr-cert__meta">National Cadet Corps</p>
+        <span class="jr-cert__nolink">no public link</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="section contact ct" aria-labelledby="ct-title">
+  <div class="ct-glow" aria-hidden="true"></div>
+  <div class="container">
+    <header class="ct-head" data-reveal>
+      <span class="eyebrow"><span class="num">07 /</span> Contact</span>
+      <h2 id="ct-title" class="h-display">Let's build something that <span class="serif grad-text">talks back.</span></h2>
+      <p class="lead">Open to full-time AI/ML and GenAI engineering roles, internships and freelance projects. Working remotely from India (IST, UTC+5:30).</p>
+
+      <div class="ct-email-row">
+        <button type="button" class="ct-email" data-copy="mohitrajrathor@gmail.com" data-copy-msg="Email copied. Talk soon!" aria-label="Copy email address mohitrajrathor@gmail.com">
+          <span class="ct-email__icon" aria-hidden="true"><svg class="ct-ic-copy"><use href="#i-copy"/></svg><svg class="ct-ic-check"><use href="#i-check"/></svg></span>
+          <span class="ct-email__addr">mohitrajrathor@gmail.com</span>
+          <span class="ct-email__hint mono" aria-hidden="true"><span class="ct-hint-a">click to copy</span><span class="ct-hint-b">copied!</span></span>
+          <span class="ct-burst" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </button>
+        <a class="btn btn--ghost" href="mailto:mohitrajrathor@gmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg>Open in mail app</a>
+      </div>
+
+      <p class="ct-clock" data-ct-clock>
+        <span class="ct-clock__icon" aria-hidden="true"><svg class="ct-sun"><use href="#i-sun"/></svg><svg class="ct-moon"><use href="#i-moon"/></svg></span>
+        <span class="ct-clock__text">Based in Jhalawar, India (IST, UTC+5:30).</span>
+      </p>
+    </header>
+
+    <ul class="ct-links">
+      <li data-reveal style="--d:0"><a class="ct-link card spotlight" href="https://github.com/mohitrajrathor" target="_blank" rel="noopener">
+        <span class="ct-link__ic" aria-hidden="true"><svg><use href="#i-github"/></svg></span>
+        <span class="ct-link__txt"><strong>GitHub</strong><span class="mono">@mohitrajrathor</span></span>
+        <span class="ct-link__arrow" aria-hidden="true"><svg><use href="#i-arrow-ur"/></svg><svg><use href="#i-arrow-ur"/></svg></span>
+      </a></li>
+      <li data-reveal style="--d:80"><a class="ct-link card spotlight" href="https://www.linkedin.com/in/mohitrajrathor/" target="_blank" rel="noopener">
+        <span class="ct-link__ic" aria-hidden="true"><svg><use href="#i-linkedin"/></svg></span>
+        <span class="ct-link__txt"><strong>LinkedIn</strong><span class="mono">in/mohitrajrathor</span></span>
+        <span class="ct-link__arrow" aria-hidden="true"><svg><use href="#i-arrow-ur"/></svg><svg><use href="#i-arrow-ur"/></svg></span>
+      </a></li>
+      <li data-reveal style="--d:160"><a class="ct-link card spotlight" href="https://x.com/MohitRajRathor1" target="_blank" rel="noopener">
+        <span class="ct-link__ic" aria-hidden="true"><svg><use href="#i-x"/></svg></span>
+        <span class="ct-link__txt"><strong>X</strong><span class="mono">@MohitRajRathor1</span></span>
+        <span class="ct-link__arrow" aria-hidden="true"><svg><use href="#i-arrow-ur"/></svg><svg><use href="#i-arrow-ur"/></svg></span>
+      </a></li>
+      <li data-reveal style="--d:240"><a class="ct-link card spotlight" href="assets/resume/Mohit-Raj-Rathor-Resume.pdf" target="_blank" rel="noopener">
+        <span class="ct-link__ic" aria-hidden="true"><svg><use href="#i-download"/></svg></span>
+        <span class="ct-link__txt"><strong>Resume</strong><span class="mono">PDF download</span></span>
+        <span class="ct-link__arrow" aria-hidden="true"><svg><use href="#i-arrow-ur"/></svg><svg><use href="#i-arrow-ur"/></svg></span>
+      </a></li>
+    </ul>
+
+    <div class="ct-lower">
+      <form class="ct-compose window" data-ct-compose action="mailto:mohitrajrathor@gmail.com" method="get" data-reveal="left">
+        <div class="window__bar"><i></i><i></i><i></i><span>compose.eml</span></div>
+        <div class="ct-compose__body">
+          <h3 class="ct-compose__title">Write me a quick note</h3>
+          <p class="muted ct-compose__note">No backend here. This builds a prefilled email and opens it in your own email app.</p>
+          <fieldset class="ct-intents">
+            <legend>I'm reaching out about</legend>
+            <label class="ct-intent"><input type="radio" name="ct-intent" value="role" checked /><span>Hiring for a role</span></label>
+            <label class="ct-intent"><input type="radio" name="ct-intent" value="freelance" /><span>Freelance project</span></label>
+            <label class="ct-intent"><input type="radio" name="ct-intent" value="hi" /><span>Just saying hi</span></label>
+          </fieldset>
+          <label class="ct-field"><span>Your name</span><input type="text" name="ct-name" autocomplete="name" placeholder="Ada Lovelace" maxlength="80" /></label>
+          <label class="ct-field"><span>Message</span><textarea name="ct-msg" rows="4" maxlength="1500" placeholder="A line or two about the role or project..."></textarea></label>
+          <div class="ct-compose__foot">
+            <p class="ct-preview mono" aria-live="polite"><span class="muted">Subject:</span> <span data-ct-subject>Hiring: AI engineer role</span></p>
+            <a class="btn btn--primary" href="mailto:mohitrajrathor@gmail.com" data-ct-send><svg aria-hidden="true"><use href="#i-mail"/></svg>Open in my email app<svg class="arrow" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+          </div>
+        </div>
+      </form>
+
+      <div class="ct-faq" data-reveal="right">
+        <h3 class="ct-faq__title">Quick answers</h3>
+        <details class="ct-q">
+          <summary>Do you take freelance projects?</summary>
+          <div class="ct-a"><p>Yes. Voice agents, RAG chatbots, agentic data pipelines and ML APIs are my sweet spot. I work remotely from India (IST).</p></div>
+        </details>
+        <details class="ct-q">
+          <summary>Are you open to full-time roles?</summary>
+          <div class="ct-a"><p>Yes, full-time AI/ML and GenAI engineering roles and internships. I've completed the degree requirements for the IIT Madras BS in Data Science and Applications (2022-2026).</p></div>
+        </details>
+        <details class="ct-q">
+          <summary>Would you relocate?</summary>
+          <div class="ct-a"><p>I'm based in Jhalawar, Rajasthan and work remotely today. I'm open to relocating, for example to Bengaluru.</p></div>
+        </details>
+        <details class="ct-q">
+          <summary>Can you work in our existing stack?</summary>
+          <div class="ct-a"><p>Most likely. I work daily in Python, FastAPI, PostgreSQL, Redis and Docker on AWS and GCP, with React, Next.js or Vue on the front end. At DubCall I upgraded a vendored real-time voice framework across 13 releases inside an existing codebase, so I'm used to fitting in rather than rewriting.</p></div>
+        </details>
+        <details class="ct-q">
+          <summary>What do you need to get started?</summary>
+          <div class="ct-a"><p>A clear problem, a sample of real data (or staging access), what "good" looks like in numbers such as latency, accuracy or cost, and who I'll hand over to. That's enough for a first prototype.</p></div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
   </main>
 
   <footer class="footer">
     <div class="container footer__inner">
-      <p>© <span data-year>2026</span> Mohit Raj Rathor. Designed &amp; built by me.</p>
-      <div class="footer__links">
-        <a href="https://github.com/mohitrajrathor" target="_blank" rel="noopener" aria-label="GitHub"><svg class="i"><use href="#i-github"/></svg></a>
-        <a href="https://www.linkedin.com/in/mohitrajrathor/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="i"><use href="#i-linkedin"/></svg></a>
-        <a href="https://x.com/MohitRajRathor1" target="_blank" rel="noopener" aria-label="X"><svg class="i"><use href="#i-x"/></svg></a>
-        <a href="#top" class="link-quiet">Back to top ↑</a>
-      </div>
+      <p>&copy; <span data-year>2026</span> Mohit Raj Rathor. Hand-built with HTML, CSS and vanilla JS. No frameworks were harmed.</p>
+      <p class="mono">Press <span class="kbd">Ctrl K</span> to explore &middot; <a href="https://github.com/mohitrajrathor/mohitrajrathor.github.io" target="_blank" rel="noopener">View source</a></p>
     </div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js" defer></script>
-  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/hero.js" defer></script>
+  <script src="assets/js/experience.js" defer></script>
+  <script src="assets/js/work.js" defer></script>
+  <script src="assets/js/skills.js" defer></script>
+  <script src="assets/js/contact.js" defer></script>
 </body>
 </html>
