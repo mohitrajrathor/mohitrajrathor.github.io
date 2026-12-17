@@ -1,0 +1,337 @@
+<!-- ================= 05 / ABOUT ================= -->
+<section id="about" class="section ab" aria-labelledby="ab-title">
+  <div class="container">
+    <header class="section-head" data-reveal>
+      <span class="eyebrow"><span class="num">05 /</span> About</span>
+      <h2 id="ab-title" class="h-section">Hi, I'm Mohit. I enjoy the hard part between <span class="serif grad-text">demo and dependable.</span></h2>
+    </header>
+
+    <div class="ab-grid">
+      <aside class="ab-side" data-reveal="left">
+        <figure class="ab-photo" data-ab-tilt>
+          <div class="ab-photo__ring" aria-hidden="true"></div>
+          <div class="ab-photo__frame">
+            <img src="assets/images/profile_sq.jpg" width="863" height="868" alt="Portrait of Mohit Raj Rathor" loading="lazy" decoding="async" />
+            <div class="ab-photo__glare" aria-hidden="true"></div>
+          </div>
+          <span class="ab-sticker" aria-hidden="true"><svg><use href="#i-cap"/></svg>IIT Madras '26</span>
+          <span class="ab-sticker ab-sticker--2" aria-hidden="true">night owl <span class="ab-owl">&#x1F989;</span></span>
+          <figcaption class="ab-photo__cap"><span class="dot-live" aria-hidden="true"></span> Open to roles and freelance</figcaption>
+        </figure>
+
+        <dl class="ab-facts">
+          <div class="ab-fact"><dt><svg aria-hidden="true"><use href="#i-pin"/></svg>Based in</dt><dd>Jhalawar, Rajasthan. Remote, open to relocating (e.g. Bengaluru)</dd></div>
+          <div class="ab-fact"><dt><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h8M8 3v2M6 5c0 4 3 7 6 8M11 5c0 3-3 7-7 8M13 21l4-10 4 10M14.5 17h5"/></svg>Languages</dt><dd>English, Hindi, Hinglish</dd></div>
+          <div class="ab-fact"><dt><svg aria-hidden="true"><use href="#i-cap"/></svg>Education</dt><dd>BS Data Science and Applications, IIT Madras (2022-2026)</dd></div>
+          <div class="ab-fact"><dt><svg aria-hidden="true"><use href="#i-badge"/></svg>Also</dt><dd>NCC 'A' Certificate holder</dd></div>
+          <div class="ab-fact"><dt><svg aria-hidden="true"><use href="#i-moon"/></svg>Habits</dt><dd>Night owl who builds many things in parallel</dd></div>
+        </dl>
+      </aside>
+
+      <div class="ab-main">
+        <div class="ab-copy" data-reveal="right">
+          <p class="lead">I'm an AI engineer who builds voice agents, RAG systems and agentic pipelines. Most recently I worked on real-time voice AI at DubCall, where calls in Hindi, English and Hinglish had to feel natural on a real phone line.</p>
+          <p>The part I enjoy most is the unglamorous one: latency budgets, failure paths, evaluation and a clean handover. A demo proves an idea works once. My job is to make it work on the hundredth call, with the wrong API key, on a noisy line.</p>
+          <p>I'm curious by default and usually have a few things building in parallel. Right now that's a Rust push-to-talk voice daemon for Linux, a stack of skills for coding agents, and more depth in PyTorch and LLM fine-tuning.</p>
+        </div>
+
+        <div class="ab-block" data-reveal style="--d:100">
+          <h3 class="ab-block__title">How I work</h3>
+          <ol class="ab-steps">
+            <li class="ab-step card spotlight">
+              <span class="ab-step__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle class="ab-i-lens" cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg><b>1</b></span>
+              <h4>Understand the problem</h4>
+              <p>Who uses it, what "good" means, and which numbers matter.</p>
+            </li>
+            <li class="ab-step card spotlight">
+              <span class="ab-step__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="ab-i-bolt" d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg><b>2</b></span>
+              <h4>Prototype fast on real data</h4>
+              <p>Real calls, real documents, real spreadsheets. Not toy inputs.</p>
+            </li>
+            <li class="ab-step card spotlight">
+              <span class="ab-step__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="ab-i-pulse" d="M3 12h4l2-5 4 10 2-5h6"/></svg><b>3</b></span>
+              <h4>Ship with tests, evals and monitoring</h4>
+              <p>Type checks in CI, evaluation sets, p50/p95 dashboards.</p>
+            </li>
+            <li class="ab-step card spotlight">
+              <span class="ab-step__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="ab-i-hand" d="M4 12h12M12 6l6 6-6 6"/><path d="M20 5v14"/></svg><b>4</b></span>
+              <h4>Hand over cleanly</h4>
+              <p>Docs, runbooks and code the next engineer can own.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="ab-block ab-care" data-reveal>
+      <h3 class="ab-block__title">What I care about</h3>
+      <ul class="ab-principles">
+        <li class="ab-pr" style="--c: var(--accent-2)"><span class="ab-pr__k mono">p50 / p95</span><strong>Latency budgets</strong><span>Every stage gets a measured number. On a call, a second of silence feels broken.</span></li>
+        <li class="ab-pr" style="--c: var(--accent-3)"><span class="ab-pr__k mono">retry &middot; fallback</span><strong>Failure paths</strong><span>Providers drop, keys expire, callers go quiet. The system should degrade, not hang up.</span></li>
+        <li class="ab-pr" style="--c: var(--accent)"><span class="ab-pr__k mono">evals &gt; vibes</span><strong>Evaluation</strong><span>RAGAS, turn-quality counters and benchmarks before opinions. I measured RNNoise, then rejected it.</span></li>
+        <li class="ab-pr" style="--c: var(--accent-4)"><span class="ab-pr__k mono">README.md</span><strong>Clean handover</strong><span>Tests, types and ratchets so quality only moves one way after I leave.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 06 / CREDENTIALS ================= -->
+<section id="journey" class="section section--alt jr" aria-labelledby="jr-title">
+  <div class="container">
+    <header class="section-head" data-reveal>
+      <span class="eyebrow"><span class="num">06 /</span> Credentials</span>
+      <h2 id="jr-title" class="h-section">Learning in public, <span class="serif grad-text">certified along the way.</span></h2>
+    </header>
+
+    <article class="jr-edu card spotlight" data-reveal>
+      <div class="jr-edu__top">
+        <span class="jr-edu__icon" aria-hidden="true"><svg><use href="#i-cap"/></svg></span>
+        <div class="jr-edu__head">
+          <p class="jr-edu__inst mono">IIT Madras &middot; 2022 - 2026</p>
+          <h3 class="h-card">BS in Data Science and Applications</h3>
+          <p class="muted">BSc Programming and Data Science. Degree requirements completed.</p>
+        </div>
+        <div class="jr-edu__stat">
+          <span class="jr-edu__num"><span data-count="118">118</span></span>
+          <span class="jr-edu__lbl">credits completed</span>
+          <span class="jr-edu__bar" aria-hidden="true"><i></i></span>
+        </div>
+      </div>
+      <h4 class="jr-sub">Key coursework</h4>
+      <ul class="chips jr-course">
+        <li class="chip chip--accent">Machine Learning Foundations</li>
+        <li class="chip chip--accent">Machine Learning Techniques</li>
+        <li class="chip chip--accent">Machine Learning Practice</li>
+        <li class="chip chip--accent">Deep Learning</li>
+        <li class="chip chip--accent">Deep Learning Practice</li>
+        <li class="chip chip--accent">AI: Search Methods</li>
+        <li class="chip chip--accent">MLOps</li>
+        <li class="chip">Big Data</li>
+        <li class="chip">Programming, Data Structures and Algorithms (Python)</li>
+        <li class="chip">Java</li>
+        <li class="chip">DBMS</li>
+        <li class="chip">Software Engineering</li>
+        <li class="chip">Software Testing</li>
+        <li class="chip">System Commands (Linux)</li>
+        <li class="chip">Tools in Data Science</li>
+        <li class="chip">Modern Application Development I and II</li>
+        <li class="chip">Business Data Management</li>
+        <li class="chip">Business Analytics</li>
+        <li class="chip">Distributed Systems (NPTEL)</li>
+      </ul>
+    </article>
+
+    <div class="jr-certs-head" data-reveal>
+      <p class="jr-total"><span class="jr-total__num" data-count="13">13</span><span class="jr-total__lbl">certifications<br /><span class="muted">plus workshops and awards</span></span></p>
+      <div class="jr-filters" role="group" aria-label="Filter credentials">
+        <button type="button" class="jr-filter" data-jr-filter="all" aria-pressed="true">All <span>18</span></button>
+        <button type="button" class="jr-filter" data-jr-filter="aws" aria-pressed="false">AWS Academy <span>3</span></button>
+        <button type="button" class="jr-filter" data-jr-filter="tech" aria-pressed="false">Technical <span>5</span></button>
+        <button type="button" class="jr-filter" data-jr-filter="nptel" aria-pressed="false">NPTEL <span>5</span></button>
+        <button type="button" class="jr-filter" data-jr-filter="workshop" aria-pressed="false">Workshops <span>3</span></button>
+        <button type="button" class="jr-filter" data-jr-filter="award" aria-pressed="false">Awards <span>2</span></button>
+      </div>
+    </div>
+
+    <ul class="jr-grid" aria-live="polite">
+      <li class="jr-cert" data-cat="aws" style="--c: var(--accent-4)">
+        <div class="jr-cert__top"><span class="jr-cert__mono" aria-hidden="true">AWS</span><span class="jr-cert__tag">AWS Academy</span></div>
+        <h3><a href="https://www.credly.com/badges/cd183e5e-172d-4fd0-b793-823ee9b1df37/public_url" target="_blank" rel="noopener">Generative AI Foundations&#8288;<svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></a></h3>
+        <p class="jr-cert__meta">AWS Academy &middot; Dec 2025</p>
+      </li>
+      <li class="jr-cert" data-cat="aws" style="--c: var(--accent-4)">
+        <div class="jr-cert__top"><span class="jr-cert__mono" aria-hidden="true">AWS</span><span class="jr-cert__tag">AWS Academy</span></div>
+        <h3><a href="https://www.credly.com/badges/70b4a952-12b9-47bf-aec2-4e01389247ce/public_url" target="_blank" rel="noopener">Cloud Foundations&#8288;<svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></a></h3>
+        <p class="jr-cert__meta">AWS Academy &middot; Jan 2026</p>
+      </li>
+      <li class="jr-cert" data-cat="aws" style="--c: var(--accent-4)">
+        <div class="jr-cert__top"><span class="jr-cert__mono" aria-hidden="true">AWS</span><span class="jr-cert__tag">AWS Academy</span></div>
+        <h3><a href="https://www.credly.com/badges/e0a333c5-badf-491c-b221-c224875cfbb4/public_url" target="_blank" rel="noopener">Machine Learning Foundations&#8288;<svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></a></h3>
+        <p class="jr-cert__meta">AWS Academy &middot; Jun 2026</p>
+      </li>
+
+      <li class="jr-cert" data-cat="tech" style="--c: var(--ok)">
+        <div class="jr-cert__top"><span class="jr-cert__mono" aria-hidden="true">HR</span><span class="jr-cert__tag">Technical</span></div>
+        <h3><a href="https://www.hackerrank.com/certificates/dc400b4496e0" target="_blank" rel="noopener">SQL (Advanced)&#8288;<svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></a></h3>
+        <p class="jr-cert__meta">HackerRank &middot; Oct 2025</p>
+      </li>
+      <li class="jr-cert" data-cat="tech" style="--c: var(--accent-2)">
+        <div class="jr-cert__top"><span class="jr-cert__mono" aria-hidden="true">SL</span><span class="jr-cert__tag">Technical</span></div>
+        <h3><a href="https://simpli-web.app.link/e/fAyCTAbQ75b" target="_blank" rel="noopener">Machine Learning using Python&#8288;<svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></a></h3>
+        <p class="jr-cert__meta">Simplilearn &middot; Jan 2026</p>
+      </li>
+      <li class="jr-cert" data-cat="tech" style="--c: var(--accent-2)">
+        <div class="jr-cert__top"><span class="jr-cert__mono" aria-hidden="true">SL</span><span class="jr-cert__tag">Technical</span></div>
+        <h3><a href="https://simpli-web.app.link/e/xDzix88P75b" target="_blank" rel="noopener">Introduction to Software Architecture&#8288;<svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></a></h3>
+        <p class="jr-cert__meta">Simplilearn &middot; Jan 2026</p>
+      </li>
+      <li class="jr-cert" data-cat="tech" style="--c: var(--accent-2)">
+        <div class="jr-cert__top"><span class="jr-cert__mono" aria-hidden="true">SL</span><span class="jr-cert__tag">Technical</span></div>
+        <h3><a href="https://simpli-web.app.link/e/c80FwT6P75b" target="_blank" rel="noopener">Introduction to Cloud Computing&#8288;<svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></a></h3>
+        <p class="jr-cert__meta">Simplilearn</p>
+      </li>
+      <li class="jr-cert" data-cat="tech" style="--c: var(--accent)">
+        <div class="jr-cert__top"><span class="jr-cert__mono" aria-hidden="true">K</span><span class="jr-cert__tag">Technical</span></div>
+        <h3>5-Day AI Agents Intensive</h3>
+        <p class="jr-cert__meta">Kaggle x Google &middot; Dec 2025</p>
+        <span class="jr-cert__nolink">no public link</span>
+      </li>
+
+      <li class="jr-cert" data-cat="nptel" style="--c: var(--accent-3)">
+        <div class="jr-cert__top"><span class="jr-cert__mono" aria-hidden="true">NP</span><span class="jr-cert__tag">NPTEL Elite</span></div>
+        <h3><a href="https://drive.google.com/file/d/1KnweVkBV9YkCEBIVZHnQZO29Br0DV6Gb/view" target="_blank" rel="noopener">Business Development: From Start to Scale&#8288;<svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></a></h3>
+        <p class="jr-cert__meta">IIT Madras &middot; Jan-Apr 2026</p>
+        <span class="jr-cert__score">82%</span>
+      </li>
+      <li class="jr-cert" data-cat="nptel" style="--c: var(--accent-3)">
+        <div class="jr-cert__top"><span class="jr-cert__mono" aria-hidden="true">NP</span><span class="jr-cert__tag">NPTEL Elite</span></div>
+        <h3><a href="https://drive.google.com/file/d/1Gvq5LQWilmnrruVhPC2RchSi-3rlIYI4/view" target="_blank" rel="noopener">Consumer Behaviour&#8288;<svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></a></h3>
+        <p class="jr-cert__meta">IIT Kharagpur &middot; Jan-Mar 2026</p>
+        <span class="jr-cert__score">76%</span>
+      </li>
+      <li class="jr-cert" data-cat="nptel" style="--c: var(--accent-3)">
+        <div class="jr-cert__top"><span class="jr-cert__mono" aria-hidden="true">NP</span><span class="jr-cert__tag">NPTEL Elite</span></div>
+        <h3><a href="https://drive.google.com/file/d/1Fv6qIewEHFSpJwBwEErXJepqKaiL8itN/view" target="_blank" rel="noopener">Data Mining&#8288;<svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></a></h3>
+        <p class="jr-cert__meta">IIT Kharagpur &middot; Jan-Mar 2025</p>
+      </li>
+      <li class="jr-cert" data-cat="nptel" style="--c: var(--accent-3)">
+        <div class="jr-cert__top"><span class="jr-cert__mono" aria-hidden="true">NP</span><span class="jr-cert__tag">NPTEL</span></div>
+        <h3><a href="https://drive.google.com/file/d/1rEXrh2fkdHnm9gQuZfLAkHTaUz8hw7QW/view" target="_blank" rel="noopener">Distributed Systems&#8288;<svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></a></h3>
+        <p class="jr-cert__meta">IIT Kanpur &middot; Jul-Sep 2025</p>
+      </li>
+      <li class="jr-cert" data-cat="nptel" style="--c: var(--accent-3)">
+        <div class="jr-cert__top"><span class="jr-cert__mono" aria-hidden="true">NP</span><span class="jr-cert__tag">NPTEL</span></div>
+        <h3>Advanced Financial Analytics</h3>
+        <p class="jr-cert__meta">IIT Kanpur &middot; Jan-Apr 2025</p>
+        <span class="jr-cert__nolink">no public link</span>
+      </li>
+
+      <li class="jr-cert" data-cat="workshop" style="--c: var(--accent)">
+        <div class="jr-cert__top"><span class="jr-cert__mono" aria-hidden="true">WS</span><span class="jr-cert__tag">Workshop</span></div>
+        <h3>Mathematical Foundations of ML</h3>
+        <p class="jr-cert__meta">IIT Madras &middot; May 2026</p>
+        <span class="jr-cert__nolink">no public link</span>
+      </li>
+      <li class="jr-cert" data-cat="workshop" style="--c: var(--accent)">
+        <div class="jr-cert__top"><span class="jr-cert__mono" aria-hidden="true">WS</span><span class="jr-cert__tag">Workshop</span></div>
+        <h3>GCP for Fast ML Deployment</h3>
+        <p class="jr-cert__meta">IIT Madras &middot; Jan 2026 &middot; certificate of appreciation</p>
+        <span class="jr-cert__nolink">no public link</span>
+      </li>
+      <li class="jr-cert" data-cat="workshop" style="--c: var(--accent)">
+        <div class="jr-cert__top"><span class="jr-cert__mono" aria-hidden="true">WS</span><span class="jr-cert__tag">Workshop</span></div>
+        <h3>Quantum Sensing Workshop</h3>
+        <p class="jr-cert__meta">Qmet Tech Foundation / IIT Bombay &middot; Jul 2026 &middot; National Quantum Mission</p>
+        <span class="jr-cert__nolink">no public link</span>
+      </li>
+
+      <li class="jr-cert" data-cat="award" style="--c: var(--accent-4)">
+        <div class="jr-cert__top"><span class="jr-cert__mono" aria-hidden="true"><svg><use href="#i-badge"/></svg></span><span class="jr-cert__tag">Award</span></div>
+        <h3><a href="https://drive.google.com/file/d/1jrSYwvJkx15IPM1s5hoq5jdCqbrHNay4/view" target="_blank" rel="noopener">WebOps Contribution Recognition&#8288;<svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></a></h3>
+        <p class="jr-cert__meta">IIT Madras BS &middot; 2022-2023</p>
+      </li>
+      <li class="jr-cert" data-cat="award" style="--c: var(--accent-4)">
+        <div class="jr-cert__top"><span class="jr-cert__mono" aria-hidden="true"><svg><use href="#i-badge"/></svg></span><span class="jr-cert__tag">Award</span></div>
+        <h3>NCC 'A' Certificate</h3>
+        <p class="jr-cert__meta">National Cadet Corps</p>
+        <span class="jr-cert__nolink">no public link</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="section contact ct" aria-labelledby="ct-title">
+  <div class="ct-glow" aria-hidden="true"></div>
+  <div class="container">
+    <header class="ct-head" data-reveal>
+      <span class="eyebrow"><span class="num">07 /</span> Contact</span>
+      <h2 id="ct-title" class="h-display">Let's build something that <span class="serif grad-text">talks back.</span></h2>
+      <p class="lead">Open to full-time AI/ML and GenAI engineering roles, internships and freelance projects. Working remotely from India (IST, UTC+5:30).</p>
+
+      <div class="ct-email-row">
+        <button type="button" class="ct-email" data-copy="mohitrajrathor@gmail.com" data-copy-msg="Email copied. Talk soon!" aria-label="Copy email address mohitrajrathor@gmail.com">
+          <span class="ct-email__icon" aria-hidden="true"><svg class="ct-ic-copy"><use href="#i-copy"/></svg><svg class="ct-ic-check"><use href="#i-check"/></svg></span>
+          <span class="ct-email__addr">mohitrajrathor@gmail.com</span>
+          <span class="ct-email__hint mono" aria-hidden="true"><span class="ct-hint-a">click to copy</span><span class="ct-hint-b">copied!</span></span>
+          <span class="ct-burst" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </button>
+        <a class="btn btn--ghost" href="mailto:mohitrajrathor@gmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg>Open in mail app</a>
+      </div>
+
+      <p class="ct-clock" data-ct-clock>
+        <span class="ct-clock__icon" aria-hidden="true"><svg class="ct-sun"><use href="#i-sun"/></svg><svg class="ct-moon"><use href="#i-moon"/></svg></span>
+        <span class="ct-clock__text">Based in Jhalawar, India (IST, UTC+5:30).</span>
+      </p>
+    </header>
+
+    <ul class="ct-links">
+      <li data-reveal style="--d:0"><a class="ct-link card spotlight" href="https://github.com/mohitrajrathor" target="_blank" rel="noopener">
+        <span class="ct-link__ic" aria-hidden="true"><svg><use href="#i-github"/></svg></span>
+        <span class="ct-link__txt"><strong>GitHub</strong><span class="mono">@mohitrajrathor</span></span>
+        <span class="ct-link__arrow" aria-hidden="true"><svg><use href="#i-arrow-ur"/></svg><svg><use href="#i-arrow-ur"/></svg></span>
+      </a></li>
+      <li data-reveal style="--d:80"><a class="ct-link card spotlight" href="https://www.linkedin.com/in/mohitrajrathor/" target="_blank" rel="noopener">
+        <span class="ct-link__ic" aria-hidden="true"><svg><use href="#i-linkedin"/></svg></span>
+        <span class="ct-link__txt"><strong>LinkedIn</strong><span class="mono">in/mohitrajrathor</span></span>
+        <span class="ct-link__arrow" aria-hidden="true"><svg><use href="#i-arrow-ur"/></svg><svg><use href="#i-arrow-ur"/></svg></span>
+      </a></li>
+      <li data-reveal style="--d:160"><a class="ct-link card spotlight" href="https://x.com/MohitRajRathor1" target="_blank" rel="noopener">
+        <span class="ct-link__ic" aria-hidden="true"><svg><use href="#i-x"/></svg></span>
+        <span class="ct-link__txt"><strong>X</strong><span class="mono">@MohitRajRathor1</span></span>
+        <span class="ct-link__arrow" aria-hidden="true"><svg><use href="#i-arrow-ur"/></svg><svg><use href="#i-arrow-ur"/></svg></span>
+      </a></li>
+      <li data-reveal style="--d:240"><a class="ct-link card spotlight" href="assets/resume/Mohit-Raj-Rathor-Resume.pdf" target="_blank" rel="noopener">
+        <span class="ct-link__ic" aria-hidden="true"><svg><use href="#i-download"/></svg></span>
+        <span class="ct-link__txt"><strong>Resume</strong><span class="mono">PDF download</span></span>
+        <span class="ct-link__arrow" aria-hidden="true"><svg><use href="#i-arrow-ur"/></svg><svg><use href="#i-arrow-ur"/></svg></span>
+      </a></li>
+    </ul>
+
+    <div class="ct-lower">
+      <form class="ct-compose window" data-ct-compose action="mailto:mohitrajrathor@gmail.com" method="get" data-reveal="left">
+        <div class="window__bar"><i></i><i></i><i></i><span>compose.eml</span></div>
+        <div class="ct-compose__body">
+          <h3 class="ct-compose__title">Write me a quick note</h3>
+          <p class="muted ct-compose__note">No backend here. This builds a prefilled email and opens it in your own email app.</p>
+          <fieldset class="ct-intents">
+            <legend>I'm reaching out about</legend>
+            <label class="ct-intent"><input type="radio" name="ct-intent" value="role" checked /><span>Hiring for a role</span></label>
+            <label class="ct-intent"><input type="radio" name="ct-intent" value="freelance" /><span>Freelance project</span></label>
+            <label class="ct-intent"><input type="radio" name="ct-intent" value="hi" /><span>Just saying hi</span></label>
+          </fieldset>
+          <label class="ct-field"><span>Your name</span><input type="text" name="ct-name" autocomplete="name" placeholder="Ada Lovelace" maxlength="80" /></label>
+          <label class="ct-field"><span>Message</span><textarea name="ct-msg" rows="4" maxlength="1500" placeholder="A line or two about the role or project..."></textarea></label>
+          <div class="ct-compose__foot">
+            <p class="ct-preview mono" aria-live="polite"><span class="muted">Subject:</span> <span data-ct-subject>Hiring: AI engineer role</span></p>
+            <a class="btn btn--primary" href="mailto:mohitrajrathor@gmail.com" data-ct-send><svg aria-hidden="true"><use href="#i-mail"/></svg>Open in my email app<svg class="arrow" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+          </div>
+        </div>
+      </form>
+
+      <div class="ct-faq" data-reveal="right">
+        <h3 class="ct-faq__title">Quick answers</h3>
+        <details class="ct-q">
+          <summary>Do you take freelance projects?</summary>
+          <div class="ct-a"><p>Yes. Voice agents, RAG chatbots, agentic data pipelines and ML APIs are my sweet spot. I work remotely from India (IST).</p></div>
+        </details>
+        <details class="ct-q">
+          <summary>Are you open to full-time roles?</summary>
+          <div class="ct-a"><p>Yes, full-time AI/ML and GenAI engineering roles and internships. I've completed the degree requirements for the IIT Madras BS in Data Science and Applications (2022-2026).</p></div>
+        </details>
+        <details class="ct-q">
+          <summary>Would you relocate?</summary>
+          <div class="ct-a"><p>I'm based in Jhalawar, Rajasthan and work remotely today. I'm open to relocating, for example to Bengaluru.</p></div>
+        </details>
+        <details class="ct-q">
+          <summary>Can you work in our existing stack?</summary>
+          <div class="ct-a"><p>Most likely. I work daily in Python, FastAPI, PostgreSQL, Redis and Docker on AWS and GCP, with React, Next.js or Vue on the front end. At DubCall I upgraded a vendored real-time voice framework across 13 releases inside an existing codebase, so I'm used to fitting in rather than rewriting.</p></div>
+        </details>
+        <details class="ct-q">
+          <summary>What do you need to get started?</summary>
+          <div class="ct-a"><p>A clear problem, a sample of real data (or staging access), what "good" looks like in numbers such as latency, accuracy or cost, and who I'll hand over to. That's enough for a first prototype.</p></div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
