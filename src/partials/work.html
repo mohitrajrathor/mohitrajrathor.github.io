@@ -86,19 +86,23 @@
       <!-- 02 kastu -->
       <article class="card wk-case wk-case--flip" data-tags="voice agents fullstack" data-reveal aria-labelledby="wk-c2">
         <div class="wk-case__text">
-          <div class="wk-case__meta"><span class="wk-case__num" aria-hidden="true">02</span><span class="chip chip--accent">Voice AI &middot; Learning</span></div>
+          <div class="wk-case__meta"><span class="wk-case__num" aria-hidden="true">02</span><span class="chip chip--accent">Voice AI &middot; Learning</span><span class="chip wk-live"><span class="dot-live" aria-hidden="true"></span>Live</span></div>
           <h3 id="wk-c2" class="h-card">kastu</h3>
-          <p class="wk-case__hook">A spoken-English partner for Indian learners that never interrupts to correct you.</p>
-          <p class="wk-case__body">Learners freeze when every slip gets flagged mid-sentence. kastu keeps the conversation natural: the voice reply carries on, while grammar fixes appear as quiet on-screen cards with the corrected form and a short explanation.</p>
+          <p class="wk-case__hook">Talk, and it talks back in about a second, while corrections appear on screen.</p>
+          <p class="wk-case__body">Learners freeze when every slip gets flagged mid-sentence. kastu keeps the conversation going: the voice reply carries on, and grammar fixes for what you just said appear as quiet cards. I built the whole stack solo, and it runs live on free tiers.</p>
           <ul class="wk-hl">
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Browser audio pipeline:</b> 16 kHz PCM capture, chunked playback and a Canvas waveform on the Web Audio API.</span></li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Turn coordination</b> with FastAPI WebSockets, a LangGraph turn coordinator and a session state machine behind JWT auth.</span></li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>AWS voice loop:</b> Transcribe Streaming (en-IN), Bedrock Nova Pro with Guardrails and structured JSON, Polly Neural (voice Kajal).</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>853 ms p50</b> from end of speech to first audio (measured on production). Running the grammar check in parallel saved 37%; speaking the reply sentence by sentence saved another 30%.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Rate-limit resilient:</b> a Groq API key pool with per-(key, model) cooldowns kept 100% of requests served in a simulated rate-limit storm. $0.0026 per turn at list price, $0 billed.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Shipped properly:</b> hands-free mode with in-browser Silero VAD (WebAssembly), barge-in, 120 tests in CI and keyless deploys to Cloud Run.</span></li>
           </ul>
           <ul class="chips wk-case__stack" aria-label="Tech stack">
-            <li class="chip">React 19</li><li class="chip">TypeScript</li><li class="chip">Tailwind v4</li><li class="chip">Web Audio</li><li class="chip">FastAPI</li><li class="chip">WebSockets</li><li class="chip">LangGraph</li><li class="chip">Bedrock</li><li class="chip">DynamoDB</li>
+            <li class="chip">FastAPI</li><li class="chip">WebSockets</li><li class="chip">Groq Whisper</li><li class="chip">Qwen3</li><li class="chip">GPT-OSS-120B</li><li class="chip">Orpheus TTS</li><li class="chip">Silero VAD</li><li class="chip">React 19</li><li class="chip">Cloud Run</li><li class="chip">Firestore</li><li class="chip">Vercel</li><li class="chip">GitHub Actions</li>
           </ul>
-          <a class="btn btn--primary btn--sm" href="https://github.com/mohitrajrathor/kastu" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>View on GitHub<svg class="arrow" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+          <div class="wk-ctas">
+            <a class="btn btn--primary btn--sm" href="https://kastu.vercel.app" target="_blank" rel="noopener"><span class="dot-live" aria-hidden="true"></span>Try the live demo<svg class="arrow" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+            <a class="btn btn--sm" href="https://github.com/mohitrajrathor/kastu/blob/main/screenshots/demo.mp4" target="_blank" rel="noopener">Watch 44 s demo<svg class="arrow" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+            <a class="btn btn--ghost btn--sm" href="https://github.com/mohitrajrathor/kastu" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>Code</a>
+          </div>
         </div>
 
         <figure class="window wk-demo" data-demo="kastu">

@@ -326,3 +326,7 @@
 .wk-demo .window__bar > span:not([class]) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .wk-log { mask-image: linear-gradient(transparent, #000 28%); -webkit-mask-image: linear-gradient(transparent, #000 28%); }
 .wk-filters { position: relative; }
+
+/* kastu live-demo CTAs */
+.wk-ctas { display: flex; flex-wrap: wrap; gap: .5rem; }
+.wk-live { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 40%, transparent); }

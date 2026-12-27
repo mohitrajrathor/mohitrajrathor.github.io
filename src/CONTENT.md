@@ -48,9 +48,13 @@ WebOps team, Saranda House; certificate of appreciation for technical contributi
    Ask a spreadsheet anything; get charts and an executive summary back. Upload CSV/Excel, ask in plain English.
    4-node LangGraph pipeline: Planner -> Coder -> Executor -> Presenter. Executor runs Python in an E2B cloud sandbox; on error routes back to Coder (self-healing, up to 2 retries). Interactive Plotly charts + plain-English summary.
    Llama 3.1 70B via NVIDIA NIM; SSE streaming of live status; token-bucket rate limiting at 40 RPM; persistent multi-turn memory via langchain_postgres; PostgreSQL 8-table schema; SQLAlchemy 2.0 async + Alembic; FastAPI; Vue 3; GCP Cloud Run, Cloud SQL, GCS, Cloud Build CI/CD.
-2. kastu - https://github.com/mohitrajrathor/kastu
-   Spoken-English voice partner for Indian learners. Natural voice replies that never interrupt to correct; grammar fixes appear as quiet on-screen cards (corrected form + short explanation).
-   React 19, Vite, TypeScript, Tailwind v4; Web Audio API (16 kHz PCM capture, chunked playback), Canvas waveform. FastAPI + WebSockets + LangGraph turn coordinator and session state machine, JWT auth. Amazon Transcribe Streaming (en-IN), Amazon Bedrock Nova Pro with Bedrock Guardrails and structured JSON, Polly Neural (voice Kajal), DynamoDB. uv, Docker, pytest, mypy, vitest.
+2. kastu - LIVE https://kastu.vercel.app | code https://github.com/mohitrajrathor/kastu | demo video https://github.com/mohitrajrathor/kastu/blob/main/screenshots/demo.mp4
+   (Full source of truth: job_apply/kastu_project_context.md. Measured numbers are small samples - call them measured, not benchmarks. No real user base. The old AWS version never worked - never mention Transcribe/Bedrock/Polly/DynamoDB for kastu.)
+   Real-time voice agent for practising spoken English: you talk, it replies in about a second, and grammar corrections for what you just said appear on screen while it replies, without interrupting. Solo project, launched Dec 2026, runs entirely on free tiers.
+   Pipeline: React <-> WebSocket <-> FastAPI on Cloud Run <-> Groq: Whisper large-v3-turbo STT, streamed Qwen3 reply, GPT-OSS-120B grammar check in parallel (JSON mode), Orpheus TTS spoken sentence by sentence (first sentence alone, rest batched). Firestore storage. Hands-free mode with in-browser Silero VAD (WebAssembly) + push-to-talk + barge-in; admin dashboard with per-model cost, free-tier quota and latency percentiles.
+   Groq API key pool: round-robin over 2 free keys, per-(key, model) cooldown on 429 using reset headers, disable on 401, park on model-terms errors.
+   Measured: p50 853 ms / p95 1,100 ms end of speech -> first audio (n=7 production turns); parallel grammar check -37% (628 ms saved); sentence-streamed TTS -30% (458 ms saved); key pool 0% -> 100% requests served in a simulated rate-limit storm; $0.0026 per turn at list price, $0 billed.
+   Stack: Python 3.13, FastAPI, httpx, uv, ruff, mypy, pytest (73 tests); React 19, TypeScript, Vite 8, Tailwind v4, Vitest (47 tests); Silero VAD on onnxruntime-web; Cloud Run, Firestore, Artifact Registry, Secret Manager; Vercel; GitHub Actions CI (lint, type-check, 120 tests, Docker smoke test) with keyless Workload Identity Federation deploys; Playwright layout-regression across 11 viewports.
 3. QuickQues - https://github.com/mohitrajrathor/chatbot_saas
    Multi-tenant RAG SaaS: turn documents (PDF, DOCX, TXT, web pages) into embeddable chatbots via API keys or share links.
    LangChain, PostgreSQL + pgvector with schema-isolated namespaces per tenant (migrated from Pinecone), Groq llama-3.3-70b-versatile, BAAI/bge-small-en-v1.5 embeddings, toxicity guardrails (unitary/toxic-bert) on input and output, RAGAS evaluation (faithfulness, relevancy, precision, recall), Celery + Redis async ingestion, FastAPI, Vue 3, Docker on GCP Cloud Run.
@@ -80,10 +84,10 @@ WebOps team, Saranda House; certificate of appreciation for technical contributi
 
 ## Skills (grouped)
 - AI and LLMs: LangGraph, LangChain, RAG (chunking, hybrid BM25 + vector search, RRF, reranking), agents and tool calling, MCP, prompt engineering, guardrails, RAGAS, Hugging Face Transformers
-- Voice AI: Pipecat, streaming STT/TTS, turn detection, VAD, barge-in, WebRTC, telephony (Vonage, Asterisk), Sarvam, Deepgram, ElevenLabs, Amazon Transcribe and Polly
+- Voice AI: Pipecat, streaming STT/TTS, turn detection, VAD, barge-in, WebRTC, telephony (Vonage, Asterisk), Sarvam, Deepgram, ElevenLabs, Groq (Whisper, Orpheus TTS), Silero VAD in the browser (WebAssembly)
 - Backend: Python, FastAPI, WebSockets, SSE, SQLAlchemy, PostgreSQL, pgvector, Redis, Celery, ARQ, Flask, Java (basics), Rust (learning)
 - ML and Data: PyTorch, scikit-learn, XGBoost, LightGBM, SHAP, Optuna, Pandas, Plotly, SQL (HackerRank Advanced), Power BI, PySpark
-- Cloud and MLOps: AWS (Bedrock, SageMaker, DynamoDB, Transcribe, Polly), GCP (Cloud Run, Cloud SQL, GCS, Vertex AI, Pub/Sub), Docker, Kubernetes, GitHub Actions, MLflow, DVC, Feast, Sentry, mypy
+- Cloud and MLOps: AWS (Bedrock, SageMaker), GCP (Cloud Run, Cloud SQL, GCS, Firestore, Artifact Registry, Secret Manager, Vertex AI, Pub/Sub), Vercel, Docker, Kubernetes, GitHub Actions, MLflow, DVC, Feast, Sentry, mypy
 - Frontend: React, Next.js, Vue 3, TypeScript, Tailwind CSS
 - Engineering practices: TDD, CI type-checking ratchets, observability (p50/p95), fault injection, security hardening (SSRF, secrets, PII), incremental rollouts behind flags
 
@@ -108,4 +112,4 @@ Awards: IIT Madras BS WebOps Contribution Recognition (2022-2023, link above); N
 Machine Learning Foundations / Techniques / Practice, Deep Learning + Deep Learning Practice, AI: Search Methods, MLOps, Big Data, Programming Data Structures and Algorithms (Python), Java, DBMS, Software Engineering, Software Testing, System Commands (Linux), Tools in Data Science, Modern Application Development I and II, Business Data Management, Business Analytics, Distributed Systems (NPTEL).
 
 ## Headline numbers (verified, safe to animate)
-~70 ms p50 end-of-turn | ~1 s faster transcripts | 13 framework releases upgraded | 1,754-error mypy baseline ratcheted | 3 prod outages fixed in 2 days | 20 public repos | 13 certifications | 4 SSRF/auth security holes closed
+~70 ms p50 end-of-turn | ~1 s faster transcripts | 13 framework releases upgraded | 1,754-error mypy baseline ratcheted | 3 prod outages fixed in 2 days | 20 public repos | 13 certifications | 4 SSRF/auth security holes closed | kastu: 853 ms p50 voice reply, 120 tests, $0 billed
