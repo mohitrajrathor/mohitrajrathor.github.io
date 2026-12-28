@@ -2,7 +2,7 @@
   <div class="container">
     <header class="s-head">
       <p class="s-label">Selected work</p>
-      <h2 class="s-title" id="wk-title" data-split>Two live products. <span class="dim">Built solo, measured honestly.</span></h2>
+      <h2 class="s-title" id="wk-title" data-split>Three products. <span class="dim">Built solo, measured honestly.</span></h2>
     </header>
 
     <div class="wk-feats">
@@ -64,7 +64,37 @@
         </div>
       </article>
 
-      <!-- 03 Analytics Agent -->
+      <!-- 03 Srioni -->
+      <article class="wk-feat" aria-labelledby="wk-srioni">
+        <div class="wk-feat__media wk-feat__media--phone">
+          <a class="wk-shot" href="https://github.com/mohitrajrathor/srioni" target="_blank" rel="noopener" data-cursor="Code" aria-label="Open the Srioni repository on GitHub">
+            <figure class="media media--browser" data-unmask>
+              <img src="assets/media/srioni-history.webp" width="1600" height="1000" loading="lazy" alt="Srioni History page on demo data: what was heard next to what was pasted, with a word diff, per-stage timings and an AI check." />
+            </figure>
+          </a>
+          <div class="wk-phone" data-parallax="0.08" aria-hidden="true">
+            <div class="wk-phone__frame" data-reveal style="--d:450ms">
+              <img src="assets/media/srioni-mobile.webp" width="480" height="1039" loading="lazy" alt="" />
+            </div>
+          </div>
+        </div>
+        <div class="wk-feat__body">
+          <p class="wk-meta small" data-reveal><span class="tnum">03</span><span>Solo, 2026 &middot; Rust, runs on my laptop</span></p>
+          <h3 class="wk-title" id="wk-srioni" data-reveal>Srioni</h3>
+          <p class="wk-desc" data-reveal style="--d:80ms">Push-to-talk dictation for Linux. Hold a key, speak, and it pastes into any app, or turns it into a clean prompt or email.</p>
+          <ul class="wk-metrics" aria-label="Srioni, measured on my own use">
+            <li class="metric" data-reveal style="--d:120ms"><span class="metric__n"><span data-count="1156">1156</span><small>ms</small></span><span class="metric__l">median key release to paste, 32 real runs</span></li>
+            <li class="metric" data-reveal style="--d:180ms"><span class="metric__n">14-22<small>ms</small></span><span class="metric__l">mic start with native PipeWire, down from ~150</span></li>
+            <li class="metric" data-reveal style="--d:240ms"><span class="metric__n" data-count="301">301</span><span class="metric__l">tests, 80.6% Rust line coverage</span></li>
+          </ul>
+          <p class="wk-stack xs" data-reveal style="--d:280ms">Rust, tokio, axum, Groq Whisper and Qwen, PipeWire, GNOME Shell extension, React</p>
+          <div class="btns" data-reveal style="--d:320ms">
+            <a class="btn" href="https://github.com/mohitrajrathor/srioni" target="_blank" rel="noopener" data-magnetic><svg aria-hidden="true"><use href="#i-github"/></svg><span class="btn__roll"><span>Code</span><span>Code</span></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 04 Analytics Agent -->
       <article class="wk-feat wk-feat--sm" aria-labelledby="wk-agent">
         <div class="wk-feat__media">
           <figure class="media wk-arch" data-unmask>
@@ -72,7 +102,7 @@
           </figure>
         </div>
         <div class="wk-feat__body">
-          <p class="wk-meta small" data-reveal><span class="tnum">03</span><span>Solo, 2026</span></p>
+          <p class="wk-meta small" data-reveal><span class="tnum">04</span><span>Solo, 2026</span></p>
           <h3 class="wk-title wk-title--sm" id="wk-agent" data-reveal>Analytics Agent</h3>
           <p class="wk-desc" data-reveal style="--d:80ms">Ask a spreadsheet in plain English. Four LangGraph agents plan, code, run in a sandbox and fix their own errors.</p>
           <p class="wk-stack xs" data-reveal style="--d:160ms">LangGraph, Llama 3.1 70B on NVIDIA NIM, E2B, FastAPI, PostgreSQL, Vue 3, Cloud Run</p>

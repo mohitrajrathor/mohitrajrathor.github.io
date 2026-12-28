@@ -67,6 +67,12 @@ WebOps team, Saranda House; certificate of appreciation for technical contributi
 5. Credit Risk MLOps Pipeline - https://github.com/mohitrajrathor/credit_risk_mlops_pipeline
    Explainable loan-default prediction end to end. Benchmarks Logistic Regression, XGBoost, LightGBM with 5-fold CV; best model promoted via MLflow; DVC one-command reproduction (ingest -> transform -> train -> evaluate); FastAPI /predict and /explain with per-feature SHAP; Docker on GCP Cloud Run; GitHub Actions CI/CD. Indian fintech/NBFC framing (CIBIL bureau data).
 
+### Srioni (feature 03; source of truth: job_apply/srioni_project_context.md)
+- Push-to-talk dictation, notes and to-dos for Linux GNOME on Wayland. Rust daemon + GNOME Shell extension + local React web app. Groq Whisper + Qwen / GPT-OSS.
+- Repo: https://github.com/mohitrajrathor/srioni (public). No live URL (desktop app, loopback-only web UI).
+- Metrics: median 1156 ms key release -> paste (32 real runs); mic start 14-22 ms native PipeWire vs 149-156 ms subprocess (n=5); 301 tests (243 Rust, 58 web), 80.6% Rust line coverage.
+- Do NOT claim: users, accuracy %, hand-written code (built with AI coding agents), benchmarks; screenshots use demo data.
+
 ## More projects
 - AutoLLM-Agent - https://github.com/mohitrajrathor/AutoLLM-Agent - LLM agent that executes plain-English tasks inside CI pipelines with sandboxed file access; Python, FastAPI, Docker.
 - Rossmann Retail Analytics (BDM capstone) - https://github.com/mohitrajrathor/rossmann_data_analytics - 1,115 stores, 1M+ daily records; K-Means (K=3) segmentation; found 107 high-footfall underperformers, 121 low-sales low-promo stores; promos lift sales +2,298 EUR/month avg and +38.6% in slow months (Jan, Feb, Sep); peak week 51.
@@ -80,7 +86,6 @@ WebOps team, Saranda House; certificate of appreciation for technical contributi
 - MLOps coursework (IITM): DVC + GCS reproducible pipelines, Feast feature store on Vertex AI, MLflow model registry, Workload Identity Federation for GitHub Actions, Kubernetes; event-driven GCP pipeline (GCS -> Cloud Functions -> Pub/Sub -> VM subscribers).
 
 ## In the lab (currently building / exploring)
-- Srioni: Rust push-to-talk voice productivity daemon for Linux (Wayland). Hold a hotkey, speak, Groq Whisper transcribes, an LLM formats it as a prompt/message/email and auto-pastes. Spoken "save to memory" notes auto-organized into Markdown topics; to-dos with desktop reminders; React dashboard over a local API.
 - Agent skill stack for coding agents: smart-coder (strict TDD, security-first), ai-engineer (agent/RAG system design), forge (orchestrator that maps skills to a task, plans, confirms, executes), scout (codebase understanding reports), diagnose -> remedy (read-only audits with change-impact analysis, then fix plans), reveal-slides (animated Reveal.js decks).
 - Communication tutor: extending kastu into a daily 15-20 min practice loop (vocab -> current-affairs article -> comprehension -> handwritten summary OCR -> live voice discussion -> quiz) for Indian exam aspirants; costed at ~$0.38-0.50 per session (STT is the dominant cost, not the LLM).
 - Learning now: PyTorch depth, LLM fine-tuning (LoRA/PEFT), Kafka, Airflow, PySpark.
