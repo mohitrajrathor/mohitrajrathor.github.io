@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mohit Raj Rathor - AI Engineer | Voice AI, RAG and Agentic Systems</title>
-  <meta name="description" content="Mohit Raj Rathor is an AI engineer from IIT Madras who builds real-time voice agents and agentic RAG systems that run in production. Live: kastu (853 ms voice replies) and QuickQ (0.986 RAGAS faithfulness)." />
+  <meta name="description" content="Mohit Raj Rathor is an AI engineer from IIT Madras who builds real-time voice agents and agentic RAG systems that run in production. Live: kastu (853 ms voice replies) and QuickQ (0.962 RAGAS faithfulness)." />
   <meta name="author" content="Mohit Raj Rathor" />
   <meta name="theme-color" content="#f3f1ec" />
   <link rel="canonical" href="https://mohitrajrathor.github.io/" />
@@ -100,7 +100,7 @@
       </div>
       <ul class="hero__metrics" aria-label="Measured results">
         <li class="metric" data-reveal style="--d:300ms"><span class="metric__n"><span data-count="853">853</span><small>ms</small></span><span class="metric__l">voice reply, end of speech to first audio (kastu, p50)</span></li>
-        <li class="metric" data-reveal style="--d:400ms"><span class="metric__n" data-count="0.986">0.986</span><span class="metric__l">RAGAS faithfulness on production (QuickQ)</span></li>
+        <li class="metric" data-reveal style="--d:400ms"><span class="metric__n" data-count="0.962">0.962</span><span class="metric__l">RAGAS faithfulness, 32 production questions (QuickQ)</span></li>
         <li class="metric" data-reveal style="--d:500ms"><span class="metric__n">~<span data-count="70">70</span><small>ms</small></span><span class="metric__l">end-of-turn detection in live calls (DubCall)</span></li>
       </ul>
     </div>
@@ -170,9 +170,9 @@
           <h3 class="wk-title" id="wk-quickq" data-reveal>QuickQ</h3>
           <p class="wk-desc" data-reveal style="--d:80ms">Multi-tenant agentic RAG. Upload documents, get an embeddable chatbot that answers with inline citations.</p>
           <ul class="wk-metrics" aria-label="QuickQ, measured on production">
-            <li class="metric" data-reveal style="--d:120ms"><span class="metric__n" data-count="0.986">0.986</span><span class="metric__l">RAGAS faithfulness, standard mode</span></li>
-            <li class="metric" data-reveal style="--d:180ms"><span class="metric__n"><span data-count="155.9">155.9</span><small>req/s</small></span><span class="metric__l">at 50 concurrent, with 0 errors</span></li>
-            <li class="metric" data-reveal style="--d:240ms"><span class="metric__n" data-count="244">244</span><span class="metric__l">backend tests, 84% line coverage</span></li>
+            <li class="metric" data-reveal style="--d:120ms"><span class="metric__n" data-count="0.962">0.962</span><span class="metric__l">RAGAS faithfulness on 32 production questions</span></li>
+            <li class="metric" data-reveal style="--d:180ms"><span class="metric__n" data-count="0">0</span><span class="metric__l">errors in 72 production requests, with fallback</span></li>
+            <li class="metric" data-reveal style="--d:240ms"><span class="metric__n" data-count="273">273</span><span class="metric__l">backend tests, 84% line coverage</span></li>
           </ul>
           <p class="wk-stack xs" data-reveal style="--d:280ms">FastAPI, pgvector, hybrid search with RRF, Celery, Redis, Vue 3, Cloud Run, Cloud SQL</p>
           <div class="btns" data-reveal style="--d:320ms">
