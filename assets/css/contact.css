@@ -22,8 +22,11 @@
 .ct-link { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.4rem clamp(.9rem, 2vw, 1.5rem); font-size: var(--fs-lg); letter-spacing: -0.015em; transition: background-color .4s var(--ease); }
 .ct-links li:first-child .ct-link { padding-left: 0; }
 .ct-link span { white-space: nowrap; }
-.ct-link svg { width: 18px; height: 18px; flex: none; color: var(--muted); transition: transform .6s var(--ease), color .3s; }
-.ct-link:hover svg, .ct-link:focus-visible svg { transform: rotate(45deg); color: var(--accent); }
+.ct-link__l { display: inline-flex; align-items: center; gap: .75rem; }
+.ct-ico { width: 1.05em; height: 1.05em; flex: none; color: var(--muted); transition: color .35s var(--ease), transform .6s var(--ease); }
+.ct-link:hover .ct-ico, .ct-link:focus-visible .ct-ico { color: var(--ink); transform: translateY(-2px); }
+.ct-link > svg { width: 18px; height: 18px; flex: none; color: var(--muted); transition: transform .6s var(--ease), color .3s; }
+.ct-link:hover > svg, .ct-link:focus-visible > svg { transform: rotate(45deg); color: var(--accent); }
 
 .ct-foot { margin-top: clamp(2rem, 4vw, 3rem); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem 2rem; }
 

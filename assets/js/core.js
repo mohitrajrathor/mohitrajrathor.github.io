@@ -142,6 +142,7 @@
     });
     let rw = innerWidth; addEventListener('resize', () => { if (Math.abs(innerWidth - rw) < 40) return; rw = innerWidth; clearTimeout(Site._rs); Site._rs = setTimeout(doSplit, 200); });
 
+    footerWave();
     /* Reveal / unmask */
     document.querySelectorAll('[data-reveal]').forEach((el) => (reduced ? el.classList.add('is-in') : Site.onVisible(el, (x) => x.classList.add('is-in'))));
     /* clip-path hides the element from IntersectionObserver, so watch its unclipped parent */
@@ -206,4 +207,34 @@
     root.classList.add('ready');
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+
+  /* Footer waveform: audio-level bars that idle like quiet speech and swell under the pointer */
+  function footerWave() {
+    const cv = document.querySelector('.footer__wave'); if (!cv) return;
+    const ctx = cv.getContext('2d'); let w, h, dpr, t = 0, mx = -9999, run = false, raf, ink, acc;
+    const colors = () => { const c = getComputedStyle(document.documentElement); ink = c.getPropertyValue('--ink').trim(); acc = c.getPropertyValue('--accent').trim(); };
+    const size = () => { dpr = Math.min(2, devicePixelRatio || 1); w = cv.clientWidth; h = cv.clientHeight; cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    const draw = () => {
+      ctx.clearRect(0, 0, w, h);
+      const gap = w < 600 ? 6 : 8, bw = 2, n = Math.floor(w / gap), base = h - 1;
+      for (let i = 0; i < n; i++) {
+        const x = i * gap + (w - n * gap + gap) / 2;
+        const a = Math.sin(i * 0.09 + t * 0.8) * 0.5 + 0.5, b = Math.sin(i * 0.23 - t * 1.9) * 0.5 + 0.5, c = Math.sin(i * 0.61 + t * 3.1) * 0.5 + 0.5;
+        const near = Math.exp(-Math.pow((x - mx) / 120, 2));
+        const lvl = Math.min(1, 0.04 + Math.pow(a * b, 1.5) * (0.55 + 0.45 * c) * 0.75 + near * 0.55 * (0.6 + 0.4 * c));
+        const bh = Math.max(2, lvl * (h - 4));
+        ctx.globalAlpha = 0.16 + lvl * 0.5 + near * 0.3;
+        ctx.fillStyle = near > 0.35 ? acc : ink;
+        ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, base - bh, bw, bh, 1) : ctx.rect(x, base - bh, bw, bh); ctx.fill();
+      }
+      ctx.globalAlpha = 1; t += 0.016;
+      if (run) raf = requestAnimationFrame(draw);
+    };
+    colors(); size(); addEventListener('resize', size); document.addEventListener('themechange', () => setTimeout(() => { colors(); if (!run) draw(); }, 30));
+    const foot = cv.parentElement;
+    foot.addEventListener('pointermove', (e) => { mx = e.clientX - cv.getBoundingClientRect().left; });
+    foot.addEventListener('pointerleave', () => { mx = -9999; });
+    if (Site.reduced) { t = 3; draw(); return; }
+    Site.whileVisible(cv, (on) => { run = on; cancelAnimationFrame(raf); if (on) raf = requestAnimationFrame(draw); });
+  }
 })();
