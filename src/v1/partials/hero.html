@@ -1,0 +1,136 @@
+<section id="top" class="hero" aria-labelledby="hero-title">
+  <div class="hero-aurora" aria-hidden="true">
+    <div class="hero-aurora__layer">
+      <span class="hero-blob hero-blob--a"></span>
+      <span class="hero-blob hero-blob--b"></span>
+      <span class="hero-blob hero-blob--c"></span>
+    </div>
+  </div>
+
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="hero-pill" data-reveal><span class="dot-live" aria-hidden="true"></span>Open to AI/ML roles and freelance</p>
+
+      <h1 id="hero-title" class="h-display hero-title" data-reveal style="--d:80">
+        I build AI that<br />
+        <span class="hero-rot serif" data-words="listens,retrieves,plans,recovers"><span class="hero-rot__word is-on">listens</span></span>, reasons<br />
+        and ships.
+      </h1>
+
+      <p class="lead hero-lead" data-reveal style="--d:160">
+        I'm Mohit, an AI engineer from IIT Madras. Most recently I worked on real-time voice AI at DubCall: streaming speech-to-text, ~70 ms end-of-turn detection, failover that keeps calls alive, and the latency budgets in between. I also build RAG platforms, self-healing agents and MLOps pipelines.
+      </p>
+
+      <div class="hero-ctas" data-reveal style="--d:240">
+        <a class="btn btn--primary" href="#work">See my work<svg class="arrow"><use href="#i-arrow-ur"/></svg></a>
+        <a class="btn" href="assets/resume/Mohit-Raj-Rathor-Resume.pdf" target="_blank" rel="noopener"><svg><use href="#i-download"/></svg>Resume PDF</a>
+        <button class="btn btn--ghost" type="button" data-copy="mohitrajrathor@gmail.com" data-copy-msg="Email copied: mohitrajrathor@gmail.com"><svg><use href="#i-copy"/></svg>Copy email</button>
+      </div>
+
+      <div class="hero-foot" data-reveal style="--d:320">
+        <ul class="hero-social" aria-label="Social links">
+          <li><a class="icon-btn" href="https://github.com/mohitrajrathor" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#i-github"/></svg></a></li>
+          <li><a class="icon-btn" href="https://www.linkedin.com/in/mohitrajrathor/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-linkedin"/></svg></a></li>
+          <li><a class="icon-btn" href="https://x.com/MohitRajRathor1" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg><use href="#i-x"/></svg></a></li>
+          <li><a class="icon-btn" href="mailto:mohitrajrathor@gmail.com" aria-label="Email mohitrajrathor@gmail.com"><svg><use href="#i-mail"/></svg></a></li>
+        </ul>
+        <ul class="hero-meta">
+          <li><svg aria-hidden="true"><use href="#i-cap"/></svg>IIT Madras, BS Data Science</li>
+          <li><svg aria-hidden="true"><use href="#i-pin"/></svg>Remote, India (IST)</li>
+          <li>English / Hindi / Hinglish</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="hero-visual" data-reveal="scale" style="--d:200">
+      <div class="hero-id">
+        <span class="hero-avatar"><img src="assets/images/profile_sq.jpg" alt="Portrait of Mohit Raj Rathor" width="56" height="56" loading="eager" decoding="async" /></span>
+        <span class="hero-id__txt"><strong>Mohit Raj Rathor</strong><span>AI Engineer, Voice AI</span></span>
+      </div>
+
+      <figure class="window hero-console" aria-label="Simulated voice agent console">
+        <div class="window__bar"><i></i><i></i><i></i><span>voice-agent / call-demo</span><span class="hero-sim">SIMULATION</span></div>
+        <div class="window__body hero-console__body">
+          <div class="hero-console__top">
+            <span class="hero-live"><span class="dot-live" aria-hidden="true"></span><span data-hero-state>caller speaking</span></span>
+            <span class="hero-lang mono">lang: hi-en (Hinglish)</span>
+          </div>
+          <div class="hero-wave">
+            <canvas class="hero-wave__cv" aria-hidden="true"></canvas>
+          </div>
+          <ol class="hero-pipe" aria-label="Pipeline stages">
+            <li data-stage="stt">STT</li><li data-stage="eot">End-of-turn</li><li data-stage="llm">LLM</li><li data-stage="tts">TTS</li>
+          </ol>
+          <div class="hero-tx" aria-live="off">
+            <p class="hero-tx__line hero-tx__line--user"><b>Caller</b><span data-tx="0">Haan hello, mujhe kal subah Dr. Mehta ke saath appointment chahiye.</span></p>
+            <p class="hero-tx__line hero-tx__line--agent"><b>Agent</b><span data-tx="1">Bilkul! Kal subah 10:30 ka slot free hai. Confirm kar doon?</span></p>
+            <p class="hero-tx__line hero-tx__line--user"><b>Caller</b><span data-tx="2">Haan, okay.</span><em class="hero-tag">backchannel, not a barge-in</em></p>
+          </div>
+          <dl class="hero-tele">
+            <div><dt>STT final</dt><dd><span data-tele="stt" data-min="160" data-max="290">210</span> ms</dd></div>
+            <div class="is-key"><dt>End-of-turn p50</dt><dd>~<span data-tele="eot" data-min="62" data-max="78">70</span> ms</dd></div>
+            <div><dt>LLM first token</dt><dd><span data-tele="llm" data-min="340" data-max="560">420</span> ms</dd></div>
+            <div><dt>TTS first byte</dt><dd><span data-tele="tts" data-min="120" data-max="230">160</span> ms</dd></div>
+          </dl>
+          <p class="hero-note">Demo simulation. Numbers jitter within illustrative ranges; the ~70 ms end-of-turn p50 is the measured production figure.</p>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <a class="hero-scroll" href="#experience" aria-label="Scroll to experience"><span></span></a>
+</section>
+
+<section class="hero-stats" aria-label="Headline numbers">
+  <div class="container">
+    <ul class="hero-stats__grid">
+      <li data-reveal><strong>~<span data-count="70">70</span><small>ms</small></strong><span>p50 end-of-turn detection</span></li>
+      <li data-reveal style="--d:80"><strong>~<span data-count="1">1</span><small>s</small></strong><span>faster final transcripts</span></li>
+      <li data-reveal style="--d:160"><strong><span data-count="13">13</span></strong><span>framework releases upgraded</span></li>
+      <li data-reveal style="--d:240"><strong><span data-count="1754">1,754</span></strong><span>mypy-error baseline ratcheted</span></li>
+      <li data-reveal style="--d:320"><strong><span data-count="3">3</span></strong><span>prod outages fixed in 2 days</span></li>
+    </ul>
+  </div>
+  <div class="hero-marquee" aria-label="Technologies I work with">
+    <ul class="hero-marquee__track">
+      <li>Python</li><li>FastAPI</li><li>LangGraph</li><li>LangChain</li><li>Pipecat</li><li>WebRTC</li><li>PyTorch</li><li>PostgreSQL + pgvector</li><li>Redis</li><li>Docker</li><li>AWS Bedrock</li><li>GCP Cloud Run</li><li>MLflow</li><li>DVC</li><li>React</li><li>Next.js</li><li>TypeScript</li><li>Deepgram</li><li>Sarvam AI</li><li>XGBoost</li>
+    </ul>
+    <ul class="hero-marquee__track" aria-hidden="true">
+      <li>Python</li><li>FastAPI</li><li>LangGraph</li><li>LangChain</li><li>Pipecat</li><li>WebRTC</li><li>PyTorch</li><li>PostgreSQL + pgvector</li><li>Redis</li><li>Docker</li><li>AWS Bedrock</li><li>GCP Cloud Run</li><li>MLflow</li><li>DVC</li><li>React</li><li>Next.js</li><li>TypeScript</li><li>Deepgram</li><li>Sarvam AI</li><li>XGBoost</li>
+    </ul>
+  </div>
+</section>
+
+<button class="bot" type="button" data-cmd-open aria-label="Open command palette (friendly robot)">
+  <span class="bot__bubble" aria-hidden="true">Psst, press <b>Ctrl K</b></span>
+  <svg class="bot__svg" viewBox="0 0 80 84" aria-hidden="true">
+    <defs>
+      <linearGradient id="bot-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--accent)"/><stop offset="1" style="stop-color:var(--accent-2)"/></linearGradient>
+    </defs>
+    <line x1="40" y1="14" x2="40" y2="5" stroke="url(#bot-g)" stroke-width="3" stroke-linecap="round"/>
+    <circle class="bot__ant" cx="40" cy="5" r="4" style="fill:var(--accent-3)"/>
+    <g class="bot__arm"><rect x="66" y="42" width="7" height="18" rx="3.5" fill="url(#bot-g)"/></g>
+    <rect x="7" y="44" width="7" height="14" rx="3.5" fill="url(#bot-g)"/>
+    <rect x="12" y="14" width="56" height="50" rx="20" fill="url(#bot-g)"/>
+    <rect x="18" y="22" width="44" height="30" rx="14" style="fill:var(--bg)"/>
+    <g class="bot__eyes"><g class="bot__eye"><ellipse cx="31" cy="37" rx="4.2" ry="5.2" style="fill:var(--accent-2)"/></g><g class="bot__eye"><ellipse cx="49" cy="37" rx="4.2" ry="5.2" style="fill:var(--accent-2)"/></g></g>
+    <circle cx="24" cy="47" r="2.6" style="fill:var(--accent-3)" opacity=".55"/><circle cx="56" cy="47" r="2.6" style="fill:var(--accent-3)" opacity=".55"/>
+    <path class="bot__mouth" d="M36 46 q4 3.4 8 0" style="stroke:var(--accent-2)" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <ellipse cx="40" cy="78" rx="18" ry="3.5" style="fill:var(--text)" opacity=".12"/>
+  </svg>
+</button>
+
+<div class="cmdk" id="cmdk" hidden>
+  <div class="cmdk__scrim" data-cmd-close></div>
+  <div class="cmdk__panel" role="dialog" aria-modal="true" aria-labelledby="cmdk-title">
+    <h2 id="cmdk-title" class="visually-hidden">Command palette</h2>
+    <div class="cmdk__head">
+      <svg aria-hidden="true"><use href="#i-terminal"/></svg>
+      <input class="cmdk__input" type="text" role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Search, or type > for terminal" aria-label="Search commands" />
+      <button class="kbd cmdk__esc" type="button" data-cmd-close aria-label="Close command palette">Esc</button>
+    </div>
+    <ul class="cmdk__list" id="cmdk-list" role="listbox" aria-label="Commands"></ul>
+    <div class="cmdk__term" role="log" aria-live="polite" hidden></div>
+    <div class="cmdk__foot"><span><span class="kbd">&uarr;</span><span class="kbd">&darr;</span> navigate</span><span><span class="kbd">Enter</span> select</span><span><span class="kbd">&gt;</span> terminal</span></div>
+  </div>
+</div>

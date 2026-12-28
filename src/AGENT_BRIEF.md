@@ -1,35 +1,37 @@
-# Brief for section builders
+# Brief for section builders (v2 - premium redesign)
 
-You are building ONE section group of Mohit Raj Rathor's new portfolio (static site on GitHub Pages, no build step, no frameworks). Repo root: /home/mohit/workspace/job_apply/portfolio_web
+Repo root: /home/mohit/workspace/job_apply/portfolio_web. Static GitHub Pages site, no build step, no frameworks.
 
-## Goal
-A modern, professional, visually striking dark-first portfolio (light theme also supported) for an AI engineer (voice AI, RAG, agents, MLOps). Visitors (recruiters, engineering leads, clients) should *feel* his engineering ability: interactive mini-systems, live-looking telemetry, architecture diagrams that animate, not just text. Add tasteful "cute" micro-animations (bouncy hovers, blinking/waving touches, playful easter eggs), but keep it professional.
+## Why v2 exists
+The owner said v1 had **too much text** and **looked AI-generated**. v1's tells, which you must NOT use:
+violet/cyan gradients, gradient text, glows, grid or noise backgrounds, monospace "01 / SECTION" eyebrows, italic-serif accent words, chip/pill clouds, fake "window" mock-ups with fake data, emoji, stickers, mascots, bento grids of identical cards, rotating words, typing effects, long paragraphs.
 
-## Read first (do not modify these shared files)
-- src/CONTENT.md - the ONLY source of facts. Never invent metrics, links, employers or dates. Do not publish phone, CGPA, roll number, school marks.
-- assets/css/base.css - design tokens (CSS vars) and shared components: .container, .section, .section--alt, .section-head, .eyebrow, .h-display, .h-section, .h-card, .serif, .grad-text, .lead, .btn(.btn--primary/.btn--ghost/.btn--sm), .chip(.chip--accent), .chips, .card, .spotlight, .window/.window__bar/.window__body, .dot-live, .kbd, .icon-btn, [data-reveal] (values: "", left, right, scale; stagger with style="--d:120"), light theme via [data-theme="light"].
-- assets/js/core.js - window.Site: reduced (bool), onVisible(el, fn), whileVisible(el, fn(isVisible)), countUp (auto for any [data-count="70"] element), sleep(ms), toast(msg), copy(text,msg); auto [data-copy] buttons; 'themechange' event on document.
-- src/shell.html - head, nav, footer, SVG icon sprite (use <svg><use href="#i-github"/></svg>; ids: i-arrow-ur, i-arrow-r, i-github, i-linkedin, i-x, i-mail, i-download, i-copy, i-check, i-pin, i-sun, i-moon, i-menu, i-terminal, i-cap, i-badge). Nav links point to #experience #work #skills #lab #about #contact. Hero section id must be "top".
+## v2 direction: editorial, restrained, premium
+- Warm paper background, near-black ink, ONE accent (`--accent`, signal orange) used tiny and rarely (a dot, a hover fill).
+- One typeface (Geist). Hierarchy through size and weight, not colour or boxes. Big numbers carry the story.
+- **Hairlines, not cards.** Separate with `border-top: 1px solid var(--line)` and whitespace. Avoid boxed card grids.
+- **Real imagery only** (assets/media/*): real screenshots and the real demo video, shown in `.media` / `.media--browser` frames.
+- **Text budget:** a section title of at most 8 words; per item at most ONE sentence of description (max ~20 words); details as 2-3 big metrics, not bullets. Stack shown as one muted comma-separated line, never chips. If in doubt, cut.
+- Motion: everything settles (`--ease` expo-out). Use only the core hooks listed below, plus at most one bespoke interaction per section. No looping decorative animation except the hero waveform (already built).
 
-## What you own (write ONLY these files)
-- src/partials/NAME.html - your <section> elements (no <html>/<head>)
-- assets/css/NAME.css - all CSS for your sections; prefix every class with your namespace (given below) to avoid collisions. Use only base.css tokens for colors so light theme works.
-- assets/js/NAME.js (optional) - wrap in an IIFE, run on DOMContentLoaded (script is loaded with defer, so DOM is ready; use `document.readyState` guard or just run). No globals except what you explicitly need. No external libraries/CDNs.
-The build (python3 tools/build.py) inlines partials into index.html and links NAME.css / NAME.js automatically. Never edit index.html directly.
+## Read first (do not modify)
+- src/CONTENT.md - the only source of facts. kastu details: ../kastu_project_context.md (i.e. /home/mohit/workspace/job_apply/kastu_project_context.md); QuickQ: /home/mohit/workspace/job_apply/quickq_project_context.md. Never invent numbers. Do NOT mention AgriAI. Do NOT show phone, CGPA, roll number, school marks. Do not claim answer relevancy/context precision for QuickQ. Do not claim Transcribe/Bedrock/Polly/DynamoDB for kastu.
+- assets/css/base.css - tokens and components: .container, .section, .rule, .s-head/.s-label/.s-title (section header: small label left, big title right; `.dim` span inside title for a muted second half), .display, .lead, .muted, .small, .xs, .mono, .tnum, .metric/.metric__n/.metric__l (big number + label; `<small>` inside __n for units), .btn / .btn--line / .btn--sm / .btn__roll (rolling label: two identical spans), .btns, .ulink (underline draws on hover) / .ulink--on, .live (green live dot), .media / .media--browser (frame with 3-dot bar), .kbd, dark theme via [data-theme="dark"].
+- assets/js/core.js - header comment lists hooks: data-split (headline line reveal), data-reveal (fade-up, stagger with style="--d:120ms"), data-unmask (on a .media frame: clip reveal + zoom settle), data-parallax="0.06" (on an element inside a positioned/overflow-hidden parent), data-magnetic, data-cursor="View" (round cursor label on hover), data-count="244", video[data-autoplay], data-copy, data-clock. window.Site: reduced, fine, onVisible, whileVisible, toast, copy, lenis.
+- src/shell.html - nav, menu, footer, icon sprite: `<svg><use href="#i-arrow"/></svg>` ids: i-arrow (up-right), i-down, i-play, i-github, i-sun, i-moon, i-menu.
+- src/partials/hero.html + assets/css/hero.css - finished hero, the reference for tone and density. The hero already shows the kastu demo video full-width, so do not reuse the video elsewhere.
+
+## What you own
+- src/partials/NAME.html, assets/css/NAME.css (prefix every class with your namespace), assets/js/NAME.js (optional, IIFE, no globals, no libraries).
+- Run `python3 tools/build.py` to assemble index.html. Never edit index.html, base.css, core.js or shell.html. If you need a shared change, say so in your final reply.
 
 ## Quality bar
-- Semantic HTML, headings in order (h2 per section, h3 in cards), alt text, aria-labels on icon buttons, keyboard accessible interactive widgets, visible focus.
-- Responsive: looks great at 1440, 1024, 768, 390 and 360 px widths. No horizontal overflow.
-- Performance: animate transform/opacity; canvas/rAF loops must pause when offscreen (Site.whileVisible) and respect Site.reduced (show a static, still-informative state).
-- Content must be readable without JS (JS enhances).
-- All external links: target="_blank" rel="noopener".
-- Works in both themes. Check light theme too.
-- Use real copy from CONTENT.md. Concise, confident, plain English. No lorem ipsum.
+- Semantic HTML, one h2 per section (the .s-title), h3 for items; alt text on every image (describe what the screenshot shows); keyboard-accessible; external links target="_blank" rel="noopener".
+- Responsive and beautiful at 1440, 1024, 768, 390, 360. No horizontal overflow. Images `loading="lazy"` with width/height attributes to avoid layout shift.
+- Both themes must look right. Reduced motion must show everything statically.
+- Restraint over features. A reviewer should feel "expensive and calm", not "busy".
 
-## Verify before finishing
-1. python3 tools/build.py
-2. Serve: `python3 -m http.server PORT --directory /home/mohit/workspace/job_apply/portfolio_web` in the background (use your assigned PORT), then screenshot your sections:
-   `python3 tools/shot.py http://localhost:PORT/ /tmp/NAME-1440.png 1440 '#your-section-id'` and at 390 width, and once with `--light`. Look at the PNGs (Read tool) and fix what looks off. The script prints console errors - there must be none from your code.
-   (Other agents are building other partials concurrently; missing/odd neighbours are expected - judge only your sections.)
-3. Kill your server when done.
-4. Final reply: short summary of what you built, interactions, and any request for changes to shared files (do not make them yourself).
+## Verify
+1. `python3 tools/build.py`
+2. Serve on your PORT: `python3 -m http.server PORT --directory /home/mohit/workspace/job_apply/portfolio_web` (background). Screenshot with Playwright (python, `from playwright.async_api import async_playwright`): load, scroll your section into view slowly (reveals trigger on intersection), wait ~2 s, screenshot your section at 1440 and 390 wide, plus once in dark theme (set localStorage theme='dark' via add_init_script). Hide `.nav` in screenshots via add_style_tag. Read the PNGs and iterate until it looks premium. No console errors from your code.
+3. Kill your server. Final reply: what you built, and anything you need changed in shared files.

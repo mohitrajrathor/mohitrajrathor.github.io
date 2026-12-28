@@ -1,5 +1,7 @@
 # Content brief - Mohit Raj Rathor portfolio (single source of truth)
 
+Do NOT mention AgriAI anywhere (user is not confident with it).
+
 Use ONLY facts in this file. Never invent metrics, employers, dates, or links.
 Do NOT publish: phone number, CGPA, roll number, student email, school marks.
 
@@ -41,7 +43,6 @@ Verified achievements:
 ### IIT Madras BS - WebOps Contributor (Sep 2022 - Aug 2023)
 WebOps team, Saranda House; certificate of appreciation for technical contributions to the student body. Proof: https://drive.google.com/file/d/1jrSYwvJkx15IPM1s5hoq5jdCqbrHNay4/view
 
-### AgriAI - Team Lead (DSAI Lab, IIT Madras, May 2026 term) - see projects
 
 ## Featured projects
 1. Analytics Agent ("DataVibe") - https://github.com/mohitrajrathor/datavibe-analytics-agent
@@ -68,7 +69,6 @@ WebOps team, Saranda House; certificate of appreciation for technical contributi
 
 ## More projects
 - AutoLLM-Agent - https://github.com/mohitrajrathor/AutoLLM-Agent - LLM agent that executes plain-English tasks inside CI pipelines with sandboxed file access; Python, FastAPI, Docker.
-- AgriAI (Team lead of a 6-person team, Group 12, DSAI Lab IITM) - AI smart-agriculture decision support: Random Forest crop recommendation, LightGBM + Optuna fertilizer suggestion, XGBoost yield prediction, RAG advisor (LangGraph, ChromaDB, Groq, bge-base-en-v1.5) with multilingual voice input (Hindi, Marathi, Gujarati, English). No public link.
 - Rossmann Retail Analytics (BDM capstone) - https://github.com/mohitrajrathor/rossmann_data_analytics - 1,115 stores, 1M+ daily records; K-Means (K=3) segmentation; found 107 high-footfall underperformers, 121 low-sales low-promo stores; promos lift sales +2,298 EUR/month avg and +38.6% in slow months (Jan, Feb, Sep); peak week 51.
 - Insurance Premium Forecasting - https://github.com/mohitrajrathor/insurance_premium_forcasting - healthcare cost prediction, Linear Regression baseline vs tuned XGBoost, EDA + statistical analysis, explainable insights.
 - Parkly - https://github.com/mohitrajrathor/parking_app_v2 - parking management: Flask, Vue.js, Celery, Redis, JWT, REST + Swagger, Leaflet maps, live slot booking, payments, scheduled email reports, Docker Compose.
