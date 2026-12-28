@@ -127,27 +127,31 @@
         </figure>
       </article>
 
-      <!-- 03 QuickQues -->
-      <article class="card wk-case" data-tags="rag fullstack" data-reveal aria-labelledby="wk-c3">
+      <!-- 03 QuickQ -->
+      <article class="card wk-case" data-tags="rag agents fullstack" data-reveal aria-labelledby="wk-c3">
         <div class="wk-case__text">
-          <div class="wk-case__meta"><span class="wk-case__num" aria-hidden="true">03</span><span class="chip chip--accent">RAG &middot; Multi-tenant SaaS</span></div>
-          <h3 id="wk-c3" class="h-card">QuickQues</h3>
-          <p class="wk-case__hook">Turn documents into embeddable chatbots, one isolated tenant at a time.</p>
-          <p class="wk-case__body">Businesses want a chatbot over their own docs without data leaking between customers. QuickQues ingests PDF, DOCX, TXT and web pages in the background, stores embeddings in per-tenant pgvector schemas, and serves answers through API keys or share links.</p>
+          <div class="wk-case__meta"><span class="wk-case__num" aria-hidden="true">03</span><span class="chip chip--accent">Agentic RAG &middot; SaaS</span><span class="chip wk-live"><span class="dot-live" aria-hidden="true"></span>Live</span></div>
+          <h3 id="wk-c3" class="h-card">QuickQ</h3>
+          <p class="wk-case__hook">Turn your documents into an assistant that cites its sources, and measure how often it is right.</p>
+          <p class="wk-case__body">Upload PDFs, DOCX, Markdown or URLs and get a chatbot you can embed anywhere with an API key. A standard mode answers in one retrieval pass; an agentic mode plans, searches, rewrites and reflects before answering, or declines when the documents don't say.</p>
           <ul class="wk-hl">
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Tenant isolation:</b> schema-isolated namespaces per tenant on PostgreSQL + pgvector, migrated from Pinecone.</span></li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Guardrails both ways:</b> toxicity checks (unitary/toxic-bert) on user input and model output.</span></li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Measured, not guessed:</b> RAGAS evaluation for faithfulness, relevancy, precision and recall; Celery + Redis async ingestion.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Measured on production:</b> 0.986 RAGAS faithfulness and 0.938 context recall (small test set), p50 2.24 s answers, 155.9 req/s with 0 errors under load.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Built to stay up:</b> hybrid pgvector + full-text search with RRF, and a 3-tier LLM fallback with a circuit breaker (Groq gpt-oss-120b, gpt-oss-20b, NVIDIA NIM).</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Hardened:</b> toxic-bert and Llama Prompt Guard 2 guardrails, Redis rate limits, SSRF-safe ingestion; 33 of 47 security-review findings fixed; 244 tests in CI.</span></li>
           </ul>
           <ul class="chips wk-case__stack" aria-label="Tech stack">
-            <li class="chip">LangChain</li><li class="chip">pgvector</li><li class="chip">Groq llama-3.3-70b</li><li class="chip">bge-small-en-v1.5</li><li class="chip">Celery</li><li class="chip">Redis</li><li class="chip">FastAPI</li><li class="chip">Vue 3</li><li class="chip">Cloud Run</li>
+            <li class="chip">FastAPI</li><li class="chip">pgvector</li><li class="chip">Hybrid search + RRF</li><li class="chip">RAGAS</li><li class="chip">Groq gpt-oss</li><li class="chip">bge-small-en-v1.5</li><li class="chip">Celery + Redis</li><li class="chip">Vue 3</li><li class="chip">Cloud Run</li><li class="chip">Cloud SQL</li><li class="chip">Vercel</li><li class="chip">GitHub Actions</li>
           </ul>
-          <a class="btn btn--primary btn--sm" href="https://github.com/mohitrajrathor/chatbot_saas" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>View on GitHub<svg class="arrow" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+          <div class="wk-ctas">
+            <a class="btn btn--primary btn--sm" href="https://quickq.vercel.app" target="_blank" rel="noopener"><span class="dot-live" aria-hidden="true"></span>Open the live app<svg class="arrow" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+            <a class="btn btn--sm" href="https://quickq.vercel.app/chat/9035ce51-73b6-49f1-a57c-dfc7aae632d2" target="_blank" rel="noopener">Chat with the demo bot<svg class="arrow" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+            <a class="btn btn--ghost btn--sm" href="https://github.com/mohitrajrathor/QuickQ" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>Code</a>
+          </div>
         </div>
 
         <figure class="window wk-demo" data-demo="rag">
-          <figcaption class="visually-hidden">Animated demo: PDF, DOCX and web documents are chunked into vectors stored in a tenant's pgvector schema. A question retrieves the top three chunks and returns a cited answer with a faithfulness score.</figcaption>
-          <div class="window__bar"><i></i><i></i><i></i><span>quickques &middot; ingest &rarr; retrieve</span><span class="wk-bar-tag">tenant_a</span></div>
+          <figcaption class="visually-hidden">Animated demo: PDF, DOCX and web documents are chunked into vectors in pgvector. A question retrieves the top three chunks with hybrid search and returns a cited answer, alongside QuickQ's measured RAGAS faithfulness of 0.986.</figcaption>
+          <div class="window__bar"><i></i><i></i><i></i><span>quickq &middot; ingest &rarr; retrieve</span><span class="wk-bar-tag">hybrid</span></div>
           <div class="window__body wk-qq is-query">
             <div class="wk-qq__stage">
               <ul class="wk-qq__docs">
@@ -157,7 +161,7 @@
               </ul>
               <div class="wk-qq__pipe" aria-hidden="true"><span>chunk</span><span>embed</span></div>
               <div class="wk-qq__store">
-                <p class="wk-qq__store-h"><span>pgvector</span> / tenant_a</p>
+                <p class="wk-qq__store-h"><span>pgvector</span> + full-text</p>
                 <div class="wk-qq__grid" aria-hidden="true"><i class="is-f c0 is-hit"></i><i class="is-f c2"></i><i class="is-f c1"></i><i class="is-f c0"></i><i></i><i class="is-f c1"></i><i class="is-f c2"></i><i class="is-f c0 is-hit"></i><i class="is-f c1"></i><i></i><i class="is-f c2"></i><i class="is-f c0"></i><i class="is-f c1"></i><i></i><i class="is-f c0"></i><i class="is-f c2"></i><i class="is-f c1"></i><i></i><i class="is-f c0 is-hit"></i><i class="is-f c2"></i><i></i><i class="is-f c1"></i><i></i><i class="is-f c2"></i></div>
               </div>
             </div>
@@ -166,11 +170,11 @@
               <p><span class="wk-qq__at">Refunds are accepted within 14 days of delivery, if the item is unused.</span> <cite class="wk-qq__cite">policy.pdf &middot; chunk 7</cite></p>
             </div>
             <div class="wk-qq__meter">
-              <span class="mono">RAGAS faithfulness</span>
-              <span class="wk-meter" aria-hidden="true"><i style="--v:.9"></i></span>
-              <b class="mono wk-qq__score">0.90</b>
+              <span class="mono">RAGAS faithfulness (measured)</span>
+              <span class="wk-meter" aria-hidden="true"><i style="--v:.986"></i></span>
+              <b class="mono wk-qq__score">0.986</b>
             </div>
-            <p class="wk-note">Illustrative run on sample docs</p>
+            <p class="wk-note">Sample docs; the score is QuickQ's measured production result (n=8)</p>
           </div>
         </figure>
       </article>

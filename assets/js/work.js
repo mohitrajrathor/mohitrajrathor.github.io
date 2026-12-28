@@ -150,7 +150,7 @@
       });
     }
 
-    /* ---------- Demo 3: QuickQues ingest + retrieve ---------- */
+    /* ---------- Demo 3: QuickQ ingest + retrieve ---------- */
     function ragDemo(win) {
       const body = win.querySelector('.wk-qq');
       const stage = body.querySelector('.wk-qq__stage');
@@ -198,9 +198,9 @@
         await wait(800);
         await typeInto(at, aFull, wait, 16);
         cite.classList.remove('is-off'); await wait(400);
-        meter.style.setProperty('--v', 0.9);
+        meter.style.setProperty('--v', 0.986);
         const t0 = performance.now();
-        await new Promise((res) => { const step = (t) => { const p = Math.min(1, (t - t0) / 1100); score.textContent = (0.9 * (1 - Math.pow(1 - p, 3))).toFixed(2); p < 1 ? requestAnimationFrame(step) : res(); }; requestAnimationFrame(step); });
+        await new Promise((res) => { const step = (t) => { const p = Math.min(1, (t - t0) / 1100); score.textContent = (0.986 * (1 - Math.pow(1 - p, 3))).toFixed(3); p < 1 ? requestAnimationFrame(step) : res(); }; requestAnimationFrame(step); });
         await wait(3800);
       });
     }
